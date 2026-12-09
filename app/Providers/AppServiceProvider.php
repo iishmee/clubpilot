@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\AgendaSession;
+use App\Policies\AgendaPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Every other policy is found by Laravel's naming convention. The agenda
+        // policy is named after the feature rather than the AgendaSession model,
+        // so it has to be mapped by hand.
+        Gate::policy(AgendaSession::class, AgendaPolicy::class);
     }
 }

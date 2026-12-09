@@ -35,6 +35,7 @@ class Event extends Model
         'proposal_status',
         'submitted_at',
         'review_feedback',
+        'registration_capacity',
     ];
 
     protected function casts(): array
@@ -59,5 +60,47 @@ class Event extends Model
     public function reservations(): HasMany
     {
         return $this->hasMany(Reservation::class);
+    }
+
+    public function agendaSessions(): HasMany
+    {
+        return $this->hasMany(AgendaSession::class)->orderBy('starts_at');
+    }
+
+    public function registrations(): HasMany
+    {
+        return $this->hasMany(Registration::class);
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->proposal_status === self::STATUS_APPROVED;
+    }
+
+    /**
+     * Seats available to attendees. Falls back to the capacity of the confirmed
+     * venue so an organizer who never set a number cannot oversell the room.
+     */
+    public function seatLimit(): ?int
+    {
+        if ($this->registration_capacity !== null) {
+            return (int) $this->registration_capacity;
+        }
+
+        $venueCapacity = Venue::query()
+            ->whereIn('id', Reservation::query()
+                ->select('venue_id')
+                ->where('event_id', $this->id)
+                ->where('status', Reservation::STATUS_APPROVED)
+                ->whereNotNull('venue_id'))
+            ->whereNotNull('capacity')
+            ->min('capacity');
+
+        return $venueCapacity === null ? null : (int) $venueCapacity;
     }
 }

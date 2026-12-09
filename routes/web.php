@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\VenueController;
 use App\Http\Controllers\VolunteerRecruitmentController;
@@ -51,6 +54,28 @@ Route::middleware('auth')->group(function () {
     Route::post('/volunteer-opportunities/{opportunity}/apply', [VolunteerRecruitmentController::class, 'apply'])->name('volunteers.apply');
     Route::post('/volunteer-opportunities/{opportunity}/close', [VolunteerRecruitmentController::class, 'close'])->name('volunteers.close');
     Route::post('/volunteer-applications/{application}/review', [VolunteerRecruitmentController::class, 'reviewApplication'])->name('volunteers.applications.review');
+
+    // F08 — Event session and agenda scheduling.
+    Route::get('/events/{event}/agenda', [AgendaController::class, 'index'])->name('agenda.index');
+    Route::get('/events/{event}/agenda/create', [AgendaController::class, 'create'])->name('agenda.create');
+    Route::post('/events/{event}/agenda', [AgendaController::class, 'store'])->name('agenda.store');
+    Route::get('/agenda-sessions/{agendaSession}/edit', [AgendaController::class, 'edit'])->name('agenda.edit');
+    Route::put('/agenda-sessions/{agendaSession}', [AgendaController::class, 'update'])->name('agenda.update');
+    Route::delete('/agenda-sessions/{agendaSession}', [AgendaController::class, 'destroy'])->name('agenda.destroy');
+
+    // F09 — Event registration and automatic waitlisting.
+    Route::get('/open-events', [RegistrationController::class, 'browse'])->name('registrations.browse');
+    Route::get('/my-registrations', [RegistrationController::class, 'index'])->name('registrations.index');
+    Route::post('/events/{event}/register', [RegistrationController::class, 'store'])->name('registrations.store');
+    Route::delete('/registrations/{registration}', [RegistrationController::class, 'destroy'])->name('registrations.destroy');
+    Route::get('/events/{event}/roster', [RegistrationController::class, 'roster'])->name('registrations.roster');
+    Route::post('/events/{event}/capacity', [RegistrationController::class, 'capacity'])->name('registrations.capacity');
+
+    // F10 — Event check-in and attendance verification.
+    Route::get('/events/{event}/check-in', [AttendanceController::class, 'desk'])->name('attendance.desk');
+    Route::post('/events/{event}/check-in', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::post('/registrations/{registration}/check-in', [AttendanceController::class, 'manual'])->name('attendance.manual');
+    Route::delete('/attendances/{attendance}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
 });
 
 Route::get('/welcome', function () {
