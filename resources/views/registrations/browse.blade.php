@@ -3,62 +3,72 @@
 @section('title', 'Open events · ClubPilot')
 
 @section('content')
-    <h1 class="h2 mb-3">Open events</h1>
-    <p class="text-muted">Approved events you can register for. Full events put you on the waitlist automatically.</p>
+    <x-page-header eyebrow="Attend" title="Open events">
+        Approved events you can register for. Full events put you on the waitlist automatically.
+    </x-page-header>
 
     @if ($events->isEmpty())
-        <p>No events are open for registration right now.</p>
+        <x-empty-state icon="calendar" title="Nothing open right now">
+            No events are open for registration right now. Approved events show up here as soon as they are announced.
+            <x-slot:actions>
+                <a class="btn btn-outline-secondary" href="{{ route('registrations.index') }}">View my registrations</a>
+            </x-slot:actions>
+        </x-empty-state>
     @else
-        <div class="row">
+        <div class="row g-3">
             @foreach ($events as $event)
                 @php($registration = $mine->get($event->id))
                 @php($seatLimit = $event->seatLimit())
                 @php($confirmedCount = $registrations->confirmedCount($event))
-                <div class="col-md-6 mb-3">
-                    <article class="card h-100">
-                        <div class="card-body">
-                            <p class="text-muted mb-1">{{ $event->club_name }}</p>
-                            <h2 class="h5">{{ $event->title }}</h2>
-                            <p class="mb-1 text-muted small">
-                                {{ $event->starts_at?->format('M j, Y H:i') ?? 'Not scheduled' }}
-                                – {{ $event->ends_at?->format('M j, Y H:i') ?? 'Not scheduled' }}
-                            </p>
-                            <p class="mb-2 text-muted small">
-                                Organized by {{ $event->organizer?->name ?? 'Unassigned' }}
-                            </p>
+                <div class="col-md-6 col-xl-4">
+                    <article class="card cp-list-card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <p class="cp-eyebrow mb-1">{{ $event->club_name }}</p>
+                            <h2 class="cp-card-title mb-2">{{ $event->title }}</h2>
+                            <ul class="cp-meta flex-column mb-3">
+                                <li><x-icon name="calendar" size="14" />{{ $event->starts_at?->format('M j, Y H:i') ?? 'Not scheduled' }} – {{ $event->ends_at?->format('M j, Y H:i') ?? 'Not scheduled' }}</li>
+                                <li><x-icon name="user" size="14" />Organized by {{ $event->organizer?->name ?? 'Unassigned' }}</li>
+                            </ul>
 
-                            <p class="mb-2">
+                            <div class="mt-auto">
                                 @if ($seatLimit === null)
-                                    <span class="badge text-bg-secondary">Unlimited seats</span>
+                                    <x-status tone="neutral" icon="users">Unlimited seats</x-status>
                                 @elseif ($confirmedCount >= $seatLimit)
-                                    <span class="badge text-bg-warning">Full · waitlist open</span>
+                                    <x-status tone="warning" icon="hourglass">Full · waitlist open</x-status>
                                 @else
-                                    <span class="badge text-bg-success">{{ $seatLimit - $confirmedCount }} of {{ $seatLimit }} seats left</span>
+                                    <x-status tone="success" icon="ticket">{{ $seatLimit - $confirmedCount }} of {{ $seatLimit }} seats left</x-status>
                                 @endif
-                            </p>
-
-                            <a class="btn btn-sm btn-outline-secondary" href="{{ route('agenda.index', $event) }}">View agenda</a>
-
+                                @if ($seatLimit !== null && $seatLimit > 0)
+                                    <div class="cp-progress" role="presentation"><span style="width: {{ min(100, round($confirmedCount / $seatLimit * 100)) }}%"></span></div>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
                             @if ($registration && ! $registration->isCancelled())
                                 @if ($registration->isConfirmed())
-                                    <span class="badge text-bg-success ms-2">You are registered</span>
+                                    <x-status tone="success" icon="check">You are registered</x-status>
                                 @else
-                                    <span class="badge text-bg-warning ms-2">You are on the waitlist</span>
+                                    <x-status tone="warning" icon="hourglass">You are on the waitlist</x-status>
                                 @endif
-                                <a class="btn btn-sm btn-link" href="{{ route('registrations.index') }}">Manage</a>
                             @else
-                                <form class="d-inline" method="POST" action="{{ route('registrations.store', $event) }}">
+                                <form method="POST" action="{{ route('registrations.store', $event) }}">
                                     @csrf
                                     <button class="btn btn-sm btn-primary">
                                         {{ $seatLimit !== null && $confirmedCount >= $seatLimit ? 'Join waitlist' : 'Register' }}
                                     </button>
                                 </form>
                             @endif
+                            <div class="d-flex gap-2">
+                                @if ($registration && ! $registration->isCancelled())
+                                    <a class="btn btn-sm btn-link" href="{{ route('registrations.index') }}">Manage</a>
+                                @endif
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('agenda.index', $event) }}">View agenda</a>
+                            </div>
                         </div>
                     </article>
                 </div>
             @endforeach
         </div>
-        {{ $events->links() }}
+        <x-pagination :paginator="$events" />
     @endif
 @endsection

@@ -1,21 +1,71 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
+{{--
+    The one navigation header for every authenticated page (dashboard included).
+    Role checks are unchanged from the original nav: organizers and admins see
+    the management links, only admins see the review queues.
+--}}
+<nav class="navbar navbar-expand-lg cp-navbar sticky-top" aria-label="Main">
     <div class="container">
-        <a class="navbar-brand" href="/">ClubPilot</a>
+        <a class="navbar-brand cp-brand" href="/">
+            <span class="cp-brand-mark" aria-hidden="true">C</span>
+            <span>ClubPilot</span>
+        </a>
         @auth
-            <div class="navbar-nav ms-auto">
-                @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
-                    <a class="nav-link" href="{{ route('events.index') }}">Event proposals</a>
-                    <a class="nav-link" href="{{ route('venues.index') }}">Venues</a>
-                    <a class="nav-link" href="{{ route('reservations.index') }}">Reservations</a>
-                @endif
-                @if (auth()->user()->isAdmin())
-                    <a class="nav-link" href="{{ route('events.reviews.index') }}">Proposal review</a>
-                    <a class="nav-link" href="{{ route('reservations.reviews.index') }}">Venue request review</a>
-                @endif
-                <a class="nav-link" href="{{ route('volunteers.index') }}">Volunteering</a>
-                <a class="nav-link" href="{{ route('registrations.browse') }}">Open events</a>
-                <a class="nav-link" href="{{ route('registrations.index') }}">My registrations</a>
-                <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cp-nav" aria-controls="cp-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="cp-nav">
+                <ul class="navbar-nav me-auto ms-lg-3 gap-lg-1">
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif href="{{ route('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('registrations.browse')]) @if (request()->routeIs('registrations.browse')) aria-current="page" @endif href="{{ route('registrations.browse') }}">Open events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('registrations.index')]) @if (request()->routeIs('registrations.index')) aria-current="page" @endif href="{{ route('registrations.index') }}">My registrations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a @class(['nav-link', 'active' => request()->routeIs('volunteers.*')]) @if (request()->routeIs('volunteers.*')) aria-current="page" @endif href="{{ route('volunteers.index') }}">Volunteering</a>
+                    </li>
+                    @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
+                        @php($manageActive = request()->routeIs('events.index', 'events.create', 'events.show', 'events.edit', 'venues.*', 'reservations.index', 'reservations.show', 'events.reservations.*'))
+                        <li class="nav-item dropdown">
+                            <a @class(['nav-link dropdown-toggle', 'active' => $manageActive]) href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Manage</a>
+                            <ul class="dropdown-menu">
+                                <li><a @class(['dropdown-item', 'active' => request()->routeIs('events.index', 'events.create', 'events.show', 'events.edit')]) href="{{ route('events.index') }}">Event proposals</a></li>
+                                <li><a @class(['dropdown-item', 'active' => request()->routeIs('venues.*')]) href="{{ route('venues.index') }}">Venues</a></li>
+                                <li><a @class(['dropdown-item', 'active' => request()->routeIs('reservations.index', 'reservations.show')]) href="{{ route('reservations.index') }}">Reservations</a></li>
+                            </ul>
+                        </li>
+                    @endif
+                    @if (auth()->user()->isAdmin())
+                        @php($reviewActive = request()->routeIs('events.reviews.*', 'reservations.reviews.*'))
+                        <li class="nav-item dropdown">
+                            <a @class(['nav-link dropdown-toggle', 'active' => $reviewActive]) href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Review</a>
+                            <ul class="dropdown-menu">
+                                <li><a @class(['dropdown-item', 'active' => request()->routeIs('events.reviews.*')]) href="{{ route('events.reviews.index') }}">Proposal review</a></li>
+                                <li><a @class(['dropdown-item', 'active' => request()->routeIs('reservations.reviews.*')]) href="{{ route('reservations.reviews.index') }}">Reservation review</a></li>
+                            </ul>
+                        </li>
+                    @endif
+                </ul>
+                <ul class="navbar-nav cp-user-menu">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="cp-avatar" aria-hidden="true">{{ str(auth()->user()->name)->substr(0, 1)->upper() }}</span>
+                            <span>{{ auth()->user()->name }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-lg-end">
+                            <li><h6 class="dropdown-header">Signed in as {{ str(auth()->user()->role ?: 'member')->title() }}</h6></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button class="dropdown-item d-flex align-items-center gap-2" type="submit"><x-icon name="log-out" size="15" />Sign out</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
             </div>
         @endauth
     </div>
