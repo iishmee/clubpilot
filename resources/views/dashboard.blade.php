@@ -26,6 +26,10 @@
                     @endif
                 </nav>
             @endif
+            <nav aria-label="Attending events">
+                <a href="{{ route('registrations.browse') }}">Open events</a>
+                <a href="{{ route('registrations.index') }}">My registrations</a>
+            </nav>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button class="logout-button" type="submit">Sign out</button>

@@ -13,6 +13,8 @@
                     <a class="nav-link" href="{{ route('reservations.reviews.index') }}">Venue request review</a>
                 @endif
                 <a class="nav-link" href="{{ route('volunteers.index') }}">Volunteering</a>
+                <a class="nav-link" href="{{ route('registrations.browse') }}">Open events</a>
+                <a class="nav-link" href="{{ route('registrations.index') }}">My registrations</a>
                 <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>
             </div>
         @endauth

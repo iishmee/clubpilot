@@ -59,6 +59,18 @@
         <a class="btn btn-primary my-3" href="{{ route('events.reservations.create', $event) }}">Request Venue</a>
     @endif
 
+    @if ($event->proposal_status === \App\Models\Event::STATUS_APPROVED)
+        <div class="my-3">
+            <a class="btn btn-outline-secondary" href="{{ route('agenda.index', $event) }}">Agenda</a>
+            @can('manage', [\App\Models\Registration::class, $event])
+                <a class="btn btn-outline-secondary" href="{{ route('registrations.roster', $event) }}">Attendees</a>
+            @endcan
+            @can('checkIn', [\App\Models\Attendance::class, $event])
+                <a class="btn btn-outline-secondary" href="{{ route('attendance.desk', $event) }}">Check-in desk</a>
+            @endcan
+        </div>
+    @endif
+
     <h2 class="h4 mt-4">Review history</h2>
     @forelse ($event->reviews as $review)
         <article class="border rounded p-3 mb-2">
