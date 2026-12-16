@@ -50,6 +50,7 @@
                     @endif
                 </ul>
                 <ul class="navbar-nav cp-user-menu">
+                    @include('partials.nav-announcements')
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="cp-avatar" aria-hidden="true">{{ str(auth()->user()->name)->substr(0, 1)->upper() }}</span>

@@ -29,6 +29,8 @@ Route::post('/logout', [SessionController::class, 'destroy'])
 Route::view('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
+    
+require __DIR__.'/finance-communication.php'; 
 
 Route::middleware('auth')->group(function () {
     Route::resource('events', EventController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
