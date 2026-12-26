@@ -19,6 +19,7 @@
                         <a @class(['nav-link', 'active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif href="{{ route('dashboard') }}">Dashboard</a>
                     </li>
                     @include('partials.nav-analytics')
+                    @include('partials.nav-finance-feedback')
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('registrations.browse')]) @if (request()->routeIs('registrations.browse')) aria-current="page" @endif href="{{ route('registrations.browse') }}">Open events</a>
                     </li>
