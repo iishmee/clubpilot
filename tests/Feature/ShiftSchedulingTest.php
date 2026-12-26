@@ -64,6 +64,7 @@ class ShiftSchedulingTest extends TestCase
         $other = User::factory()->create(['role' => 'organizer']);
         $member = User::factory()->create(['role' => 'member']);
         $opportunity = $this->opportunityFor($owner);
+        $payload = ['title' => 'Morning', 'starts_at' => '2027-03-10 10:00', 'ends_at' => '2027-03-10 12:00', 'capacity' => 2];
         $payload = ['starts_at' => '2027-03-10 10:00', 'ends_at' => '2027-03-10 12:00', 'capacity' => 2];
 
         $this->actingAs($member)->post(route('shifts.store', $opportunity), $payload)->assertForbidden();
