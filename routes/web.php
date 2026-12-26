@@ -82,6 +82,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/events/{event}/check-in', [AttendanceController::class, 'store'])->name('attendance.store');
     Route::post('/registrations/{registration}/check-in', [AttendanceController::class, 'manual'])->name('attendance.manual');
     Route::delete('/attendances/{attendance}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
+    require __DIR__.'/volunteers.php';
 });
 
 Route::get('/welcome', function () {
