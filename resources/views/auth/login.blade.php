@@ -7,7 +7,6 @@
     <title>Sign in · ClubPilot</title>
     <link rel="stylesheet" href="{{ asset('frontend/login.css') }}">
     <script src="{{ asset('frontend/login.js') }}" defer></script>
-    <script src="{{ asset('frontend/ui.js') }}" defer></script>
 </head>
 <body>
     <main class="auth-layout">
@@ -52,7 +51,6 @@
                         required
                         autofocus
                         aria-describedby="{{ $errors->has('email') ? 'email-error' : '' }}"
-                        @error('email') aria-invalid="true" @enderror
                     >
                     @error('email')
                         <span class="field-error" id="email-error">{{ $message }}</span>
@@ -69,10 +67,9 @@
                         autocomplete="current-password"
                         placeholder="Enter your password"
                         required
-                        @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
                     >
                     @error('password')
-                        <span class="field-error" id="password-error">{{ $message }}</span>
+                        <span class="field-error">{{ $message }}</span>
                     @enderror
 
                     <label class="remember">

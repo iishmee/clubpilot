@@ -1,91 +1,244 @@
-@extends('layouts.app')
+<!doctype html>
+<html lang="en">
 
-@section('title', 'Dashboard · ClubPilot')
+<head>
 
-@push('scripts')
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+
+    <title>Dashboard · ClubPilot</title>
+
+    <link rel="stylesheet" href="{{ asset('frontend/login.css') }}">
+
     <script src="{{ asset('frontend/dashboard.js') }}" defer></script>
-@endpush
 
-@section('content')
-    <section class="cp-hero mb-4">
-        <p class="cp-eyebrow">Your club, in sync</p>
-        <h1>Welcome, {{ auth()->user()->name }}.</h1>
-        <p>Everything you need to run and enjoy club events, in one place.</p>
-        <span class="cp-role-chip"><x-icon name="user" size="13" />{{ str(auth()->user()->role ?: 'member')->title() }}</span>
-    </section>
+    <style>
 
-    <section class="cp-section" aria-labelledby="attend-heading">
-        <h2 class="cp-section-title" id="attend-heading">Attend &amp; help out</h2>
-        <div class="row g-3">
-            <div class="col-md-6 col-xl-4">
-                <a class="card cp-list-card cp-quick-link" href="{{ route('registrations.browse') }}">
-                    <span class="cp-quick-icon"><x-icon name="calendar" size="20" /></span>
-                    <span><span class="d-block cp-quick-title">Open events</span><span class="d-block cp-quick-text">Find approved events and save a seat.</span></span>
-                </a>
-            </div>
-            <div class="col-md-6 col-xl-4">
-                <a class="card cp-list-card cp-quick-link" href="{{ route('registrations.index') }}">
-                    <span class="cp-quick-icon"><x-icon name="ticket" size="20" /></span>
-                    <span><span class="d-block cp-quick-title">My registrations</span><span class="d-block cp-quick-text">Your tickets, waitlist places and check-in codes.</span></span>
-                </a>
-            </div>
-            <div class="col-md-6 col-xl-4">
-                <a class="card cp-list-card cp-quick-link" href="{{ route('volunteers.index') }}">
-                    <span class="cp-quick-icon"><x-icon name="heart" size="20" /></span>
-                    <span><span class="d-block cp-quick-title">Volunteering</span><span class="d-block cp-quick-text">Lend a hand at upcoming club events.</span></span>
-                </a>
-            </div>
-        </div>
-    </section>
+        .dashboard-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 24px 0 32px;
+        }
 
-    @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
-        <section class="cp-section" aria-labelledby="manage-heading">
-            <h2 class="cp-section-title" id="manage-heading">Manage</h2>
-            <div class="row g-3">
-                <div class="col-md-6 col-xl-4">
-                    <a class="card cp-list-card cp-quick-link" href="{{ route('events.index') }}">
-                        <span class="cp-quick-icon"><x-icon name="file-text" size="20" /></span>
-                        <span><span class="d-block cp-quick-title">Event proposals</span><span class="d-block cp-quick-text">Draft, submit and track proposals.</span></span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-xl-4">
-                    <a class="card cp-list-card cp-quick-link" href="{{ route('venues.index') }}">
-                        <span class="cp-quick-icon"><x-icon name="building" size="20" /></span>
-                        <span><span class="d-block cp-quick-title">Venues</span><span class="d-block cp-quick-text">Rooms and halls available to book.</span></span>
-                    </a>
-                </div>
-                <div class="col-md-6 col-xl-4">
-                    <a class="card cp-list-card cp-quick-link" href="{{ route('reservations.index') }}">
-                        <span class="cp-quick-icon"><x-icon name="map-pin" size="20" /></span>
-                        <span><span class="d-block cp-quick-title">Reservations</span><span class="d-block cp-quick-text">Venue requests and their approval status.</span></span>
-                    </a>
-                </div>
-                @if (auth()->user()->isAdmin())
-                    <div class="col-md-6 col-xl-4">
-                        <a class="card cp-list-card cp-quick-link" href="{{ route('events.reviews.index') }}">
-                            <span class="cp-quick-icon"><x-icon name="clipboard-check" size="20" /></span>
-                            <span><span class="d-block cp-quick-title">Proposal review</span><span class="d-block cp-quick-text">Proposals waiting for your decision.</span></span>
-                        </a>
-                    </div>
-                    <div class="col-md-6 col-xl-4">
-                        <a class="card cp-list-card cp-quick-link" href="{{ route('reservations.reviews.index') }}">
-                            <span class="cp-quick-icon"><x-icon name="shield-check" size="20" /></span>
-                            <span><span class="d-block cp-quick-title">Reservation review</span><span class="d-block cp-quick-text">Venue requests to approve or reject.</span></span>
-                        </a>
-                    </div>
-                @endif
-            </div>
+        .dashboard-navigation a {
+            display: inline-block;
+            padding: 11px 18px;
+            border: 1px solid #dce3f0;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #4563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .dashboard-navigation a.primary {
+            background: #4563eb;
+            color: #ffffff;
+            border-color: #4563eb;
+        }
+
+        .dashboard-navigation a:hover {
+            opacity: 0.85;
+        }
+
+    </style>
+
+</head>
+
+<body class="dashboard-page">
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+
+            <a class="brand"
+               href="{{ route('dashboard') }}"
+               aria-label="ClubPilot dashboard">
+
+                <span class="brand-mark" aria-hidden="true">C</span>
+
+                <span>ClubPilot</span>
+
+            </a>
+
+            <form method="POST" action="{{ route('logout') }}">
+
+                @csrf
+
+                <button class="logout-button" type="submit">
+
+                    Sign out
+
+                </button>
+
+            </form>
+
+        </header>
+
+        <nav class="dashboard-navigation" aria-label="Main navigation">
+
+            @if(auth()->user()->isUniversityAdmin())
+
+                <a href="{{ route('club-proposals.index') }}">
+
+                    Review Club Proposals
+
+                </a>
+
+                <a href="{{ route('clubs.directory') }}">
+
+                    Club Directory
+
+                </a>
+
+                <a href="{{ route('memberships.index') }}">
+
+                    Membership Management
+
+                </a>
+
+                <a href="{{ route('club-positions.index') }}">
+
+                    Manage Club Positions
+
+                </a>
+
+                <a href="{{ route('elections.index') }}">
+
+                    Manage Elections
+
+                </a>
+
+                <a href="{{ route('dues.index') }}">
+
+                    Dues Management
+
+                </a>
+
+                <a href="{{ route('equipment.index') }}">
+
+                    Equipment Inventory
+
+                </a>
+
+                <a href="{{ route('loans.index') }}">
+
+                    Loan Management
+
+                </a>
+
+            @else
+
+                <a href="{{ route('club-proposals.index') }}">
+
+                    My Club Proposals
+
+                </a>
+
+                <a class="primary"
+                   href="{{ route('club-proposals.create') }}">
+
+                    Submit a Club Proposal
+
+                </a>
+
+                <a href="{{ route('clubs.directory') }}">
+
+                    Club Directory
+
+                </a>
+
+                <a href="{{ route('memberships.create') }}">
+
+                    Apply for Membership
+
+                </a>
+
+                <a href="{{ route('elections.index') }}">
+
+                    Club Elections
+
+                </a>
+
+                <a href="{{ route('dues.index') }}">
+
+                    My Club Dues
+
+                </a>
+
+                <a href="{{ route('equipment.index') }}">
+
+                    Equipment Inventory
+
+                </a>
+
+                <a href="{{ route('loans.create') }}">
+
+                    Borrow Equipment
+
+                </a>
+
+            @endif
+
+        </nav>
+
+        <section class="dashboard-welcome">
+
+            <p class="eyebrow">YOUR CLUB, IN SYNC</p>
+
+            <h1>
+
+                Welcome, {{ auth()->user()->name }}.
+
+            </h1>
+
+            <p>
+
+                You are signed in. Manage your university
+                club activities through ClubPilot.
+
+            </p>
+
         </section>
-    @endif
 
-    <section class="cp-section" aria-labelledby="status-heading">
-        <h2 class="cp-section-title" id="status-heading">System status</h2>
-        <div class="card card-body d-flex flex-row align-items-center gap-3" aria-live="polite">
-            <span id="database-indicator" class="database-indicator checking" aria-hidden="true"></span>
+        <section class="connection-card" aria-live="polite">
+
+            <span id="database-indicator"
+                  class="database-indicator checking"
+                  aria-hidden="true">
+
+            </span>
+
             <div>
-                <p class="mb-0 fw-semibold" id="database-status">Checking connection…</p>
-                <p class="mb-0 small text-body-secondary" id="database-detail">Verifying the backend API and database.</p>
+
+                <p class="eyebrow">DATABASE CONNECTION</p>
+
+                <h2 id="database-status">
+
+                    Checking connection…
+
+                </h2>
+
+                <p id="database-detail">
+
+                    Verifying the backend API and database.
+
+                </p>
+
             </div>
-        </div>
-    </section>
-@endsection
+
+        </section>
+
+        <p class="dashboard-footer">
+
+            Frontend → Laravel backend → Database
+
+        </p>
+
+    </main>
+
+</body>
+
+</html>

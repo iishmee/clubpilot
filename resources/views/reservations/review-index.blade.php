@@ -3,43 +3,31 @@
 @section('title', 'Venue request review · ClubPilot')
 
 @section('content')
-    <x-page-header eyebrow="Review" title="Venue requests awaiting review">
-        Approving a request assigns the venue for that time. Rejections need a reason, which the organizer will see.
-    </x-page-header>
+    <h1 class="h2 mb-3">Venue requests awaiting review</h1>
     @forelse ($reservations as $reservation)
-        <article class="card cp-list-card mb-3">
-            <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                    <h2 class="cp-card-title"><a class="text-reset" href="{{ route('reservations.show', $reservation) }}">{{ $reservation->event->title ?: 'Untitled event' }}</a></h2>
-                    <x-status.reservation :status="\App\Models\Reservation::STATUS_PENDING" />
-                </div>
-                <dl class="cp-detail-list">
-                    <div><dt>Organizer</dt><dd>{{ $reservation->requester->name }}</dd></div>
-                    <div><dt>Requested venue</dt><dd>{{ $reservation->venue->name }} · {{ $reservation->venue->location }}</dd></div>
-                    <div><dt>Requested time</dt><dd>{{ $reservation->starts_at->format('M j, Y H:i') }} – {{ $reservation->ends_at->format('M j, Y H:i') }}</dd></div>
-                </dl>
-            </div>
-            <div class="card-footer bg-transparent d-flex flex-wrap align-items-start gap-2 py-3">
+        <article class="card card-body mb-3">
+            <h2 class="h5"><a href="{{ route('reservations.show', $reservation) }}">{{ $reservation->event->title ?: 'Untitled event' }}</a></h2>
+            <p class="mb-1"><strong>Organizer:</strong> {{ $reservation->requester->name }}</p>
+            <p class="mb-1"><strong>Requested venue:</strong> {{ $reservation->venue->name }} · {{ $reservation->venue->location }}</p>
+            <p class="mb-1"><strong>Requested time:</strong> {{ $reservation->starts_at->format('M j, Y H:i') }} – {{ $reservation->ends_at->format('M j, Y H:i') }}</p>
+            <p><strong>Status:</strong> Pending Administrator Approval</p>
+            <div class="d-flex flex-wrap gap-2">
                 <form method="POST" action="{{ route('reservations.review', $reservation) }}">
                     @csrf
                     <input type="hidden" name="decision" value="approved">
-                    <button class="btn btn-success"><x-icon name="check" />Approve and assign venue</button>
+                    <button class="btn btn-success">Approve and assign venue</button>
                 </form>
-                <form method="POST" action="{{ route('reservations.review', $reservation) }}" class="cp-reject-form">
+                <form method="POST" action="{{ route('reservations.review', $reservation) }}" class="d-flex flex-wrap gap-2">
                     @csrf
                     <input type="hidden" name="decision" value="rejected">
                     <label class="visually-hidden" for="feedback-{{ $reservation->id }}">Rejection reason for {{ $reservation->event->title }}</label>
-                    <div class="input-group">
-                        <input class="form-control" id="feedback-{{ $reservation->id }}" name="feedback" placeholder="Reason required to reject" required>
-                        <button class="btn btn-outline-danger"><x-icon name="x" />Reject</button>
-                    </div>
+                    <input class="form-control" id="feedback-{{ $reservation->id }}" name="feedback" placeholder="Reason required to reject" required>
+                    <button class="btn btn-outline-danger">Reject</button>
                 </form>
             </div>
         </article>
     @empty
-        <x-empty-state icon="check-circle" title="You’re all caught up">
-            No venue requests are awaiting review.
-        </x-empty-state>
+        <p>No venue requests are awaiting review.</p>
     @endforelse
-    <x-pagination :paginator="$reservations" />
+    {{ $reservations->links() }}
 @endsection

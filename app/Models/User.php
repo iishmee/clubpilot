@@ -2,62 +2,82 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable([
+    'name',
+    'email',
+    'password',
+    'student_id',
+    'department',
+    'semester'
+])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    public const ROLE_STUDENT = 'student';
+
+    public const ROLE_UNIVERSITY_ADMIN = 'university_admin';
+
+    public function isStudent(): bool
+    {
+        return $this->system_role === self::ROLE_STUDENT;
+    }
+
+    public function isUniversityAdmin(): bool
+    {
+        return $this->system_role === self::ROLE_UNIVERSITY_ADMIN;
+    }
+
+    public function hasStudentProfile(): bool
+    {
+        return filled($this->student_id)
+            && filled($this->department)
+            && filled($this->semester);
+    }
+
+    public function hasDefaultStudentName(): bool
+    {
+        return blank($this->name)
+            || preg_match('/^student\s*\d+$/i', trim($this->name)) === 1;
+    }
+
+    public function canEditStudentName(): bool
+    {
+        return !$this->hasStudentProfile()
+            || $this->hasDefaultStudentName();
+    }
+
+    public function clubRoles(): HasMany
+    {
+        return $this->hasMany(ClubRole::class);
+    }
+
+    public function clubs(): BelongsToMany
+    {
+        return $this->belongsToMany(Club::class, 'club_roles')
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    public function memberships(): HasMany
+    {
+        return $this->hasMany(Membership::class);
+    }
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
-    }
-
-    public function isAdmin(): bool
-    {
-        return $this->role === 'admin';
-    }
-
-    public function isOrganizer(): bool
-    {
-        return $this->role === 'organizer';
-    }
-
-    public function events(): HasMany
-    {
-        return $this->hasMany(Event::class, 'organizer_id');
-    }
-
-    public function isMember(): bool
-    {
-        return ! $this->isAdmin() && ! $this->isOrganizer();
-    }
-
-    public function registrations(): HasMany
-    {
-        return $this->hasMany(Registration::class);
-    }
-
-    public function attendances(): HasMany
-    {
-        return $this->hasMany(Attendance::class);
     }
 }
