@@ -10,6 +10,7 @@
             <span>ClubPilot</span>
         </a>
         @auth
+<<<<<<< HEAD
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cp-nav" aria-controls="cp-nav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -27,6 +28,12 @@
                     </li>
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('volunteers.*')]) @if (request()->routeIs('volunteers.*')) aria-current="page" @endif href="{{ route('volunteers.index') }}">Volunteering</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('service-hours.index') }}">Service hours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('certificates.index') }}">Certificates</a>
                     </li>
                     @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
                         @php($manageActive = request()->routeIs('events.index', 'events.create', 'events.show', 'events.edit', 'venues.*', 'reservations.index', 'reservations.show', 'events.reservations.*'))
@@ -69,6 +76,22 @@
                         </ul>
                     </li>
                 </ul>
+=======
+            <div class="navbar-nav ms-auto">
+                @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
+                    <a class="nav-link" href="{{ route('events.index') }}">Event proposals</a>
+                    <a class="nav-link" href="{{ route('venues.index') }}">Venues</a>
+                    <a class="nav-link" href="{{ route('reservations.index') }}">Reservations</a>
+                @endif
+                @if (auth()->user()->isAdmin())
+                    <a class="nav-link" href="{{ route('events.reviews.index') }}">Proposal review</a>
+                    <a class="nav-link" href="{{ route('reservations.reviews.index') }}">Venue request review</a>
+                @endif
+                <a class="nav-link" href="{{ route('volunteers.index') }}">Volunteering</a>
+                <a class="nav-link" href="{{ route('service-hours.index') }}">Service hours</a>
+                <a class="nav-link" href="{{ route('certificates.index') }}">Certificates</a>
+                <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>
+>>>>>>> origin/feature/f15
             </div>
         @endauth
     </div>

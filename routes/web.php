@@ -60,6 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/volunteer-opportunities/{opportunity}/apply', [VolunteerRecruitmentController::class, 'apply'])->name('volunteers.apply');
     Route::post('/volunteer-opportunities/{opportunity}/close', [VolunteerRecruitmentController::class, 'close'])->name('volunteers.close');
     Route::post('/volunteer-applications/{application}/review', [VolunteerRecruitmentController::class, 'reviewApplication'])->name('volunteers.applications.review');
+<<<<<<< HEAD
 
     // F08 — Event session and agenda scheduling.
     Route::get('/events/{event}/agenda', [AgendaController::class, 'index'])->name('agenda.index');
@@ -82,6 +83,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/events/{event}/check-in', [AttendanceController::class, 'store'])->name('attendance.store');
     Route::post('/registrations/{registration}/check-in', [AttendanceController::class, 'manual'])->name('attendance.manual');
     Route::delete('/attendances/{attendance}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
+=======
+    require __DIR__.'/volunteers.php';
+>>>>>>> origin/feature/f15
 });
 
 Route::get('/welcome', function () {
@@ -89,3 +93,7 @@ Route::get('/welcome', function () {
         'Content-Type' => 'text/html; charset=UTF-8',
     ]);
 })->name('welcome');
+
+require __DIR__.'/service_hours.php';
+
+require __DIR__.'/certificates.php';
