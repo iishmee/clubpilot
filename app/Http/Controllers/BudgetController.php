@@ -82,7 +82,7 @@ class BudgetController extends Controller
 
     return redirect()
         ->route('budgets.show', $budget)
-        ->with('success', 'Budget created successfully.');
+        ->with('status', 'Budget created successfully.');
     }
 
     public function show(string $id)
@@ -130,7 +130,7 @@ class BudgetController extends Controller
 
     return redirect()
         ->route('budgets.index')
-        ->with('success', 'Budget deleted successfully.');
+        ->with('status', 'Budget deleted successfully.');
     }
 
 
@@ -156,7 +156,7 @@ class BudgetController extends Controller
 
     return redirect()
         ->route('budgets.show', $budget)
-        ->with('success', 'Budget item added successfully.');
+        ->with('status', 'Budget item added successfully.');
     }
 
 }

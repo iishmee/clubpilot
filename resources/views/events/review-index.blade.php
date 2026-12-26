@@ -3,15 +3,31 @@
 @section('title', 'Proposal review · ClubPilot')
 
 @section('content')
-    <h1 class="h2 mb-3">Proposals awaiting review</h1>
+    <x-page-header eyebrow="Review" title="Proposals awaiting review">
+        Approve, request a revision or reject submitted event proposals.
+    </x-page-header>
     @forelse ($events as $event)
-        <article class="card card-body mb-3">
-            <h2 class="h5"><a href="{{ route('events.show', $event) }}">{{ $event->title ?: 'Untitled legacy event' }}</a> <small class="text-muted">· {{ $event->club_name ?: 'Unassigned' }}</small></h2>
-            <p class="mb-1">Submitted by {{ $event->organizer?->name ?? 'Unassigned' }} · {{ $event->submitted_at?->format('M j, Y H:i') }}</p>
-            <p class="mb-0">{{ $event->description }}</p>
+        <article class="card card-body cp-list-card mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <div class="min-w-0">
+                    <p class="cp-eyebrow mb-1">{{ $event->club_name ?: 'Unassigned' }}</p>
+                    <h2 class="cp-card-title"><a class="text-reset" href="{{ route('events.show', $event) }}">{{ $event->title ?: 'Untitled legacy event' }}</a></h2>
+                </div>
+                <x-status.event :status="$event->proposal_status" />
+            </div>
+            <ul class="cp-meta mb-2">
+                <li><x-icon name="user" size="14" />Submitted by {{ $event->organizer?->name ?? 'Unassigned' }}</li>
+                <li><x-icon name="send" size="14" />{{ $event->submitted_at?->format('M j, Y H:i') }}</li>
+            </ul>
+            <p class="mb-3 text-body-secondary">{{ str($event->description)->limit(280) }}</p>
+            <div>
+                <a class="btn btn-primary btn-sm" href="{{ route('events.show', $event) }}">Review proposal<x-icon name="arrow-right" size="14" /></a>
+            </div>
         </article>
     @empty
-        <p>No proposals are awaiting review.</p>
+        <x-empty-state icon="check-circle" title="You’re all caught up">
+            No proposals are awaiting review.
+        </x-empty-state>
     @endforelse
-    {{ $events->links() }}
+    <x-pagination :paginator="$events" />
 @endsection

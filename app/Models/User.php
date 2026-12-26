@@ -46,13 +46,18 @@ class User extends Authenticatable
         return $this->hasMany(Event::class, 'organizer_id');
     }
 
-    public function feedbacks(): HasMany
+    public function isMember(): bool
     {
-    return $this->hasMany(Feedback::class);
+        return ! $this->isAdmin() && ! $this->isOrganizer();
     }
 
-    public function improvementActions(): HasMany
+    public function registrations(): HasMany
     {
-    return $this->hasMany(ImprovementAction::class, 'created_by');
+        return $this->hasMany(Registration::class);
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
     }
 }

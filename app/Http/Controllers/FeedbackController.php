@@ -110,7 +110,7 @@ class FeedbackController extends Controller
 
         return redirect()
             ->route('feedback.index')
-            ->with('success', 'Your feedback has been submitted successfully.');
+            ->with('status', 'Your feedback has been submitted successfully.');
     }
 
     /**
