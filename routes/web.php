@@ -28,6 +28,8 @@ Route::post('/logout', [SessionController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
+require __DIR__.'/expenses.php';
+
 Route::view('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
