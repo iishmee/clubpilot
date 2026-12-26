@@ -74,9 +74,18 @@ class Event extends Model
 
     public function attendances(): HasMany
     {
+        
         return $this->hasMany(Attendance::class);
     }
+    public function budget(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Budget::class);
+    }
 
+    public function feedbacks(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
+    }
     public function isApproved(): bool
     {
         return $this->proposal_status === self::STATUS_APPROVED;
