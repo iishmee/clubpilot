@@ -15,6 +15,8 @@ Route::get('/', function () {
     return view(auth()->check() ? 'dashboard' : 'auth.login');
 })->name('home');
 
+require __DIR__.'/analytics.php';
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionController::class, 'create'])->name('login');
     Route::post('/login', [SessionController::class, 'store'])
