@@ -20,6 +20,7 @@ class ShiftService
         return Shift::query()->create([
             'volunteer_opportunity_id' => $opportunity->id,
             'title' => $data['title'],
+            'duties' => $data['duties'] ?? null,
             'starts_at' => $data['starts_at'],
             'ends_at' => $data['ends_at'],
             'capacity' => $data['capacity'],

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Budget;
+use App\Models\BudgetItem;
 use App\Services\BudgetService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -180,5 +181,37 @@ class BudgetController extends Controller
         $service->review($budget, $request->user(), $data['decision'], $data['feedback'] ?? null);
 
         return back()->with('status', 'Budget review recorded.');
+    }
+
+    public function updateItem(Request $request, Budget $budget, BudgetItem $item)
+    {
+        $data = $request->validate(['description' => ['required', 'string', 'max:255'], 'quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'unit_cost' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99']]);
+        $this->changeItem($request, $budget, $item, $data);
+
+        return back()->with('status', 'Budget item updated.');
+    }
+
+    public function removeItem(Request $request, Budget $budget, BudgetItem $item)
+    {
+        $this->changeItem($request, $budget, $item, null);
+
+        return back()->with('status', 'Budget item removed.');
+    }
+
+    private function changeItem(Request $request, Budget $budget, BudgetItem $item, ?array $data): void
+    {
+        abort_unless($request->user()->isAdmin() || ($request->user()->isOrganizer() && (int) $budget->event->organizer_id === (int) $request->user()->id), 403);
+        abort_unless((int) $item->budget_id === (int) $budget->id, 404);
+        DB::transaction(function () use ($budget, $item, $data): void {
+            $locked = Budget::query()->lockForUpdate()->findOrFail($budget->id);
+            abort_unless(in_array($locked->status, ['draft', 'revision_requested'], true), 409);
+            $lockedItem = $locked->items()->lockForUpdate()->findOrFail($item->id);
+            if ($data === null) {
+                $lockedItem->delete();
+            } else {
+                $lockedItem->update($data);
+            }
+        });
     }
 }

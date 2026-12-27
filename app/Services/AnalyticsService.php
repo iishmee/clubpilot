@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Budget;
+use App\Models\BudgetItem;
 use App\Models\Club;
 use App\Models\Event;
 use App\Models\ExpenseClaim;
@@ -179,7 +180,7 @@ class AnalyticsService
                 ->whereHas('opportunity', fn ($q) => $q->whereIn('event_id', $eventIds))->sum('hours'),
             'dues_expected' => (clone $dues)->sum('amount'),
             'dues_collected' => (clone $dues)->where('status', 'paid')->sum('amount'),
-            'approved_budgets' => $approvedBudgets->sum('total_amount'),
+            'approved_budgets' => BudgetItem::decimalFromCents($approvedBudgets->sum('total_cents')),
             'expenses_claimed' => (clone $expenses)->sum('amount'),
             'expenses_approved' => (clone $expenses)->whereIn('status', ['approved', 'reimbursed'])->sum('amount'),
             'reimbursements' => Reimbursement::query()->whereIn('expense_claim_id', (clone $expenses)->select('id'))->sum('amount'),

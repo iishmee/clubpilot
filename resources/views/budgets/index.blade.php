@@ -54,7 +54,7 @@
                                 </td>
 
                                 <td>
-                                    {{ number_format($budget->total_amount, 2) }}
+                                    {{ $budget->total_amount }}
                                 </td>
 
                                 <td>

@@ -30,9 +30,9 @@ class BudgetItem extends Model
         return $this->belongsTo(Budget::class);
     }
 
-    public function getTotalCostAttribute(): float
+    public function getTotalCostAttribute(): string
     {
-        return $this->total_cents / 100;
+        return self::decimalFromCents($this->total_cents);
     }
 
     public function getTotalCentsAttribute(): int
@@ -41,5 +41,10 @@ class BudgetItem extends Model
         $cents = ((int) $parts[0] * 100) + (int) str_pad($parts[1] ?? '', 2, '0');
 
         return (int) $this->quantity * $cents;
+    }
+
+    public static function decimalFromCents(int $cents): string
+    {
+        return intdiv($cents, 100).'.'.str_pad((string) ($cents % 100), 2, '0', STR_PAD_LEFT);
     }
 }

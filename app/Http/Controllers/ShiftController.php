@@ -50,6 +50,7 @@ class ShiftController extends Controller
 
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'duties' => ['nullable', 'string', 'max:5000'],
             'starts_at' => ['required', 'date'],
             'ends_at' => ['required', 'date', 'after:starts_at'],
             'capacity' => ['required', 'integer', 'min:1', 'max:500'],

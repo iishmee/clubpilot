@@ -45,7 +45,7 @@
             <h5 class="mb-0">Total Budget</h5>
 
             <h4 class="text-primary mb-0">
-                {{ number_format($budget->total_amount, 2) }}
+                {{ $budget->total_amount }}
             </h4>
         </div>
 
@@ -91,7 +91,7 @@
                                 </td>
 
                                 <td>
-                                    {{ number_format($item->total_cost, 2) }}
+                                    {{ $item->total_cost }}
                                 </td>
                             </tr>
                         @endforeach
@@ -226,4 +226,14 @@
     @endforeach</ul>
 </section>
 
+@if (in_array($budget->status, ['draft', 'revision_requested']) && (auth()->user()->isAdmin() || $budget->event->organizer_id === auth()->id()))
+<section class="card card-body my-3"><h2 class="h5">Revise budget items</h2>
+@foreach ($budget->items as $item)
+<div class="border-bottom pb-3 mb-3"><form method="POST" action="{{ route('budgets.items.update', [$budget, $item]) }}" class="row g-2">@csrf @method('PUT')
+<div class="col-sm-6"><label class="form-label" for="item-description-{{ $item->id }}">Description</label><input class="form-control" id="item-description-{{ $item->id }}" name="description" value="{{ $item->description }}" required></div>
+<div class="col-sm-3"><label class="form-label" for="item-quantity-{{ $item->id }}">Quantity</label><input class="form-control" id="item-quantity-{{ $item->id }}" type="number" name="quantity" min="1" value="{{ $item->quantity }}" required></div>
+<div class="col-sm-3"><label class="form-label" for="item-cost-{{ $item->id }}">Unit cost</label><input class="form-control" id="item-cost-{{ $item->id }}" type="number" name="unit_cost" min="0" step="0.01" value="{{ $item->unit_cost }}" required></div>
+<div class="col-12"><button class="btn btn-outline-primary">Save item</button></div></form>
+<form method="POST" action="{{ route('budgets.items.destroy', [$budget, $item]) }}" class="mt-2">@csrf @method('DELETE')<button class="btn btn-outline-danger">Remove item</button></form></div>
+@endforeach</section>@endif
 @endsection

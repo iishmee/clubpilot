@@ -32,10 +32,15 @@ class Budget extends Model
         return $this->hasMany(BudgetItem::class);
     }
 
-    public function getTotalAmountAttribute(): float
+    public function getTotalCentsAttribute(): int
     {
         $cents = ($this->relationLoaded('items') ? $this->items : $this->items()->get())->sum(fn ($item) => $item->total_cents);
 
-        return $cents / 100;
+        return $cents;
+    }
+
+    public function getTotalAmountAttribute(): string
+    {
+        return BudgetItem::decimalFromCents($this->total_cents);
     }
 }

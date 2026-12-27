@@ -33,6 +33,7 @@
                     <label class="form-label" for="capacity">Volunteers needed</label>
                     <input class="form-control" type="number" min="1" id="capacity" name="capacity" value="{{ old('capacity', 1) }}" required>
                 </div>
+                <div class="col-12"><label class="form-label" for="duties">Shift duties</label><textarea class="form-control" id="duties" name="duties" maxlength="5000">{{ old('duties') }}</textarea></div>
                 <div class="col-12">
                     <button class="btn btn-primary">Add shift</button>
                 </div>
@@ -56,6 +57,7 @@
                 @endif
             </div>
 
+            @if ($shift->duties)<p class="mt-2">Duties: {{ $shift->duties }}</p>@endif
             <ul class="list-unstyled mt-2 mb-2">
                 @forelse ($shift->assignments as $assignment)
                     <li class="d-flex justify-content-between align-items-center py-1">

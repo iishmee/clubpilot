@@ -15,7 +15,7 @@
                     @foreach ($assignments as $assignment)
                         <tr>
                             <td>{{ $assignment->shift->opportunity?->event?->title }}</td>
-                            <td>{{ $assignment->shift->opportunity?->title }}</td>
+                            <td>{{ $assignment->shift->opportunity?->title }}@if ($assignment->shift->duties)<div class="small text-muted">{{ $assignment->shift->duties }}</div>@endif</td>
                             <td>{{ $assignment->shift->starts_at->format('M j, Y H:i') }}</td>
                             <td>{{ $assignment->shift->ends_at->format('M j, Y H:i') }}</td>
                         </tr>
