@@ -1,0 +1,182 @@
+{
+  "viewport": "mobile",
+  "size": {
+    "width": 390,
+    "height": 844
+  },
+  "baseURL": "http://127.0.0.1:8772",
+  "startedAt": "2026-12-27T12:54:57.471Z",
+  "checks": [
+    {
+      "feature": "AUTH",
+      "label": "admin-normal-session-login",
+      "pass": true
+    },
+    {
+      "feature": "AUTH",
+      "label": "organizer-normal-session-login",
+      "pass": true
+    },
+    {
+      "feature": "AUTH",
+      "label": "officer-normal-session-login",
+      "pass": true
+    },
+    {
+      "feature": "AUTH",
+      "label": "treasurer-normal-session-login",
+      "pass": true
+    },
+    {
+      "feature": "AUTH",
+      "label": "member-normal-session-login",
+      "pass": true
+    },
+    {
+      "feature": "AUTH",
+      "label": "volunteer-normal-session-login",
+      "pass": true
+    },
+    {
+      "feature": "F01",
+      "label": "proposal-upload-and-approval",
+      "pass": true
+    },
+    {
+      "feature": "F02",
+      "label": "success-message-visible",
+      "pass": true
+    },
+    {
+      "feature": "F02",
+      "label": "membership-application-and-officer-approval",
+      "pass": true
+    },
+    {
+      "feature": "F03",
+      "label": "vote-and-publish-results",
+      "pass": true
+    },
+    {
+      "feature": "F04",
+      "label": "payment-submit-review-and-receipt",
+      "pass": true
+    },
+    {
+      "feature": "F05",
+      "label": "equipment-request-approve-issue-return",
+      "pass": true
+    },
+    {
+      "feature": "F06",
+      "label": "event-revision-validation-and-approval",
+      "pass": true
+    },
+    {
+      "feature": "F07",
+      "label": "venue-request-and-approval",
+      "pass": true
+    },
+    {
+      "feature": "F08",
+      "label": "agenda-create-and-display",
+      "pass": true
+    },
+    {
+      "feature": "F09",
+      "label": "waitlist-promotion",
+      "pass": true
+    },
+    {
+      "feature": "F10",
+      "label": "invalid-code-and-authorized-checkin",
+      "pass": true
+    },
+    {
+      "feature": "F11",
+      "label": "volunteer-application-acceptance",
+      "pass": true
+    },
+    {
+      "feature": "F12",
+      "label": "shift-create-assign-and-volunteer-schedule",
+      "pass": true
+    },
+    {
+      "feature": "F13",
+      "label": "task-progress-evidence-and-supervisor-verification",
+      "pass": true
+    },
+    {
+      "feature": "F14",
+      "label": "timed-hours-submission-and-review",
+      "pass": true
+    },
+    {
+      "feature": "F15",
+      "label": "participant-volunteer-pdf-downloads-and-verification",
+      "pass": true
+    },
+    {
+      "feature": "F16",
+      "label": "budget-revision-and-approval",
+      "pass": true
+    },
+    {
+      "feature": "F17",
+      "label": "private-receipt-upload-review-and-reimbursement",
+      "pass": true
+    },
+    {
+      "feature": "F18",
+      "label": "announcement-notification-and-read-status",
+      "pass": true
+    },
+    {
+      "feature": "F19",
+      "label": "attendee-feedback-and-improvement-action",
+      "pass": true
+    },
+    {
+      "feature": "F20",
+      "label": "filtered-analytics-and-csv-download",
+      "pass": true
+    },
+    {
+      "feature": "AUTH",
+      "label": "cross-role-access-boundaries",
+      "pass": true
+    }
+  ],
+  "downloads": [
+    {
+      "name": "member-certificate",
+      "filename": "member-certificate-certificate-CP-2026-UWTKEVIT.pdf",
+      "bytes": 1963
+    },
+    {
+      "name": "volunteer-certificate",
+      "filename": "volunteer-certificate-certificate-CP-2026-WADIYML0.pdf",
+      "bytes": 1967
+    },
+    {
+      "name": "supporting-receipt",
+      "filename": "supporting-receipt-tD5xdjtzmlzIaxIeHYOL0C2rkUgvTxUreEctolM0.pdf",
+      "bytes": 918
+    },
+    {
+      "name": "analytics",
+      "filename": "analytics-clubpilot-analytics.csv",
+      "bytes": 349
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-27T12:55:24.675Z",
+  "summary": {
+    "checks": 28,
+    "passed": 28,
+    "failed": 0,
+    "downloads": 4,
+    "pageErrors": 0
+  }
+}

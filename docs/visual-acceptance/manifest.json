@@ -1,0 +1,1165 @@
+{
+  "base_commit": "a60877f7c09ca25b17a243da6d1d2d6621875429",
+  "browser": "Chrome 159.0.8154.113",
+  "viewports": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "tablet": [
+      768,
+      1024
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "files": [
+    {
+      "file": "before/approved-budget-mutation-controls.png",
+      "bytes": 135583,
+      "sha256": "fff54080707458c73f9f215a205f1af2b5df675b56cffd82c762a70105f0e049"
+    },
+    {
+      "file": "before/missing-success-message.png",
+      "bytes": 94931,
+      "sha256": "b8c32e4988d7698390628ba283d8008f772b15a222d621b429e25a346afed4e7"
+    },
+    {
+      "file": "before/navigation-overflow.png",
+      "bytes": 262525,
+      "sha256": "73caeb21676ffc7418773c1b8b3549db5281d472d8098f0f241fb84a4d7c2bd8"
+    },
+    {
+      "file": "desktop-workflows/F01-approved.png",
+      "bytes": 100178,
+      "sha256": "6eaa27f845d1e9df8d9a158c63b1a80353ddf7180b0e3692a117f1cce0b7195b"
+    },
+    {
+      "file": "desktop-workflows/F01-proposal-submitted.png",
+      "bytes": 78897,
+      "sha256": "2cf4e4ff2b5cd56caf5dc02a156b33cae62054a1c332fd308dc0f6c04eadefb2"
+    },
+    {
+      "file": "desktop-workflows/F02-membership-approved.png",
+      "bytes": 102670,
+      "sha256": "5ce7e0910f9e28021f0e30a8bfb3f8a96d60b2f66bd9ffdc460815277b26eac2"
+    },
+    {
+      "file": "desktop-workflows/F03-results-published.png",
+      "bytes": 148901,
+      "sha256": "1013e3fea83c02969750582f319982a546e2d0c68477e845ae2b9464eae51164"
+    },
+    {
+      "file": "desktop-workflows/F03-vote-recorded.png",
+      "bytes": 142047,
+      "sha256": "2ec59378364b7493771a3d518cf3e65fbcb3adfd981bcca51bd823463e970b0f"
+    },
+    {
+      "file": "desktop-workflows/F04-payment-submitted.png",
+      "bytes": 138021,
+      "sha256": "04a71f03882cbe97bf7c9d9d05ccac12969fdb190ac09e20835a14739ec7acf8"
+    },
+    {
+      "file": "desktop-workflows/F04-receipt.png",
+      "bytes": 108430,
+      "sha256": "3edd6e98a2cc7ed1c22bc240a5b5dd506b1c5515a240482cf1d4c780646ae6bc"
+    },
+    {
+      "file": "desktop-workflows/F05-request-submitted.png",
+      "bytes": 144628,
+      "sha256": "b5e3f027f51b354ef401f7b02d7871ffd54474477daef343e72dd99a8e1117c8"
+    },
+    {
+      "file": "desktop-workflows/F05-returned.png",
+      "bytes": 146081,
+      "sha256": "a286b77a30a1723103d2bff41a42e31e02b1e715838dba690d31563772ae6d40"
+    },
+    {
+      "file": "desktop-workflows/F06-approved-event.png",
+      "bytes": 148805,
+      "sha256": "37f7c0b5aa4c0ce8c27293d726830f3d3551ff04705a181f6e85db2f28c0747c"
+    },
+    {
+      "file": "desktop-workflows/F06-required-feedback-validation.png",
+      "bytes": 148375,
+      "sha256": "9e61933b17c2021263cb05097def9374c9377d60bda664d2b53ba17eb9c3b932"
+    },
+    {
+      "file": "desktop-workflows/F07-approved-reservation.png",
+      "bytes": 82965,
+      "sha256": "8b0424dc8536e47ac800759f721ead7294e88bbcef82a8da87e1d9dad55447e0"
+    },
+    {
+      "file": "desktop-workflows/F08-agenda.png",
+      "bytes": 74098,
+      "sha256": "c1b5b8f7be4be3006ceecef9502168136ae5842505e8c6d3b5eb8e27bbf0b698"
+    },
+    {
+      "file": "desktop-workflows/F09-promoted.png",
+      "bytes": 67791,
+      "sha256": "4cf938da339e2aa53e0df8b84904dea19b5e0857c5f8da56b1b9bd04ec4af7ba"
+    },
+    {
+      "file": "desktop-workflows/F09-waitlisted.png",
+      "bytes": 67891,
+      "sha256": "40e5217429b39c83b1290648f63a30a5e0636e3152b53d49a95f07a13d2e419b"
+    },
+    {
+      "file": "desktop-workflows/F10-checked-in.png",
+      "bytes": 105501,
+      "sha256": "0c6ba7246fe04d706231d44bf06104e70acaccae9b4b32a340095aca6d0d734e"
+    },
+    {
+      "file": "desktop-workflows/F10-invalid-code.png",
+      "bytes": 120778,
+      "sha256": "1b7f124828213755f76b31561f5fc70bcab20de2b3406e15b0e2cdd7f87b1032"
+    },
+    {
+      "file": "desktop-workflows/F11-accepted.png",
+      "bytes": 97307,
+      "sha256": "682456de8271a72870793f37172df2b03ffb487c1a536577cc0a9280d724b731"
+    },
+    {
+      "file": "desktop-workflows/F12-assigned-schedule.png",
+      "bytes": 71254,
+      "sha256": "c640b1679e23d824c24fd02c858123e964a851d2eb3e2ca6529f94f29af7cc33"
+    },
+    {
+      "file": "desktop-workflows/F13-evidence-submitted.png",
+      "bytes": 71195,
+      "sha256": "31dbd0bfb108ac124c8744eb731a35f62e51a07bbbcfe0432f6b1253da6837a2"
+    },
+    {
+      "file": "desktop-workflows/F13-evidence-verified.png",
+      "bytes": 104812,
+      "sha256": "c9933f077e7f461fff5210754ea7e05055f0295ad67b5b9b7461a7a95c7c664e"
+    },
+    {
+      "file": "desktop-workflows/F13-invalid-evidence-validation.png",
+      "bytes": 86726,
+      "sha256": "8aab1e88426bec129957d93de9bc8b8b142731a1b6c4eb03f924eb777cd7fec6"
+    },
+    {
+      "file": "desktop-workflows/F14-hours-approved.png",
+      "bytes": 98553,
+      "sha256": "41a4bab66dfb8a20e7294d41c0bec2cec33e5a55aa373df7dee405af1272989a"
+    },
+    {
+      "file": "desktop-workflows/F14-hours-submitted.png",
+      "bytes": 89801,
+      "sha256": "2677244ec5abf79878432eb4d6ccbfc4df971fa3ded757cc1f3822dfa9748457"
+    },
+    {
+      "file": "desktop-workflows/F15-issued-certificates.png",
+      "bytes": 102577,
+      "sha256": "5ee55e185f14fd39d6d110f3f5a06de41186e0c09cac7f6ead364fc4cf9f93c9"
+    },
+    {
+      "file": "desktop-workflows/F15-member-download.png",
+      "bytes": 55705,
+      "sha256": "68f485535a299f03310a2f67c460601774493daccd3534dfc09f4d203848e569"
+    },
+    {
+      "file": "desktop-workflows/F15-volunteer-download.png",
+      "bytes": 56996,
+      "sha256": "f56fbea1c741c647af0076e51b428a20954f129454b7ac05244946e406aa4a10"
+    },
+    {
+      "file": "desktop-workflows/F16-budget-approved.png",
+      "bytes": 114848,
+      "sha256": "2d34f516f2bf8f66e81902c9ecdca9a351924aa2a174f6a772aadd11d900fe3f"
+    },
+    {
+      "file": "desktop-workflows/F16-budget-revision.png",
+      "bytes": 176225,
+      "sha256": "0d0e3a483da875c310018d56b43c4c8a5c5f239de588a596d47b2e94a262ae35"
+    },
+    {
+      "file": "desktop-workflows/F17-receipt-uploaded.png",
+      "bytes": 102472,
+      "sha256": "c00e45de8a7e3a51c567a713c133d423d9e75b2c240c2fc8738f16b05b8ed9c0"
+    },
+    {
+      "file": "desktop-workflows/F17-reimbursed.png",
+      "bytes": 127561,
+      "sha256": "2e28a9023913bc7d707d29e554ab688297cb1d778548560c780950ce3ccbfcdb"
+    },
+    {
+      "file": "desktop-workflows/F18-announcement-posted.png",
+      "bytes": 67675,
+      "sha256": "c7e6d385b3738f4a89d113cd0f329459089725a1375b26eb31d02915f820b623"
+    },
+    {
+      "file": "desktop-workflows/F18-notification-read.png",
+      "bytes": 55378,
+      "sha256": "8a71418dc14f68c0e930a124876127562ddc7f0fe78b9081a5097045917e625d"
+    },
+    {
+      "file": "desktop-workflows/F18-scheduled-publication.png",
+      "bytes": 54434,
+      "sha256": "2a1b2bbd1cdf1d7779994911db679bbfdf013be66ab318bc747427b8f758653c"
+    },
+    {
+      "file": "desktop-workflows/F19-feedback-submitted.png",
+      "bytes": 76258,
+      "sha256": "fd43424ee12ce17cb196020984a1ac189654dce1872762df3504f12329840bf2"
+    },
+    {
+      "file": "desktop-workflows/F19-improvement-action.png",
+      "bytes": 102112,
+      "sha256": "60914d50e58280278b2a386e2082fceee34d2ac2f9e8690248304464ea90fc27"
+    },
+    {
+      "file": "desktop-workflows/F20-filtered-analytics.png",
+      "bytes": 191198,
+      "sha256": "ed75f5ac3dbce2bec81926801a503ba9929de6f135430277dd745bcb3e59b63b"
+    },
+    {
+      "file": "desktop-workflows/analytics-clubpilot-analytics.csv",
+      "bytes": 349,
+      "sha256": "7890955c38216721cdc8d5fb01fe4421d35452a979342187a25482f335c292fd"
+    },
+    {
+      "file": "desktop-workflows/member-certificate-certificate-CP-2026-VW5INAKI.pdf",
+      "bytes": 1962,
+      "sha256": "6502c30320162196832ad704569bc54c991f1132ae8dc1db6edcbf186c4a1235"
+    },
+    {
+      "file": "desktop-workflows/report.json",
+      "bytes": 3968,
+      "sha256": "7c4c8048fe3ee9047ed257c98194a4e49132928f1562c67c3f039a7164cbcb11"
+    },
+    {
+      "file": "desktop-workflows/supporting-receipt-i9eEqd6CJBkHj16hEM2Cj1TfXhBckjTYloGf2K8F.pdf",
+      "bytes": 918,
+      "sha256": "70044cab4f77f22de4eafb688743c6bb9ffbbf6ff04cd1c414d66c0996af009c"
+    },
+    {
+      "file": "desktop-workflows/volunteer-certificate-certificate-CP-2026-BO1MRC9M.pdf",
+      "bytes": 1967,
+      "sha256": "feb9904a7f31194a93b13d7e20bc38fd5948b3be9ee55ba6f19328aea553e99d"
+    },
+    {
+      "file": "gallery/desktop-F01-admin.png",
+      "bytes": 79640,
+      "sha256": "476979731eb0b06336a9e18cca9e2675295305bc9604e2d9a756138fcd6027b5"
+    },
+    {
+      "file": "gallery/desktop-F02-officer.png",
+      "bytes": 162246,
+      "sha256": "bd180cd10f31fa1b261ea473ebf8b7117ae823fb34fdabd0ea03bbd1f4b760c2"
+    },
+    {
+      "file": "gallery/desktop-F03-member.png",
+      "bytes": 128291,
+      "sha256": "c19e8b45b43c5e814fa10d2a916e3ca9d0c0f5c64f1f043270668b4dfc15faf7"
+    },
+    {
+      "file": "gallery/desktop-F04-treasurer.png",
+      "bytes": 170700,
+      "sha256": "cd22670d58c4e0bf0e55ce06065b5aa45250aada6c634f9b1acd38489291624b"
+    },
+    {
+      "file": "gallery/desktop-F05-officer.png",
+      "bytes": 137449,
+      "sha256": "05599c484785a864ad577c8057d801c5753f93a823dd50a306b4995f164efa90"
+    },
+    {
+      "file": "gallery/desktop-F06-admin.png",
+      "bytes": 125030,
+      "sha256": "d3420607012dfd7746acb8ff3f5c79a9fe02ae2b3e3646c562e4b7850e144cd8"
+    },
+    {
+      "file": "gallery/desktop-F07-admin.png",
+      "bytes": 95100,
+      "sha256": "6df469c135658760be24ed3a4a99d1b6117c598178647ede42a4ab978c65e5d7"
+    },
+    {
+      "file": "gallery/desktop-F08-organizer.png",
+      "bytes": 72794,
+      "sha256": "e0888dc8548e82d03d07993acc7e1a6d44e4a5f77531f5a771c8d2876d27beb8"
+    },
+    {
+      "file": "gallery/desktop-F09-member.png",
+      "bytes": 101978,
+      "sha256": "e57e6e14a7b2b68e5b53d8027fb62e65c95bd21f95003c13622cf9bd827e0e21"
+    },
+    {
+      "file": "gallery/desktop-F10-organizer.png",
+      "bytes": 101819,
+      "sha256": "6194607d4cd83b2a3b0b87ded7a21897e1b64135b79861c43da467bbd5d16f44"
+    },
+    {
+      "file": "gallery/desktop-F11-organizer.png",
+      "bytes": 93933,
+      "sha256": "434cacc8cf0dff6395a958e62c1d3aef67e7986a092f4c81f21e3ba2c8fbc1c6"
+    },
+    {
+      "file": "gallery/desktop-F12-organizer.png",
+      "bytes": 123024,
+      "sha256": "06f5682d8424d9a6b5b8a14b7ea1df9ba35e98b170fbe6e6597a59fc9f064cd5"
+    },
+    {
+      "file": "gallery/desktop-F13-volunteer.png",
+      "bytes": 65928,
+      "sha256": "bf1f500599ec55302742d5fe3278904154016d03fb4e4f060d51300f2b570a4a"
+    },
+    {
+      "file": "gallery/desktop-F14-organizer.png",
+      "bytes": 95888,
+      "sha256": "5df2d2c7a80aabe097ce92d53cdec0acaa2dbb16750478211405c0c9e672d4e0"
+    },
+    {
+      "file": "gallery/desktop-F15-organizer.png",
+      "bytes": 98441,
+      "sha256": "917564a499c090ebe61606137f79cd5013145703f5d22121d0afcded36a30f2d"
+    },
+    {
+      "file": "gallery/desktop-F16-organizer.png",
+      "bytes": 110235,
+      "sha256": "d0a19e2469e2c911e2b29fa05034a3ec2cf1e3375068fdb2218ed2c510a43da1"
+    },
+    {
+      "file": "gallery/desktop-F17-admin.png",
+      "bytes": 116081,
+      "sha256": "3f9b96464515fa93e9bc13b199d0717f753443c08ef788e01b9891232d1fbff3"
+    },
+    {
+      "file": "gallery/desktop-F18-member.png",
+      "bytes": 70001,
+      "sha256": "3b3eba22ffb29207cdde5359fccb61a93d4fd13abbe5c99ce4a7ef23661a456a"
+    },
+    {
+      "file": "gallery/desktop-F19-organizer.png",
+      "bytes": 92897,
+      "sha256": "99a4850e6b2df0d2238b13dbfc1c68cfc2c6476d9c9f84ec4130da76106ef8a1"
+    },
+    {
+      "file": "gallery/desktop-F20-admin.png",
+      "bytes": 205132,
+      "sha256": "81d1e00cd2db21563df0a0bdedbb90c4472cbef7d9e2fa3cda56e4cce87c3d6f"
+    },
+    {
+      "file": "gallery/desktop-admin-dashboard.png",
+      "bytes": 256899,
+      "sha256": "d20cc0e328577e975f9461f47e15a9019e1ca1061534e91d663a89cd4a3fc824"
+    },
+    {
+      "file": "gallery/desktop-admin-navigation-menu.png",
+      "bytes": 263351,
+      "sha256": "b962c21b36e1deaed8b9e09f7beb7b2f4b7c6c81f8ed22ab294690dee95d694f"
+    },
+    {
+      "file": "gallery/desktop-member-dashboard.png",
+      "bytes": 218531,
+      "sha256": "25b6d712f02d4f51d81c06c5c5a8638ccf823fe0a833a11b77087b0381b5111c"
+    },
+    {
+      "file": "gallery/desktop-member-navigation-menu.png",
+      "bytes": 224163,
+      "sha256": "883bcf17205f7b9ffd8e26e391b0a11499eb93606f264a780a5dbe653f45b1b3"
+    },
+    {
+      "file": "gallery/desktop-officer-dashboard.png",
+      "bytes": 219789,
+      "sha256": "ae9eb9005a6e8f51a9d46382ff0f6ad4bd0493c712ce2b76fcb3742d35a6d183"
+    },
+    {
+      "file": "gallery/desktop-officer-navigation-menu.png",
+      "bytes": 225496,
+      "sha256": "ebb831fc6bf70adbe31da16e0de05f650e94f3060491558433c1d3bbe674b47e"
+    },
+    {
+      "file": "gallery/desktop-organizer-dashboard.png",
+      "bytes": 244430,
+      "sha256": "332090bfff573b573e25afdbae9037e8b479263cd7bddec9df89dbe825dd8062"
+    },
+    {
+      "file": "gallery/desktop-organizer-navigation-menu.png",
+      "bytes": 250727,
+      "sha256": "0ccbfe308e069594d0285d9ebc4a602b9d878c1cf43282b5c804c4aa13e8899f"
+    },
+    {
+      "file": "gallery/desktop-treasurer-dashboard.png",
+      "bytes": 220420,
+      "sha256": "d62bae4195e72494ff3756fc4a8426a90a773b4a0a8b6a4bb48f2ee4d6038e68"
+    },
+    {
+      "file": "gallery/desktop-treasurer-navigation-menu.png",
+      "bytes": 227875,
+      "sha256": "c69616ec90fd55284d414a57a399f2030943fda2760679bac90fb0f2efe8ebe8"
+    },
+    {
+      "file": "gallery/desktop-volunteer-dashboard.png",
+      "bytes": 219035,
+      "sha256": "022463787565f9f8f7cc50d8a05a8593ffe79b75e5f7e37c75ca6362aaad4d7e"
+    },
+    {
+      "file": "gallery/desktop-volunteer-navigation-menu.png",
+      "bytes": 224755,
+      "sha256": "42c9b50a2c5eb8998f15f722fab8a6e757d0d156c0286aee1d5d99f04db3d868"
+    },
+    {
+      "file": "gallery/mobile-F01-admin.png",
+      "bytes": 50202,
+      "sha256": "f2a19698dd7010ca736777ff05867c4d88c7b3ae6e3cdc7629f1a42ddb52c78c"
+    },
+    {
+      "file": "gallery/mobile-F02-officer.png",
+      "bytes": 121129,
+      "sha256": "369c2978a879e4ee1d5ca5aae13a7aaa89ff3f8b1897150adb30d271be6f49ab"
+    },
+    {
+      "file": "gallery/mobile-F03-member.png",
+      "bytes": 102543,
+      "sha256": "537456790c194c943d498a86eb27a78fc81517165c099cfb05ea9cd10646eeaf"
+    },
+    {
+      "file": "gallery/mobile-F04-treasurer.png",
+      "bytes": 118841,
+      "sha256": "88e00bd179a2e10ad277597573dcd5558a1efebff2a4a927111bd27dc2bf9da3"
+    },
+    {
+      "file": "gallery/mobile-F05-officer.png",
+      "bytes": 124119,
+      "sha256": "6e9db5916009ab43e15342d18c3999a2a2d8bb0906705782ac7535b04e9d1610"
+    },
+    {
+      "file": "gallery/mobile-F06-admin.png",
+      "bytes": 95765,
+      "sha256": "608fee1a7dee5194656da57add1a55a2663aa88213726c2425a7e9d8ab793c0a"
+    },
+    {
+      "file": "gallery/mobile-F07-admin.png",
+      "bytes": 67511,
+      "sha256": "bb2f6582955f4b5961673816762011e8670dcad02c802cd44ccb41891dd5d8d4"
+    },
+    {
+      "file": "gallery/mobile-F08-organizer.png",
+      "bytes": 44325,
+      "sha256": "e40c2cb4a78e945d4ce82ce98082514bd383534b079e794cae264069cabf77ca"
+    },
+    {
+      "file": "gallery/mobile-F09-member.png",
+      "bytes": 74855,
+      "sha256": "e7b8f0c9f1535a361e13f4f0a309bb475eefa108a780aca538c9f22e1eb2de43"
+    },
+    {
+      "file": "gallery/mobile-F10-organizer.png",
+      "bytes": 78015,
+      "sha256": "2db0375dc9e061d9e5881ccf0225ac535c11d9ecd19ae77c483f2bbe6fce28b4"
+    },
+    {
+      "file": "gallery/mobile-F11-organizer.png",
+      "bytes": 64759,
+      "sha256": "2f031c87a9a9bcc29017e1952a602c2e64d4633fb02ef44e2785d41577564ea5"
+    },
+    {
+      "file": "gallery/mobile-F12-organizer.png",
+      "bytes": 97107,
+      "sha256": "865caaee8dcdb30f13dc3dc9b4436b2bb4ad4a74faf915288be7d133503f79e2"
+    },
+    {
+      "file": "gallery/mobile-F13-volunteer.png",
+      "bytes": 44678,
+      "sha256": "2f7c47101d5c3e348146a71fb7ab176e43c854977e37b28b7103f62732e0723b"
+    },
+    {
+      "file": "gallery/mobile-F14-organizer.png",
+      "bytes": 55829,
+      "sha256": "d88a36b003799177787146b6389a06a099ce979823fc066b2ef8b6f416d09bba"
+    },
+    {
+      "file": "gallery/mobile-F15-organizer.png",
+      "bytes": 63463,
+      "sha256": "e412da947a920f98169c6cd4ad9cac37dcf4e260b571ef19521071bcd0eda4c8"
+    },
+    {
+      "file": "gallery/mobile-F16-organizer.png",
+      "bytes": 81301,
+      "sha256": "9cd951faf2d97bea43e843fce9d77da9c3b409fcef689d25003af51c554f6f20"
+    },
+    {
+      "file": "gallery/mobile-F17-admin.png",
+      "bytes": 83074,
+      "sha256": "2ec7020adc6cccf9f63acb329fdc7987019a2cf4467669c7162095a3854bb7c0"
+    },
+    {
+      "file": "gallery/mobile-F18-member.png",
+      "bytes": 45240,
+      "sha256": "c1c42988f5e0d70edbfcde1da4ae577d37e73d19bcb92f7ca566756b219421eb"
+    },
+    {
+      "file": "gallery/mobile-F19-organizer.png",
+      "bytes": 65775,
+      "sha256": "d364cc55757fcd30d8a68d1d38ab64c7270c17c958bed5b8a949f41e456656fc"
+    },
+    {
+      "file": "gallery/mobile-F20-admin.png",
+      "bytes": 194337,
+      "sha256": "4a94bb91a4e9ac69782bbd8914766e97c4c08b0a17f05609fa331af0ab7339ea"
+    },
+    {
+      "file": "gallery/mobile-admin-dashboard.png",
+      "bytes": 144185,
+      "sha256": "07f3db889f722dca6417216afa34c56a56c789b3d1c7946890e2248005ec5d8d"
+    },
+    {
+      "file": "gallery/mobile-admin-navigation-menu.png",
+      "bytes": 178235,
+      "sha256": "614331bb745c8dbd77f49b045cad306a43a5f0bc656adbd1ce594c9e012cd1ea"
+    },
+    {
+      "file": "gallery/mobile-member-dashboard.png",
+      "bytes": 104708,
+      "sha256": "7289f15b697c7e0dd806bcc78021b2ee49293a913e804247ea0cd4610118d3a1"
+    },
+    {
+      "file": "gallery/mobile-member-navigation-menu.png",
+      "bytes": 132315,
+      "sha256": "f499102431f2927366de74cc0139be6877960c8a77d1591d204ecec8fec4e501"
+    },
+    {
+      "file": "gallery/mobile-officer-dashboard.png",
+      "bytes": 104669,
+      "sha256": "f828023f35f8cda8d2d9d43f402469d4b6b6760aefe82a02d22e2bb833847775"
+    },
+    {
+      "file": "gallery/mobile-officer-navigation-menu.png",
+      "bytes": 133869,
+      "sha256": "59c43ac0564dd5f8a90c28420495fca43afbd0b0814647668e1ad0a443be625a"
+    },
+    {
+      "file": "gallery/mobile-organizer-dashboard.png",
+      "bytes": 139760,
+      "sha256": "fc8994d9faed0b2f2b123c873ef7b7b22536999e9bc413f4d8b07d5471fae786"
+    },
+    {
+      "file": "gallery/mobile-organizer-navigation-menu.png",
+      "bytes": 173060,
+      "sha256": "f397c2fbc6f1f997f00d93b01d971324d32ed4b033b6c890cd5fb666938a69dc"
+    },
+    {
+      "file": "gallery/mobile-treasurer-dashboard.png",
+      "bytes": 114624,
+      "sha256": "650bc561071f530f443ff320a676edea33418062f6c679a4a34a8212003ff759"
+    },
+    {
+      "file": "gallery/mobile-treasurer-navigation-menu.png",
+      "bytes": 145522,
+      "sha256": "1253fce4f9c671fdac54126a00327b2117d461b171436ad17a6e6595429f41db"
+    },
+    {
+      "file": "gallery/mobile-volunteer-dashboard.png",
+      "bytes": 114607,
+      "sha256": "0f7934f9b9a861865fbcf2e5da295c1bcf1cc6cc774dcc37e4781ad31301aeb7"
+    },
+    {
+      "file": "gallery/mobile-volunteer-navigation-menu.png",
+      "bytes": 141554,
+      "sha256": "057cc5c668f52f8b8600f781d62af59c2f77261dda9539debd94eb7c2c91f35a"
+    },
+    {
+      "file": "gallery/report.json",
+      "bytes": 178031,
+      "sha256": "9d514527f914af191ddb8be0c5d469d54b498b1513c5c22ec06511f48eab8b58"
+    },
+    {
+      "file": "gallery/tablet-F01-admin.png",
+      "bytes": 55365,
+      "sha256": "df8c1712e6bc4e377b852671d2d286a59b1fffd1fbf26879879a3509980d5409"
+    },
+    {
+      "file": "gallery/tablet-F02-officer.png",
+      "bytes": 140611,
+      "sha256": "bf8c11546d3a05e42723762aeae81f2e5de4a713267e7d614ec504fae9dd9e90"
+    },
+    {
+      "file": "gallery/tablet-F03-member.png",
+      "bytes": 105634,
+      "sha256": "8d0fd87d17b9afac51c6b0f8a1797c661af0117ac50417f6e9b3e2b57d8fc3ec"
+    },
+    {
+      "file": "gallery/tablet-F04-treasurer.png",
+      "bytes": 141564,
+      "sha256": "0ac0c067c7c8e94466e5292f59989f8b7eaafd1b5ce1e8bc5cee84beac9a6197"
+    },
+    {
+      "file": "gallery/tablet-F05-officer.png",
+      "bytes": 124498,
+      "sha256": "e1bab63c1967f5a9a3cf83f612d3c404ab36d61f6921aa5cb20b607e916f4f93"
+    },
+    {
+      "file": "gallery/tablet-F06-admin.png",
+      "bytes": 101499,
+      "sha256": "7b0b483a5b6708767e0a9915aaca685135289fb7c46d0c0eb9dc1cc4b4a03a0f"
+    },
+    {
+      "file": "gallery/tablet-F07-admin.png",
+      "bytes": 72055,
+      "sha256": "d3309b2dea93e6daee0928395cb513795cab0feccfeeea658319283b38c30c65"
+    },
+    {
+      "file": "gallery/tablet-F08-organizer.png",
+      "bytes": 52229,
+      "sha256": "17f449274f070f2ea299c9a405369bbdeafdfb1ab7343106c510a80e0a7fa05c"
+    },
+    {
+      "file": "gallery/tablet-F09-member.png",
+      "bytes": 80228,
+      "sha256": "3c77c02ba57ceb0524d416662293ef1534056d5dfc3f7a0634baf5d7fb305101"
+    },
+    {
+      "file": "gallery/tablet-F10-organizer.png",
+      "bytes": 78220,
+      "sha256": "d98c36b95e8171e4f5a66994c53a24be3b3ef6808def1e0c3e8c65d15a2f38c4"
+    },
+    {
+      "file": "gallery/tablet-F11-organizer.png",
+      "bytes": 71158,
+      "sha256": "7ac0686d32d1895ce47a39bce546d2a7e758a393732152ecb9c12fe0f07fa20b"
+    },
+    {
+      "file": "gallery/tablet-F12-organizer.png",
+      "bytes": 96698,
+      "sha256": "3b1eec2e29dedf2f8f78de399754d7c3bb3168555fc1962d3fad64c92f14180b"
+    },
+    {
+      "file": "gallery/tablet-F13-volunteer.png",
+      "bytes": 48175,
+      "sha256": "01390c59f1020af36292e1e67d98c90a863791bb655f22921a401161b8a1554a"
+    },
+    {
+      "file": "gallery/tablet-F14-organizer.png",
+      "bytes": 73526,
+      "sha256": "0ed1e65ab616b4e6235806db04fbb133867343e67089d7297f8947f67e3a1e82"
+    },
+    {
+      "file": "gallery/tablet-F15-organizer.png",
+      "bytes": 75961,
+      "sha256": "2663f2785a3f5be4e01bac6e5beea1b28248ffd5d5af616137ea28b5f0fd25d0"
+    },
+    {
+      "file": "gallery/tablet-F16-organizer.png",
+      "bytes": 84045,
+      "sha256": "d97615868d916ac2676d153974100524aa21ff09afff92124a7a5f8246ce26d9"
+    },
+    {
+      "file": "gallery/tablet-F17-admin.png",
+      "bytes": 87874,
+      "sha256": "c0d206adf4fcc631fcef55b1294cc685b803f27f1d6d7df6493fc5e9a344b089"
+    },
+    {
+      "file": "gallery/tablet-F18-member.png",
+      "bytes": 51334,
+      "sha256": "379ae2c5f17e5192a7e389d37434703c4ddef30da2086674a70dfe11b5598858"
+    },
+    {
+      "file": "gallery/tablet-F19-organizer.png",
+      "bytes": 76153,
+      "sha256": "b1199406a7938fc7bd2bc3b34891a261ebee7d6e496ad9f4650b570aa726ba48"
+    },
+    {
+      "file": "gallery/tablet-F20-admin.png",
+      "bytes": 183158,
+      "sha256": "2fdf6c8a85a56c9ff0f4bf33eefc3d5310d9bf79eacc91bfead59d2b5ab72761"
+    },
+    {
+      "file": "gallery/tablet-admin-dashboard.png",
+      "bytes": 178921,
+      "sha256": "07392ce36c64a16a9944ae56b1e1503fe65a7b9c4350dd50b64f8b5563e71aaa"
+    },
+    {
+      "file": "gallery/tablet-admin-navigation-menu.png",
+      "bytes": 215037,
+      "sha256": "96e09fe6507115132587b11181fe1407f1085370f603c93fb78f33b2264d071b"
+    },
+    {
+      "file": "gallery/tablet-member-dashboard.png",
+      "bytes": 143403,
+      "sha256": "7c5e67839486cf8f873168871b1735bd6c59ad695c4c6da39112fde5c90765a2"
+    },
+    {
+      "file": "gallery/tablet-member-navigation-menu.png",
+      "bytes": 172778,
+      "sha256": "1b1a649b67497c03dc21efbd59ada7eff128ca82e3bb87091761b7bfec6e80fe"
+    },
+    {
+      "file": "gallery/tablet-officer-dashboard.png",
+      "bytes": 143249,
+      "sha256": "1979de3f12d421e8ae79c512e4d5e469fc80b2ba9a2a95bc3d2bf81ca6f3f59a"
+    },
+    {
+      "file": "gallery/tablet-officer-navigation-menu.png",
+      "bytes": 174142,
+      "sha256": "16f65704edacc89e5ced4b12da2c23ea321e6d40e046c2604cf9ea5a7308e3b4"
+    },
+    {
+      "file": "gallery/tablet-organizer-dashboard.png",
+      "bytes": 166914,
+      "sha256": "818a525b7e84183ce92c77daa654ee9669e857b483862a2de617ce5477983200"
+    },
+    {
+      "file": "gallery/tablet-organizer-navigation-menu.png",
+      "bytes": 202087,
+      "sha256": "6744c6ccd2997a4218637cca706cd54dcb827ee606ddb3428e6f1c4dcbf4733e"
+    },
+    {
+      "file": "gallery/tablet-treasurer-dashboard.png",
+      "bytes": 143714,
+      "sha256": "8320cf627812c9e5e683acdef6b710cb02e34a73610ab8058073060a3e4c161f"
+    },
+    {
+      "file": "gallery/tablet-treasurer-navigation-menu.png",
+      "bytes": 175953,
+      "sha256": "816f51ac3d07bc1cf64d598e6c8953a52a222cb506276f931577cbf6ec4a7f84"
+    },
+    {
+      "file": "gallery/tablet-volunteer-dashboard.png",
+      "bytes": 143804,
+      "sha256": "d7ce1aab3888d6f43a12f1670bfd97cd66c694c168fdf8ef35bba07702557cda"
+    },
+    {
+      "file": "gallery/tablet-volunteer-navigation-menu.png",
+      "bytes": 173241,
+      "sha256": "57a1548cf172f7cf924d6486a9b3b8b05a37f1e218fb7ed09bf5ef7fe86c087d"
+    },
+    {
+      "file": "member-certificate-rendered.jpg",
+      "bytes": 72142,
+      "sha256": "816c8d803a0acc7c1110808d84f33cdb5e240fc599bd02e7227ee1d79c056632"
+    },
+    {
+      "file": "mobile-workflows/F01-approved.png",
+      "bytes": 64796,
+      "sha256": "9ce416d36df56597822615534021738816a16cf1d11f8c6b55aba41c79176ce8"
+    },
+    {
+      "file": "mobile-workflows/F01-proposal-submitted.png",
+      "bytes": 49089,
+      "sha256": "46cff226ef3b1097f43d85ca7e4d73819bb45fdd55893941a77259eecd2a68da"
+    },
+    {
+      "file": "mobile-workflows/F02-membership-approved.png",
+      "bytes": 77700,
+      "sha256": "46c7aa18eb96b0775887b0c563ffa314200686f813604d920e69998b1da98d9e"
+    },
+    {
+      "file": "mobile-workflows/F03-results-published.png",
+      "bytes": 119987,
+      "sha256": "c300ce60cf4c55297605f188cabde51acf973e3e426a221a6652f95f6bc66634"
+    },
+    {
+      "file": "mobile-workflows/F03-vote-recorded.png",
+      "bytes": 114539,
+      "sha256": "476b19b3b6588beaace8ca8b14abc7c94fc6e461b1ae7b5a5c4485b4104b6860"
+    },
+    {
+      "file": "mobile-workflows/F04-payment-submitted.png",
+      "bytes": 114944,
+      "sha256": "e068019b81700b934d2fceff2fc30edeea6fd7dd48fb735a1c12dc352bb95805"
+    },
+    {
+      "file": "mobile-workflows/F04-receipt.png",
+      "bytes": 87652,
+      "sha256": "5cba084b37ae2d22d8b5848caef9af2ae942521915140757cb6b4558cba9a817"
+    },
+    {
+      "file": "mobile-workflows/F05-request-submitted.png",
+      "bytes": 122503,
+      "sha256": "7283b797a166658c730794e5ebc8191d971b4d5d6c26d3147e8e9fa729cb30a3"
+    },
+    {
+      "file": "mobile-workflows/F05-returned.png",
+      "bytes": 127801,
+      "sha256": "1c203812ae088c83672c54d9fc2d439753336f851dcd18fb5c9d878e948efbe0"
+    },
+    {
+      "file": "mobile-workflows/F06-approved-event.png",
+      "bytes": 114174,
+      "sha256": "ab13a9d7b7168b5401c6b7cecb7ecb93f0f65868071eec5b339e8ea9c1a08e0a"
+    },
+    {
+      "file": "mobile-workflows/F06-required-feedback-validation.png",
+      "bytes": 115370,
+      "sha256": "07789cdc83780533bc859c86da5c546dedbcf79f5d4cfa1ab5f1dd242901537d"
+    },
+    {
+      "file": "mobile-workflows/F07-approved-reservation.png",
+      "bytes": 53160,
+      "sha256": "04c3c592a2a312959510c91da0c7facc577c971fbd0f61d6605691f69daedcf8"
+    },
+    {
+      "file": "mobile-workflows/F08-agenda.png",
+      "bytes": 44797,
+      "sha256": "a09cb49f23e2912a38d8df49a13032b79230a4904a5fbfa489d316bcee916b5b"
+    },
+    {
+      "file": "mobile-workflows/F09-promoted.png",
+      "bytes": 42526,
+      "sha256": "af4e9441626da0d076414f20342173e9aeebf26d429c8fb9193eb9edf7e83066"
+    },
+    {
+      "file": "mobile-workflows/F09-waitlisted.png",
+      "bytes": 43638,
+      "sha256": "7908aab4d40f46db425e58aa446cddb818a2d37728794578dbef5bd8efb31c88"
+    },
+    {
+      "file": "mobile-workflows/F10-checked-in.png",
+      "bytes": 82255,
+      "sha256": "7422edfc2aa783b6b49684f982d70e5827d55e2111ca4f435ddd62cf859dd0b6"
+    },
+    {
+      "file": "mobile-workflows/F10-invalid-code.png",
+      "bytes": 93900,
+      "sha256": "c36d1cc93c56927c49d6f4b1ed92e32c440bddec97f62c2b4ce07ecc5f696bca"
+    },
+    {
+      "file": "mobile-workflows/F11-accepted.png",
+      "bytes": 67180,
+      "sha256": "0a54d55fb0aa0958e6334030ca3679005778c0e968a93fd322de098783c41744"
+    },
+    {
+      "file": "mobile-workflows/F12-assigned-schedule.png",
+      "bytes": 53422,
+      "sha256": "7c61b9eb409fd0c50241473db0cd4949f615ce7991d74b1bc90fb2dcf0f86dd1"
+    },
+    {
+      "file": "mobile-workflows/F13-evidence-submitted.png",
+      "bytes": 44099,
+      "sha256": "d8f6c49eaed56b63c624e32a505f41416524c14834a236629ec43e31a1766466"
+    },
+    {
+      "file": "mobile-workflows/F13-evidence-verified.png",
+      "bytes": 77532,
+      "sha256": "09a0eeeb9f602df6064a610725b083469c92de748ea3b99693d6add1afe19a65"
+    },
+    {
+      "file": "mobile-workflows/F13-invalid-evidence-validation.png",
+      "bytes": 64286,
+      "sha256": "a87d33c545ee02873c5217c75e243f097c125df93de725a80fc7709556ade56d"
+    },
+    {
+      "file": "mobile-workflows/F14-hours-approved.png",
+      "bytes": 57050,
+      "sha256": "2c4c222024f32103f60053fa5eed1e82b99b1febdde691ad95d2da327dfd2ff9"
+    },
+    {
+      "file": "mobile-workflows/F14-hours-submitted.png",
+      "bytes": 65524,
+      "sha256": "df80c70e9042ed73fd4193492e0ba55e384db7f67a28a98075707ae88c40c8ce"
+    },
+    {
+      "file": "mobile-workflows/F15-issued-certificates.png",
+      "bytes": 65755,
+      "sha256": "67fb6563f6b6e1b19911c9db8e169b8ef217a06ca743a60ecbe5d38cd3493c65"
+    },
+    {
+      "file": "mobile-workflows/F15-member-download.png",
+      "bytes": 32443,
+      "sha256": "6bd9258d0aaf0d2c4ac969544143afa1bd6467d4861c6ff3b05d4e2d41d4ea7c"
+    },
+    {
+      "file": "mobile-workflows/F15-volunteer-download.png",
+      "bytes": 34531,
+      "sha256": "b55ba37562df5ccce0721a4ecd1a239702a22507f41af0328f50635ff536862a"
+    },
+    {
+      "file": "mobile-workflows/F16-budget-approved.png",
+      "bytes": 83658,
+      "sha256": "9e0a2abde44c9ee79f23dff3059adab1803d114279a2ab099c590212f604b191"
+    },
+    {
+      "file": "mobile-workflows/F16-budget-revision.png",
+      "bytes": 145809,
+      "sha256": "804774ad325238b45fc486a69294a8661576555bba9d891e5e06992ca9d784ca"
+    },
+    {
+      "file": "mobile-workflows/F17-receipt-uploaded.png",
+      "bytes": 73949,
+      "sha256": "feec63d1539beb20326d4cf20483e6617c5c2d94c4c64ace529369359add0290"
+    },
+    {
+      "file": "mobile-workflows/F17-reimbursed.png",
+      "bytes": 93747,
+      "sha256": "013b86868042cdcab4b6004716744eb5a2312fee1c3539321276498364262848"
+    },
+    {
+      "file": "mobile-workflows/F18-announcement-posted.png",
+      "bytes": 38936,
+      "sha256": "b5aaf04ae9f43fb0688bfa4f542ef0537af1ca7bc3d77e7e169b9b691d12a078"
+    },
+    {
+      "file": "mobile-workflows/F18-notification-read.png",
+      "bytes": 32815,
+      "sha256": "4138b1439c3d324b867433322aabcd09d8de4663799dda77835d1f700b287712"
+    },
+    {
+      "file": "mobile-workflows/F18-scheduled-publication.png",
+      "bytes": 32469,
+      "sha256": "6dcb9409d08e7e953aec4cbe5f08aa2db0f38b313088cb8c6ae7437cf3530959"
+    },
+    {
+      "file": "mobile-workflows/F19-feedback-submitted.png",
+      "bytes": 47618,
+      "sha256": "46c95754951b92ded7e6a0c259f9a675817f16edf63be79117f216aa30263f8d"
+    },
+    {
+      "file": "mobile-workflows/F19-improvement-action.png",
+      "bytes": 70477,
+      "sha256": "54b1ab6ceb72bf37234ee5eb4ad2050b0a5484efb5bea4bbb747010d98ad9076"
+    },
+    {
+      "file": "mobile-workflows/F20-filtered-analytics.png",
+      "bytes": 192376,
+      "sha256": "a8a96a479b56fea3ed0690ed0b462bb3e462d77aa25d6295e1a8ff16b99a274c"
+    },
+    {
+      "file": "mobile-workflows/analytics-clubpilot-analytics.csv",
+      "bytes": 349,
+      "sha256": "7890955c38216721cdc8d5fb01fe4421d35452a979342187a25482f335c292fd"
+    },
+    {
+      "file": "mobile-workflows/member-certificate-certificate-CP-2026-UWTKEVIT.pdf",
+      "bytes": 1963,
+      "sha256": "954bc7bfdfcc2f0543ada2a9c799f7fdd1493773c5f79fa019df48146900dacd"
+    },
+    {
+      "file": "mobile-workflows/report.json",
+      "bytes": 3966,
+      "sha256": "a72fadd43cb4820599b7ddcd08d9ceaf90eb6c11c4a265f2a1d7ef54fb44ff90"
+    },
+    {
+      "file": "mobile-workflows/supporting-receipt-tD5xdjtzmlzIaxIeHYOL0C2rkUgvTxUreEctolM0.pdf",
+      "bytes": 918,
+      "sha256": "70044cab4f77f22de4eafb688743c6bb9ffbbf6ff04cd1c414d66c0996af009c"
+    },
+    {
+      "file": "mobile-workflows/volunteer-certificate-certificate-CP-2026-WADIYML0.pdf",
+      "bytes": 1967,
+      "sha256": "b5bd2a1c03e0f3a7985651af6174b3eb6ec06e5a37b42dc7c71fbed17cbaf258"
+    },
+    {
+      "file": "navigation/report.json",
+      "bytes": 5191,
+      "sha256": "340d3ca2b8121bb4369d8a581f850c9b0876c8ea55e2cf98ad167bdc3b2890e7"
+    },
+    {
+      "file": "tablet-workflows/F01-approved.png",
+      "bytes": 79012,
+      "sha256": "aaa0db5c0cb7bef6140dc5d173da4d8b2cd90e25d28ef8c75542f84d511d4c89"
+    },
+    {
+      "file": "tablet-workflows/F01-proposal-submitted.png",
+      "bytes": 59477,
+      "sha256": "646fe3608d1eab9f1dadcbe48a33cfeb35860ee65e5d8773057cc5aafe977654"
+    },
+    {
+      "file": "tablet-workflows/F02-membership-approved.png",
+      "bytes": 81123,
+      "sha256": "e65cf009a0b40e302155b5784f26bacc84d88d8eabb4e5dffdeb525f960ed0e2"
+    },
+    {
+      "file": "tablet-workflows/F03-results-published.png",
+      "bytes": 128904,
+      "sha256": "12f6d99abecb2af5a363d2d2170a9d9edbead59d8db2faae2b42a70abcf74822"
+    },
+    {
+      "file": "tablet-workflows/F03-vote-recorded.png",
+      "bytes": 119143,
+      "sha256": "71261e47b1c6f1e8ea50d66c634fffd3dc2bb155c32ee6e57e09efc099ef618f"
+    },
+    {
+      "file": "tablet-workflows/F04-payment-submitted.png",
+      "bytes": 114757,
+      "sha256": "ac8e7f7f2d22da6087393a84ac8983601c43b7c784454ac2594bc565f4fd5972"
+    },
+    {
+      "file": "tablet-workflows/F04-receipt.png",
+      "bytes": 85991,
+      "sha256": "0aec63a71a1d1f1c6b90476862bc9b9a4bfe95cf3326def3bd6d41f606cd51f3"
+    },
+    {
+      "file": "tablet-workflows/F05-request-submitted.png",
+      "bytes": 133056,
+      "sha256": "c56c4f15b90b4fd020ee6202d54f15ca2dc685a9144c9430c51185992ce1477d"
+    },
+    {
+      "file": "tablet-workflows/F05-returned.png",
+      "bytes": 133356,
+      "sha256": "0ea903795ff26d14d1345cc336bea5ad8a1c47ee955b6a241a4c81d506a2959d"
+    },
+    {
+      "file": "tablet-workflows/F06-approved-event.png",
+      "bytes": 126792,
+      "sha256": "19ba09f2f847e0d8fc5913152f9b51ee1c522d9bccf9a580a12b2cb22ec38ac7"
+    },
+    {
+      "file": "tablet-workflows/F06-required-feedback-validation.png",
+      "bytes": 121519,
+      "sha256": "7bde11ba10cd7394c2cba1168503098b4853a54d65609e5121be96df9953ad6a"
+    },
+    {
+      "file": "tablet-workflows/F07-approved-reservation.png",
+      "bytes": 64078,
+      "sha256": "0c7299ed160226c4aa7bc74c56a8701b6cbb487f1d2da74aa754b8a6af6ff7d8"
+    },
+    {
+      "file": "tablet-workflows/F08-agenda.png",
+      "bytes": 56392,
+      "sha256": "eedc283542b5c27e1349337559596a9ce917d97a55e109682dc6994fbddebc8b"
+    },
+    {
+      "file": "tablet-workflows/F09-promoted.png",
+      "bytes": 48486,
+      "sha256": "d9e1b60364622dd30c96c24c36008e9c57a09d61c7a77210c0266efea9e3c569"
+    },
+    {
+      "file": "tablet-workflows/F09-waitlisted.png",
+      "bytes": 48575,
+      "sha256": "780db9fb999659c119eec6eaf052b8206a78232fb785d6da093bebf608271b26"
+    },
+    {
+      "file": "tablet-workflows/F10-checked-in.png",
+      "bytes": 85453,
+      "sha256": "fedc8147ac833baf994cdc67eeb6d1a7d354dfa6ec78c632a15b88a6b8a88d0d"
+    },
+    {
+      "file": "tablet-workflows/F10-invalid-code.png",
+      "bytes": 95222,
+      "sha256": "fa01c02a6d4d2ace1f49ed7b0d59606010792e353d05bde3689d1a7474dfa396"
+    },
+    {
+      "file": "tablet-workflows/F11-accepted.png",
+      "bytes": 78638,
+      "sha256": "cdea5dbd793abc02114ac11f732ce2f195e0e811e8e0b3c909a7d5128fcbef09"
+    },
+    {
+      "file": "tablet-workflows/F12-assigned-schedule.png",
+      "bytes": 54975,
+      "sha256": "046858a1eb114ae0d2b721a68839f48775c6cc18ca528fd196d2884dfe19d827"
+    },
+    {
+      "file": "tablet-workflows/F13-evidence-submitted.png",
+      "bytes": 53462,
+      "sha256": "117d63e11740fadd45656a49237c43ae0245790684db478b6a154a905204484d"
+    },
+    {
+      "file": "tablet-workflows/F13-evidence-verified.png",
+      "bytes": 85362,
+      "sha256": "c288d867d061982e46674f8c365fcae0b125fea94a4512e6322d492236b62f11"
+    },
+    {
+      "file": "tablet-workflows/F13-invalid-evidence-validation.png",
+      "bytes": 67648,
+      "sha256": "8ee412e13301d158623b44fbb01c2a7a4d61351b8042760bfb1ff04f131fd0e4"
+    },
+    {
+      "file": "tablet-workflows/F14-hours-approved.png",
+      "bytes": 79996,
+      "sha256": "09ed6bf10903a32bb556fb8fb755ee7efcb37ece3df9b75990f813bbd7ea7d8c"
+    },
+    {
+      "file": "tablet-workflows/F14-hours-submitted.png",
+      "bytes": 69324,
+      "sha256": "011ca142ca44f98335044f9af3ea87fae753cb198710e278143fea44b97ce5ec"
+    },
+    {
+      "file": "tablet-workflows/F15-issued-certificates.png",
+      "bytes": 84063,
+      "sha256": "5e9dc8b5ec82f552a43d01e01867786c2d1e1cbeae15dc6095d2de62d35378e5"
+    },
+    {
+      "file": "tablet-workflows/F15-member-download.png",
+      "bytes": 37569,
+      "sha256": "95d2a8e8af218d36bad88f271e62a2a30d2221645b09de29fff9e4aab0c167ba"
+    },
+    {
+      "file": "tablet-workflows/F15-volunteer-download.png",
+      "bytes": 38887,
+      "sha256": "0c4abc0f69595c1c4743135c81f0aa71ac5714384279d63d3cf199b5d303bff8"
+    },
+    {
+      "file": "tablet-workflows/F16-budget-approved.png",
+      "bytes": 91699,
+      "sha256": "82e5ec84212988aebc9f8abe838e1cf8f1a206430aa1d14261dc0959ec7e3e94"
+    },
+    {
+      "file": "tablet-workflows/F16-budget-revision.png",
+      "bytes": 149302,
+      "sha256": "0a2314fed4ba38af8b4f18338e89d36325e0239cdfd9e5f56b7b4b3ef5c2a4d5"
+    },
+    {
+      "file": "tablet-workflows/F17-receipt-uploaded.png",
+      "bytes": 82011,
+      "sha256": "94c0b8ace2fdeb6254d32941d264e0fd770b03fca503f4f9652d7d1fa5f8b748"
+    },
+    {
+      "file": "tablet-workflows/F17-reimbursed.png",
+      "bytes": 103396,
+      "sha256": "92adc33dcfd85826e37658ecbf0a13ee7a07b04c91a1068d2b12f5a206aecb90"
+    },
+    {
+      "file": "tablet-workflows/F18-announcement-posted.png",
+      "bytes": 50442,
+      "sha256": "caec71359fad2dc1beb5f5112ed044289f871accffd138aaae35d5ea2b92bbc8"
+    },
+    {
+      "file": "tablet-workflows/F18-notification-read.png",
+      "bytes": 37306,
+      "sha256": "2dea37868815646998e8cf55b1fdbd2bd90c9489ad15fc53eba16bffd3975428"
+    },
+    {
+      "file": "tablet-workflows/F18-scheduled-publication.png",
+      "bytes": 37297,
+      "sha256": "c1323bd50cea6360ec6638fc1b39cecc5a6f1c223fa7f451a3d0fa18333ef3df"
+    },
+    {
+      "file": "tablet-workflows/F19-feedback-submitted.png",
+      "bytes": 57749,
+      "sha256": "0e02a01a21352139a7f57934084f061cd5411c9fada584499c26d2dbf202b052"
+    },
+    {
+      "file": "tablet-workflows/F19-improvement-action.png",
+      "bytes": 79110,
+      "sha256": "e923fc4f86dcb2b91945d906779d1f71741e17e4beec4ddf72a88054e291dee2"
+    },
+    {
+      "file": "tablet-workflows/F20-filtered-analytics.png",
+      "bytes": 180944,
+      "sha256": "834a453f17ff6e6f2d43e6cdbc705b1e002aae85d8d0c834ce5f112f4031763d"
+    },
+    {
+      "file": "tablet-workflows/analytics-clubpilot-analytics.csv",
+      "bytes": 349,
+      "sha256": "7890955c38216721cdc8d5fb01fe4421d35452a979342187a25482f335c292fd"
+    },
+    {
+      "file": "tablet-workflows/member-certificate-certificate-CP-2026-RSCDGTFV.pdf",
+      "bytes": 1963,
+      "sha256": "6fc1b26100ba449a771319b49c3bc63cdb44024290cb5c9680790054e05756b9"
+    },
+    {
+      "file": "tablet-workflows/report.json",
+      "bytes": 3967,
+      "sha256": "5304f45778dd85f5bbcccbfb65ead579a730fd199fa73afd06724741480a6b7c"
+    },
+    {
+      "file": "tablet-workflows/supporting-receipt-LMxkEI2YT6hrdghrImpBTVI2t3PPy9xa0Kk8iKsO.pdf",
+      "bytes": 918,
+      "sha256": "70044cab4f77f22de4eafb688743c6bb9ffbbf6ff04cd1c414d66c0996af009c"
+    },
+    {
+      "file": "tablet-workflows/volunteer-certificate-certificate-CP-2026-ZBOPQFIM.pdf",
+      "bytes": 1967,
+      "sha256": "bcc1980092c544138a844776821e2ba60eb54cba27379157661cbb632587577e"
+    },
+    {
+      "file": "volunteer-certificate-rendered.jpg",
+      "bytes": 74334,
+      "sha256": "7a544ab76c045d9381e5fcc8dbfca9d7c04b1c49a2ac320177328e4f989018c6"
+    }
+  ]
+}

@@ -1,0 +1,7552 @@
+{
+  "phase": "final",
+  "startedAt": "2026-12-27T12:55:44.884Z",
+  "browser": "159.0.8154.113",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "tablet": {
+      "width": 768,
+      "height": 1024
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "checks": [
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Admin.",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "Club proposal reviews",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "Dues Management · ClubPilot",
+      "heading": "Club Dues Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1270
+        },
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 1254
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "event-proposals",
+      "url": "/events",
+      "status": 200,
+      "title": "Event proposals · ClubPilot",
+      "heading": "Event proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "budgets",
+      "url": "/budgets",
+      "status": 200,
+      "title": "Event Budgets",
+      "heading": "Event Budgets",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "expenses",
+      "url": "/expenses",
+      "status": 200,
+      "title": "Expense claims · ClubPilot",
+      "heading": "Expense claims",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "improvements",
+      "url": "/improvement-actions",
+      "status": 200,
+      "title": "Improvement Actions",
+      "heading": "Improvement Actions",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Organizer.",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 1254
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "event-proposals",
+      "url": "/events",
+      "status": 200,
+      "title": "Event proposals · ClubPilot",
+      "heading": "Event proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "budgets",
+      "url": "/budgets",
+      "status": 200,
+      "title": "Event Budgets",
+      "heading": "Event Budgets",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "expenses",
+      "url": "/expenses",
+      "status": 200,
+      "title": "Expense claims · ClubPilot",
+      "heading": "Expense claims",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "improvements",
+      "url": "/improvement-actions",
+      "status": 200,
+      "title": "Improvement Actions",
+      "heading": "Improvement Actions",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Officer.",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Treasurer.",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "Dues Management · ClubPilot",
+      "heading": "Club Dues Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1270
+        },
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Member.",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Membership Application",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Volunteer.",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Membership Application",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 1230
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "F01",
+      "url": "/club-proposals/2",
+      "status": 200,
+      "title": "Visual Astronomy Club Proposal · ClubPilot",
+      "heading": "Visual Astronomy Club Proposal",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "F02",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "F03",
+      "url": "/elections/1/vote",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Cast Your Votes",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "label": "F04",
+      "url": "/dues/charges/1",
+      "status": 200,
+      "title": "Club Fee Details · ClubPilot",
+      "heading": "Visual annual membership fee",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 1270
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "label": "F05",
+      "url": "/loans/1",
+      "status": 200,
+      "title": "Loan Details · ClubPilot",
+      "heading": "Loan Details",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "F06",
+      "url": "/events/4",
+      "status": 200,
+      "title": "Visual Event Awaiting Review · ClubPilot",
+      "heading": "Visual Event Awaiting Review",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "F07",
+      "url": "/reservations/1",
+      "status": 200,
+      "title": "Venue request · ClubPilot",
+      "heading": "Venue request",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F08",
+      "url": "/events/2/agenda",
+      "status": 200,
+      "title": "Agenda · Visual Live Robotics Workshop · ClubPilot",
+      "heading": "Agenda",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "F09",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F10",
+      "url": "/events/2/check-in",
+      "status": 200,
+      "title": "Check-in · Visual Live Robotics Workshop · ClubPilot",
+      "heading": "Check-in desk",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F11",
+      "url": "/volunteer-opportunities/2",
+      "status": 200,
+      "title": "Visual Welcome and Accessibility Team · ClubPilot",
+      "heading": "Visual Welcome and Accessibility Team",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F12",
+      "url": "/volunteer-opportunities/2/shifts",
+      "status": 200,
+      "title": "Shifts · ClubPilot",
+      "heading": "Shifts: Visual Welcome and Accessibility Team",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "label": "F13",
+      "url": "/my-tasks",
+      "status": 200,
+      "title": "My tasks · ClubPilot",
+      "heading": "My tasks",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F14",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 1254
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F15",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1296
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F16",
+      "url": "/budgets/1",
+      "status": 200,
+      "title": "Budget Details",
+      "heading": "Budget Details",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "F17",
+      "url": "/expenses/1",
+      "status": 200,
+      "title": "Expense claim · ClubPilot",
+      "heading": "Visual robotics component receipt",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "label": "F18",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "label": "F19",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "label": "F20",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 1440,
+      "documentWidth": 1440,
+      "bootstrapLoaded": "1320px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 1294
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 1294
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Admin.",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "Club proposal reviews",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 644
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "Dues Management · ClubPilot",
+      "heading": "Club Dues Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 670
+        },
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 670
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 654
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "event-proposals",
+      "url": "/events",
+      "status": 200,
+      "title": "Event proposals · ClubPilot",
+      "heading": "Event proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "budgets",
+      "url": "/budgets",
+      "status": 200,
+      "title": "Event Budgets",
+      "heading": "Event Budgets",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "expenses",
+      "url": "/expenses",
+      "status": 200,
+      "title": "Expense claims · ClubPilot",
+      "heading": "Expense claims",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "improvements",
+      "url": "/improvement-actions",
+      "status": 200,
+      "title": "Improvement Actions",
+      "heading": "Improvement Actions",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Organizer.",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 670
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 654
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "event-proposals",
+      "url": "/events",
+      "status": 200,
+      "title": "Event proposals · ClubPilot",
+      "heading": "Event proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "budgets",
+      "url": "/budgets",
+      "status": 200,
+      "title": "Event Budgets",
+      "heading": "Event Budgets",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "expenses",
+      "url": "/expenses",
+      "status": 200,
+      "title": "Expense claims · ClubPilot",
+      "heading": "Expense claims",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "improvements",
+      "url": "/improvement-actions",
+      "status": 200,
+      "title": "Improvement Actions",
+      "heading": "Improvement Actions",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Officer.",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 670
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Treasurer.",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "Dues Management · ClubPilot",
+      "heading": "Club Dues Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 670
+        },
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 670
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Member.",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Membership Application",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 630
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 670
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Volunteer.",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Membership Application",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 630
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 670
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "F01",
+      "url": "/club-proposals/2",
+      "status": 200,
+      "title": "Visual Astronomy Club Proposal · ClubPilot",
+      "heading": "Visual Astronomy Club Proposal",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "F02",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "F03",
+      "url": "/elections/1/vote",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Cast Your Votes",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "label": "F04",
+      "url": "/dues/charges/1",
+      "status": 200,
+      "title": "Club Fee Details · ClubPilot",
+      "heading": "Visual annual membership fee",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 731
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "label": "F05",
+      "url": "/loans/1",
+      "status": 200,
+      "title": "Loan Details · ClubPilot",
+      "heading": "Loan Details",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "F06",
+      "url": "/events/4",
+      "status": 200,
+      "title": "Visual Event Awaiting Review · ClubPilot",
+      "heading": "Visual Event Awaiting Review",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "F07",
+      "url": "/reservations/1",
+      "status": 200,
+      "title": "Venue request · ClubPilot",
+      "heading": "Venue request",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F08",
+      "url": "/events/2/agenda",
+      "status": 200,
+      "title": "Agenda · Visual Live Robotics Workshop · ClubPilot",
+      "heading": "Agenda",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "F09",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F10",
+      "url": "/events/2/check-in",
+      "status": 200,
+      "title": "Check-in · Visual Live Robotics Workshop · ClubPilot",
+      "heading": "Check-in desk",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F11",
+      "url": "/volunteer-opportunities/2",
+      "status": 200,
+      "title": "Visual Welcome and Accessibility Team · ClubPilot",
+      "heading": "Visual Welcome and Accessibility Team",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F12",
+      "url": "/volunteer-opportunities/2/shifts",
+      "status": 200,
+      "title": "Shifts · ClubPilot",
+      "heading": "Shifts: Visual Welcome and Accessibility Team",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "label": "F13",
+      "url": "/my-tasks",
+      "status": 200,
+      "title": "My tasks · ClubPilot",
+      "heading": "My tasks",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F14",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 654
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F15",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 696
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F16",
+      "url": "/budgets/1",
+      "status": 200,
+      "title": "Budget Details",
+      "heading": "Budget Details",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "F17",
+      "url": "/expenses/1",
+      "status": 200,
+      "title": "Expense claim · ClubPilot",
+      "heading": "Visual robotics component receipt",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "label": "F18",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "label": "F19",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "label": "F20",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 768,
+      "documentWidth": 768,
+      "bootstrapLoaded": "720px",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 694
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 694
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Admin.",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "Club proposal reviews",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 436
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 498
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 644
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "Dues Management · ClubPilot",
+      "heading": "Club Dues Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 668
+        },
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 580
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 598
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 592
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 324
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 485
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 519
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 507
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "event-proposals",
+      "url": "/events",
+      "status": 200,
+      "title": "Event proposals · ClubPilot",
+      "heading": "Event proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "budgets",
+      "url": "/budgets",
+      "status": 200,
+      "title": "Event Budgets",
+      "heading": "Event Budgets",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 457
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "expenses",
+      "url": "/expenses",
+      "status": 200,
+      "title": "Expense claims · ClubPilot",
+      "heading": "Expense claims",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "improvements",
+      "url": "/improvement-actions",
+      "status": 200,
+      "title": "Improvement Actions",
+      "heading": "Improvement Actions",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 497
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Organizer.",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 366
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 498
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 611
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 598
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 592
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 324
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 582
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 519
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 507
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "event-proposals",
+      "url": "/events",
+      "status": 200,
+      "title": "Event proposals · ClubPilot",
+      "heading": "Event proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "budgets",
+      "url": "/budgets",
+      "status": 200,
+      "title": "Event Budgets",
+      "heading": "Event Budgets",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 457
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "expenses",
+      "url": "/expenses",
+      "status": 200,
+      "title": "Expense claims · ClubPilot",
+      "heading": "Expense claims",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "improvements",
+      "url": "/improvement-actions",
+      "status": 200,
+      "title": "Improvement Actions",
+      "heading": "Improvement Actions",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 497
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Officer.",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 366
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 498
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 611
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 598
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 592
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 507
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Treasurer.",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 366
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 498
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "Dues Management · ClubPilot",
+      "heading": "Club Dues Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 668
+        },
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 580
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 598
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 592
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "analytics",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Member.",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 366
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Membership Application",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 300
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 604
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 598
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 592
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 427
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 507
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "dashboard",
+      "url": "/dashboard",
+      "status": 200,
+      "title": "Dashboard · ClubPilot",
+      "heading": "Welcome, Demo Volunteer.",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "navigation-dropdown",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "account-dropdown-visible-and-keyboard-dismissed",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "clubs",
+      "url": "/clubs",
+      "status": 200,
+      "title": "Club directory · ClubPilot",
+      "heading": "Club directory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "club-proposals",
+      "url": "/club-proposals",
+      "status": 200,
+      "title": "Club proposals · ClubPilot",
+      "heading": "My club proposals",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 366
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "memberships",
+      "url": "/memberships",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Membership Application",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 300
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "elections",
+      "url": "/elections",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Club Officer Elections",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 8,
+          "scrollContainer": true,
+          "width": 641
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "dues",
+      "url": "/dues",
+      "status": 200,
+      "title": "My Club Dues · ClubPilot",
+      "heading": "My Club Dues",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 611
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "equipment",
+      "url": "/equipment",
+      "status": 200,
+      "title": "Equipment Inventory · ClubPilot",
+      "heading": "Equipment Inventory",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 598
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "loans",
+      "url": "/loans",
+      "status": 200,
+      "title": "Equipment Lending · ClubPilot",
+      "heading": "Equipment Lending",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 519
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "events-open",
+      "url": "/open-events",
+      "status": 200,
+      "title": "Open events · ClubPilot",
+      "heading": "Open events",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "registrations",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "volunteering",
+      "url": "/volunteer-opportunities",
+      "status": 200,
+      "title": "Volunteering · ClubPilot",
+      "heading": "Volunteer opportunities",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "service-hours",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 398
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "certificates",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 432
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "announcements",
+      "url": "/announcements",
+      "status": 200,
+      "title": "Announcements · ClubPilot",
+      "heading": "Announcements",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "feedback",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "F01",
+      "url": "/club-proposals/2",
+      "status": 200,
+      "title": "Visual Astronomy Club Proposal · ClubPilot",
+      "heading": "Visual Astronomy Club Proposal",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "F02",
+      "url": "/memberships",
+      "status": 200,
+      "title": "Membership Management · ClubPilot",
+      "heading": "Membership Management",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 498
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "F03",
+      "url": "/elections/1/vote",
+      "status": 200,
+      "title": "ClubPilot",
+      "heading": "Cast Your Votes",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "label": "F04",
+      "url": "/dues/charges/1",
+      "status": 200,
+      "title": "Club Fee Details · ClubPilot",
+      "heading": "Visual annual membership fee",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 7,
+          "scrollContainer": true,
+          "width": 731
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "label": "F05",
+      "url": "/loans/1",
+      "status": 200,
+      "title": "Loan Details · ClubPilot",
+      "heading": "Loan Details",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "F06",
+      "url": "/events/4",
+      "status": 200,
+      "title": "Visual Event Awaiting Review · ClubPilot",
+      "heading": "Visual Event Awaiting Review",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "F07",
+      "url": "/reservations/1",
+      "status": 200,
+      "title": "Venue request · ClubPilot",
+      "heading": "Venue request",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F08",
+      "url": "/events/2/agenda",
+      "status": 200,
+      "title": "Agenda · Visual Live Robotics Workshop · ClubPilot",
+      "heading": "Agenda",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "F09",
+      "url": "/my-registrations",
+      "status": 200,
+      "title": "My registrations · ClubPilot",
+      "heading": "My registrations",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F10",
+      "url": "/events/2/check-in",
+      "status": 200,
+      "title": "Check-in · Visual Live Robotics Workshop · ClubPilot",
+      "heading": "Check-in desk",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F11",
+      "url": "/volunteer-opportunities/2",
+      "status": 200,
+      "title": "Visual Welcome and Accessibility Team · ClubPilot",
+      "heading": "Visual Welcome and Accessibility Team",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F12",
+      "url": "/volunteer-opportunities/2/shifts",
+      "status": 200,
+      "title": "Shifts · ClubPilot",
+      "heading": "Shifts: Visual Welcome and Accessibility Team",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "label": "F13",
+      "url": "/my-tasks",
+      "status": 200,
+      "title": "My tasks · ClubPilot",
+      "heading": "My tasks",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F14",
+      "url": "/service-hours",
+      "status": 200,
+      "title": "Service hours · ClubPilot",
+      "heading": "Service hours",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 2,
+          "scrollContainer": false,
+          "width": 324
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 582
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F15",
+      "url": "/certificates",
+      "status": 200,
+      "title": "Certificates · ClubPilot",
+      "heading": "Participation certificates",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 519
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F16",
+      "url": "/budgets/1",
+      "status": 200,
+      "title": "Budget Details",
+      "heading": "Budget Details",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 4,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "F17",
+      "url": "/expenses/1",
+      "status": 200,
+      "title": "Expense claim · ClubPilot",
+      "heading": "Visual robotics component receipt",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "label": "F18",
+      "url": "/notifications",
+      "status": 200,
+      "title": "Notifications · ClubPilot",
+      "heading": "Notifications",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [],
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "label": "F19",
+      "url": "/feedback",
+      "status": 200,
+      "title": "Event Feedback",
+      "heading": "Event Feedback",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 507
+        }
+      ],
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "label": "F20",
+      "url": "/analytics",
+      "status": 200,
+      "title": "Analytics · ClubPilot",
+      "heading": "Analytics",
+      "width": 390,
+      "documentWidth": 390,
+      "bootstrapLoaded": "none",
+      "overflow": [],
+      "tables": [
+        {
+          "columns": 5,
+          "scrollContainer": true,
+          "width": 364
+        },
+        {
+          "columns": 6,
+          "scrollContainer": true,
+          "width": 364
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "desktop-admin-dashboard.png",
+    "desktop-admin-navigation-menu.png",
+    "desktop-organizer-dashboard.png",
+    "desktop-organizer-navigation-menu.png",
+    "desktop-officer-dashboard.png",
+    "desktop-officer-navigation-menu.png",
+    "desktop-treasurer-dashboard.png",
+    "desktop-treasurer-navigation-menu.png",
+    "desktop-member-dashboard.png",
+    "desktop-member-navigation-menu.png",
+    "desktop-volunteer-dashboard.png",
+    "desktop-volunteer-navigation-menu.png",
+    "desktop-F01-admin.png",
+    "desktop-F02-officer.png",
+    "desktop-F03-member.png",
+    "desktop-F04-treasurer.png",
+    "desktop-F05-officer.png",
+    "desktop-F06-admin.png",
+    "desktop-F07-admin.png",
+    "desktop-F08-organizer.png",
+    "desktop-F09-member.png",
+    "desktop-F10-organizer.png",
+    "desktop-F11-organizer.png",
+    "desktop-F12-organizer.png",
+    "desktop-F13-volunteer.png",
+    "desktop-F14-organizer.png",
+    "desktop-F15-organizer.png",
+    "desktop-F16-organizer.png",
+    "desktop-F17-admin.png",
+    "desktop-F18-member.png",
+    "desktop-F19-organizer.png",
+    "desktop-F20-admin.png",
+    "tablet-admin-dashboard.png",
+    "tablet-admin-navigation-menu.png",
+    "tablet-organizer-dashboard.png",
+    "tablet-organizer-navigation-menu.png",
+    "tablet-officer-dashboard.png",
+    "tablet-officer-navigation-menu.png",
+    "tablet-treasurer-dashboard.png",
+    "tablet-treasurer-navigation-menu.png",
+    "tablet-member-dashboard.png",
+    "tablet-member-navigation-menu.png",
+    "tablet-volunteer-dashboard.png",
+    "tablet-volunteer-navigation-menu.png",
+    "tablet-F01-admin.png",
+    "tablet-F02-officer.png",
+    "tablet-F03-member.png",
+    "tablet-F04-treasurer.png",
+    "tablet-F05-officer.png",
+    "tablet-F06-admin.png",
+    "tablet-F07-admin.png",
+    "tablet-F08-organizer.png",
+    "tablet-F09-member.png",
+    "tablet-F10-organizer.png",
+    "tablet-F11-organizer.png",
+    "tablet-F12-organizer.png",
+    "tablet-F13-volunteer.png",
+    "tablet-F14-organizer.png",
+    "tablet-F15-organizer.png",
+    "tablet-F16-organizer.png",
+    "tablet-F17-admin.png",
+    "tablet-F18-member.png",
+    "tablet-F19-organizer.png",
+    "tablet-F20-admin.png",
+    "mobile-admin-dashboard.png",
+    "mobile-admin-navigation-menu.png",
+    "mobile-organizer-dashboard.png",
+    "mobile-organizer-navigation-menu.png",
+    "mobile-officer-dashboard.png",
+    "mobile-officer-navigation-menu.png",
+    "mobile-treasurer-dashboard.png",
+    "mobile-treasurer-navigation-menu.png",
+    "mobile-member-dashboard.png",
+    "mobile-member-navigation-menu.png",
+    "mobile-volunteer-dashboard.png",
+    "mobile-volunteer-navigation-menu.png",
+    "mobile-F01-admin.png",
+    "mobile-F02-officer.png",
+    "mobile-F03-member.png",
+    "mobile-F04-treasurer.png",
+    "mobile-F05-officer.png",
+    "mobile-F06-admin.png",
+    "mobile-F07-admin.png",
+    "mobile-F08-organizer.png",
+    "mobile-F09-member.png",
+    "mobile-F10-organizer.png",
+    "mobile-F11-organizer.png",
+    "mobile-F12-organizer.png",
+    "mobile-F13-volunteer.png",
+    "mobile-F14-organizer.png",
+    "mobile-F15-organizer.png",
+    "mobile-F16-organizer.png",
+    "mobile-F17-admin.png",
+    "mobile-F18-member.png",
+    "mobile-F19-organizer.png",
+    "mobile-F20-admin.png"
+  ],
+  "errors": [],
+  "assets": [],
+  "finishedAt": "2026-12-27T12:56:31.227Z",
+  "summary": {
+    "checks": 420,
+    "passed": 420,
+    "failed": 0,
+    "screenshots": 96,
+    "pageErrors": 0,
+    "failedRequests": 0
+  }
+}

@@ -81,6 +81,8 @@ php artisan clubpilot:publish-announcements
 
 The command records publication and delivers notifications once. A repeat run does not redeliver. `php artisan schedule:list` shows the every-minute schedule. Scheduled publication and event dates follow the configured application timezone; the integration tests use controlled application time.
 
-## Current verification limit
+## Visual acceptance evidence
 
-The automated journey and server-rendered views passed. Desktop/mobile visual smoke testing remains pending because the browser host was unavailable and native Chrome control timed out. Before submission, manually inspect navigation collapse, tables, validation messages, upload forms, PDF downloads and CSV export on desktop and a narrow viewport. Bootstrap is still loaded from the pre-existing CDN.
+Desktop, tablet and mobile acceptance is complete in Chrome at 1440 × 900, 768 × 1024 and 390 × 844. All six roles and F01–F20 workflows passed, including navigation/dropdowns, validation, approvals, private uploads, notifications, certificate PDFs and CSV exports. See the [visual report and screenshots](VISUAL_ACCEPTANCE_REPORT.md) and [repeatable browser harness](../tests/Browser/README.md).
+
+This is browser viewport emulation rather than native iOS/Android testing. Bootstrap loaded successfully during acceptance and retains its existing CDN source. PR #14 is ready for owner review once the validated evidence is published; merging still requires explicit owner approval.

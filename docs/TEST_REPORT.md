@@ -14,9 +14,9 @@ Main failed on volunteer authorization. F01–F05 failed on duplicate election c
 
 ## Final results
 
-- Standard SQLite suite: **141 passed, 0 failed/errors, 3 skipped**, 144 defined tests and 1452 assertions.
+- Standard SQLite suite: **145 passed, 0 failed/errors, 3 skipped**, 148 defined tests and 1464 assertions.
 - Dedicated MySQL suite: **3 passed, 0 failed, 0 skipped**, 20 assertions.
-- Across both runs: **144 distinct tests actually executed successfully**. There were 147 test invocations including the three SQLite skips; those same three tests were subsequently executed on MySQL.
+- Across both runs: **148 distinct tests actually executed successfully**. There were 151 test invocations including the three SQLite skips; those same three tests were subsequently executed on MySQL.
 - Continuous F01–F20 acceptance journey: passed, including election nomination/voting/results, club dues, equipment return, event/venue approvals, agenda, FIFO promotion, volunteers/shifts/tasks/evidence/hours, both PDF categories, budget approval, private receipts, reimbursement, announcements, feedback/actions and CSV.
 - No existing test was removed or weakened.
 
@@ -60,6 +60,7 @@ composer audit --locked
 | VenueReservationTest | 10 | 0 |
 | VolunteerRecruitmentTest | 6 | 0 |
 | VolunteerTaskTest | 6 | 0 |
+| VisualAcceptanceRegressionTest | 4 | 0 |
 
 ## MySQL evidence
 
@@ -86,6 +87,14 @@ Other transactional flows have regression/boundary tests and database constraint
 - Final Composer audit: no known vulnerability advisories. This is not a guarantee of absence of security defects.
 - Historical tracked `.env` paths found in two old upload commits; contents were not printed. Credential rotation is recommended.
 
+## Desktop, tablet and mobile browser acceptance
+
+The previous unavailable-browser blocker is resolved with Playwright 1.66.1 and Chrome 159.0.8154.113. All six demonstration roles and F01–F20 were tested at 1440 × 900, 768 × 1024 and 390 × 844 using separate disposable workflow databases. **548 browser checks passed, 0 failed**: 420 layout/navigation checks, 84 workflow checks and 44 authentication/navigation/privacy checks. There were no page-level overflow failures, JavaScript page errors or failed asset requests in the final sweep. Twelve PDF/receipt/CSV downloads passed content checks, and both certificate types were rendered and visually reviewed.
+
+Three confirmed presentation defects were fixed: expanded navigation overflow/stacked links, missing legacy success flashes, and mutation controls displayed for approved budgets. Four additional PHP tests cover the behavior changes. All existing PHP tests remain intact.
+
+See the [visual acceptance report, screenshots and raw results](VISUAL_ACCEPTANCE_REPORT.md). Evidence includes 210 PNG screenshots, two certificate previews and the downloaded samples. Real browser form submissions use normal CSRF/session behavior; unlike Laravel's default test client, these browser tests do not bypass CSRF.
+
 ## Explicit verification limits
 
-Desktop/mobile **visual** smoke testing was attempted but blocked: the browser access host was unavailable and native Chrome control timed out. Server-rendered HTML, forms and authorization were tested; visual layout and responsive behavior are not signed off. Existing external Bootstrap CDN availability was not validated. The default test environment bypasses CSRF in the usual Laravel testing manner; login markup and session regeneration are separately tested.
+Testing covers Chrome viewport emulation, not native iOS/Android devices, Firefox/WebKit or a formal accessibility audit. Other concurrency/historical-data limitations above remain unchanged. The default PHP test environment bypasses CSRF in the usual Laravel testing manner; the browser workflows independently verify real CSRF-protected forms.

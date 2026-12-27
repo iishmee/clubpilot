@@ -1,0 +1,254 @@
+{
+  "checks": [
+    {
+      "role": "admin",
+      "test": "native-required-login-validation",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "test": "password-visibility-toggle",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "test": "login",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "desktop",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "tablet",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "admin",
+      "viewport": "mobile",
+      "test": "real-signout",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "test": "native-required-login-validation",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "test": "password-visibility-toggle",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "test": "login",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "desktop",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "tablet",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "organizer",
+      "viewport": "mobile",
+      "test": "real-signout",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "test": "native-required-login-validation",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "test": "password-visibility-toggle",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "test": "login",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "desktop",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "tablet",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "officer",
+      "viewport": "mobile",
+      "test": "real-signout",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "test": "native-required-login-validation",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "test": "password-visibility-toggle",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "test": "login",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "desktop",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "tablet",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "treasurer",
+      "viewport": "mobile",
+      "test": "real-signout",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "test": "native-required-login-validation",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "test": "password-visibility-toggle",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "test": "login",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "desktop",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "tablet",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "viewport": "mobile",
+      "test": "real-signout",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "test": "native-required-login-validation",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "test": "password-visibility-toggle",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "test": "login",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "desktop",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "tablet",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "test": "account-menu-signout-reachable",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "viewport": "mobile",
+      "test": "real-signout",
+      "pass": true
+    },
+    {
+      "role": "member",
+      "test": "minimal-certificate-verification",
+      "pass": true
+    },
+    {
+      "role": "volunteer",
+      "test": "minimal-certificate-verification",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "checks": 44,
+    "passed": 44,
+    "failed": 0
+  },
+  "completedAt": "2026-12-27T12:58:48.671Z"
+}

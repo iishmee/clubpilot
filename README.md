@@ -92,7 +92,7 @@ The integration branch combines club proposals, memberships, elections, dues and
 
 Start with the [integration report](docs/INTEGRATION_REPORT.md), [feature/source/test matrix](docs/FEATURE_TRACEABILITY_MATRIX.md), [test evidence](docs/TEST_REPORT.md), [migration notes](docs/DATABASE_MIGRATION_NOTES.md), [role matrix](docs/ROLE_PERMISSION_MATRIX.md), and [isolated local demonstration guide](docs/DEMO_GUIDE.md). [All endpoints](docs/ENDPOINTS.md) and the [branch audit](docs/BRANCH_AUDIT.md) are also documented.
 
-The final automated evidence is 141 SQLite passes with 3 MySQL-only skips, plus those 3 concurrency tests passing separately on MySQL. The continuous twenty-feature journey passes. Desktop/mobile visual acceptance is still pending because the browser tools were unavailable; the integration PR stays a draft for that gate.
+The final automated evidence is 145 SQLite passes with 3 MySQL-only skips, plus those 3 concurrency tests passing separately on MySQL. The continuous twenty-feature journey passes. [Visual acceptance](docs/VISUAL_ACCEPTANCE_REPORT.md) also passes: 548 Chrome/Playwright checks cover all six roles and F01–F20 at desktop, tablet and mobile sizes. The previous visual blocker is resolved; merging still requires explicit owner approval.
 
 ```sh
 php artisan test --filter=EndToEndAcceptanceTest

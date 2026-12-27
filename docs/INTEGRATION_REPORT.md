@@ -2,12 +2,13 @@
 
 Date: 2026-12-27. Project: ClubPilot, CSE470 Software Engineering, BRAC University.
 
-All twenty functional areas are integrated on `integration/clubpilot-final`. The continuous operational journey, existing regression tests, new boundary tests and three real MySQL concurrency tests pass. **Visual desktop/mobile acceptance remains pending**, so the pull request is prepared as a draft and must not be represented as having satisfied every final acceptance gate.
+All twenty functional areas are integrated on `integration/clubpilot-final`. The continuous operational journey, existing regression tests, new boundary tests and three real MySQL concurrency tests pass. Desktop/tablet/mobile browser acceptance is now complete for the requested Chrome viewport scope: **548 browser checks passed**, including all twenty workflows at all three sizes. The prior visual blocker is resolved; PR #14 can be marked ready for owner review after validated evidence is pushed.
 
 ## Evidence and navigation
 
 - [Feature-by-feature implementation, sources, acceptance tests and limitations](FEATURE_TRACEABILITY_MATRIX.md)
 - [Actual baseline/final test results](TEST_REPORT.md)
+- [Visual acceptance report and screenshot evidence](VISUAL_ACCEPTANCE_REPORT.md)
 - [Role and permission matrix](ROLE_PERMISSION_MATRIX.md)
 - [Migration changes, relationships and upgrade procedure](DATABASE_MIGRATION_NOTES.md)
 - [Repeatable local demonstration](DEMO_GUIDE.md)
@@ -65,9 +66,9 @@ No payment gateway or external certificate API was introduced. Dues verification
 
 | Verification | Result |
 |---|---|
-| Standard SQLite regression suite | 144 defined: 141 passed, 0 failures/errors, 3 MySQL-only skips; 1,452 assertions |
+| Standard SQLite regression suite | 148 defined: 145 passed, 0 failures/errors, 3 MySQL-only skips; 1,464 assertions |
 | Dedicated MySQL race suite | 3 passed, 0 failed/skipped; 20 assertions |
-| Distinct tests actually executed across both database runs | 144 passed |
+| Distinct tests actually executed across both database runs | 148 passed |
 | Continuous twenty-feature journey | Passed |
 | Fresh SQLite schema | 67 migrations passed |
 | Existing-main SQLite upgrade | 67 migrations; historical test user/event preserved |
@@ -78,7 +79,7 @@ No payment gateway or external certificate API was introduced. Dues verification
 | Demonstration seeder | Two runs, stable counts, unique local credentials, dedicated demo database |
 | Composer audit | No known vulnerability advisories after compatible updates |
 | Whitespace/formatting | Pint and `git diff --check` passed |
-| Desktop/mobile visual smoke | Blocked by unavailable browser host and native Chrome timeout |
+| Desktop/tablet/mobile visual acceptance | 548 Chrome/Playwright browser checks passed; all six roles and twenty workflows at three sizes |
 
 The dependency update removed 82 advisories originally reported across 12 packages. Composer's PHP platform is set to 8.3.0 for dependency resolution, preserving the declared minimum while testing under PHP 8.5.12. No claims are made that an audit or passing tests prove absence of all defects.
 
@@ -86,7 +87,7 @@ Historical `.env` paths were detected in commits `325a78d` and `5194212`; conten
 
 ## Remaining acceptance and operating limits
 
-1. **Owner desktop/mobile visual acceptance is still required.** The browser host was unavailable and native Chrome control timed out. HTTP rendering and forms are verified; visual appearance, navigation collapse and external CDN availability are not signed off.
+1. **Visual acceptance completed:** real Chrome/Playwright tests passed at 1440 × 900, 768 × 1024 and 390 × 844. See the [visual evidence](VISUAL_ACCEPTANCE_REPORT.md). This is viewport emulation; native devices and other browser engines were not tested.
 2. The new MySQL tests cover venue, speaker and last-seat races. Other transactional paths have sequential boundary tests/constraints, not exhaustive multi-process interleaving or load tests.
 3. Legacy hour-only submissions remain accepted for compatibility. Their unknown timestamps cannot be overlap-checked. Historical free-text events need explicit club IDs for club-ID reporting; no club identity is guessed.
 4. The tested existing-schema upgrade is from main. Independently modified/partially migrated F01–F05 databases, arbitrary incomplete skeletal rows and pre-existing duplicates need their own backup/rehearsal and reconciliation; migrations do not silently delete data.
@@ -94,4 +95,4 @@ Historical `.env` paths were detected in commits `325a78d` and `5194212`; conten
 6. Certificate issuance records remain historical if attendance/hours are later reversed or otherwise changed; certificate revocation was not added to the specified workflow.
 7. All functional areas have a passing primary acceptance journey and selected invalid/unauthorized/duplicate boundaries. Coverage is not a claim of every possible input, browser, runoff tie or concurrency schedule being exhaustively tested.
 
-The PR targets `main` but remains a draft pending the unavailable visual acceptance gate. Merge requires explicit owner approval. Roll back code by reference and data by a reviewed backup plan; do not rewrite history or blindly run migration downs after collecting new records.
+The PR targets `main` and is eligible to be marked ready for review after the visual evidence is pushed. Merge requires explicit owner approval. Roll back code by reference and data by a reviewed backup plan; do not rewrite history or blindly run migration downs after collecting new records.
