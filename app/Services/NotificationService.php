@@ -1,41 +1,37 @@
 <?php
 
 namespace App\Services;
+
 use App\Models\Announcement;
 use App\Models\Notification;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 class NotificationService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-        /** Create one in-app notification per recipient; the author is never notified. */
     public function notifyAnnouncement(Announcement $announcement): int
     {
-        $recipientIds = User::query()
-            ->whereKeyNot($announcement->author_id)
-            ->when($announcement->audience === Announcement::AUDIENCE_ORGANIZERS, fn ($q) => $q->where('role', 'organizer'))
-            ->when($announcement->audience === Announcement::AUDIENCE_MEMBERS, fn ($q) => $q->where('role', 'member'))
-            ->pluck('id');
+        return DB::transaction(function () use ($announcement): int {
+            $locked = Announcement::query()->lockForUpdate()->findOrFail($announcement->id);
+            if ($locked->publish_at?->isFuture() || $locked->published_at !== null) {
+                return 0;
+            }
+            $locked->update(['published_at' => now()]);
+            $delivered = 0;
+            User::query()->whereKeyNot($locked->author_id)->chunkById(200, function ($users) use ($locked, &$delivered): void {
+                foreach ($users as $user) {
+                    if ($user->isAdmin() && $locked->audience !== 'all') {
+                        continue;
+                    }
+                    if (Announcement::query()->visibleTo($user)->whereKey($locked->id)->exists()) {
+                        $notification = Notification::query()->firstOrCreate(['announcement_id' => $locked->id, 'user_id' => $user->id],
+                            ['message' => 'New announcement: '.$locked->title]);
+                        $delivered += (int) $notification->wasRecentlyCreated;
+                    }
+                }
+            });
 
-        $now = now();
-        $rows = $recipientIds->map(fn ($id) => [
-            'user_id' => $id,
-            'announcement_id' => $announcement->id,
-            'message' => 'New announcement: '.$announcement->title,
-            'created_at' => $now,
-            'updated_at' => $now,
-        ])->all();
-
-        foreach (array_chunk($rows, 500) as $chunk) {
-            Notification::query()->insert($chunk);
-        }
-
-        return count($rows);
+            return $delivered;
+        });
     }
 }
