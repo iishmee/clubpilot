@@ -107,6 +107,13 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5 {
     font-weight: 800;
 }
 
+/* Keep every role's expanded menu inside the viewport as feature links wrap. */
+@media (min-width: 992px) {
+    .cp-navbar .navbar-collapse { min-width: 0; flex-wrap: wrap; }
+    .cp-navbar .navbar-nav { min-width: 0; max-width: 100%; flex-wrap: wrap; row-gap: 0.25rem; }
+    .cp-navbar .cp-user-menu { margin-left: auto; }
+}
+
 .cp-navbar .nav-link {
     border-radius: 8px;
     font-size: 0.875rem;

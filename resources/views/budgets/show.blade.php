@@ -4,6 +4,7 @@
 @section('title', 'Budget Details')
 
 @section('content')
+@php($canEditItems = in_array($budget->status, ['draft', 'revision_requested']) && (auth()->user()->isAdmin() || (auth()->user()->isOrganizer() && $budget->event->organizer_id === auth()->id())))
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -105,6 +106,7 @@
     </div>
 </div>
 
+@if ($canEditItems)
 <div class="card shadow-sm mb-4">
     <div class="card-header bg-light">
         <h5 class="mb-0">Add Expense Item</h5>
@@ -185,11 +187,11 @@
     </div>
 </div>
 
+@endif
+
 <div class="d-flex justify-content-end">
 
-    @if(auth()->user()->isAdmin() ||
-        (auth()->user()->isOrganizer() &&
-         $budget->event->organizer_id == auth()->id()))
+    @if ($canEditItems && $budget->status === 'draft')
 
         <form action="{{ route('budgets.destroy', $budget) }}"
               method="POST"

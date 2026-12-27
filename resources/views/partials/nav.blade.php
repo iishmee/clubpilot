@@ -38,11 +38,11 @@
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('volunteers.*')]) @if (request()->routeIs('volunteers.*')) aria-current="page" @endif href="{{ route('volunteers.index') }}">Volunteering</a>
                     </li>
+                    @if (auth()->user()->isMember())
+                        <li class="nav-item"><a class="nav-link" href="{{ route('tasks.mine') }}">My tasks</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('shifts.mine') }}">My shifts</a></li>
+                    @endif
                     <li class="nav-item">
-                        @if (auth()->user()->isMember())
-                        <a class="nav-link" href="{{ route('tasks.mine') }}">My tasks</a>
-                        <a class="nav-link" href="{{ route('shifts.mine') }}">My shifts</a>
-                        @endif
                         <a class="nav-link" href="{{ route('service-hours.index') }}">Service hours</a>
                     </li>
                     <li class="nav-item">
