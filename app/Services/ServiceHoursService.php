@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ServiceEntry;
 use App\Models\User;
 use App\Models\VolunteerOpportunity;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -18,14 +19,26 @@ class ServiceHoursService
     {
         Gate::forUser($user)->authorize('log', [ServiceEntry::class, $opportunity]);
 
-        return ServiceEntry::query()->create([
-            'user_id' => $user->id,
-            'volunteer_opportunity_id' => $opportunity->id,
-            'hours' => round((float) $data['hours'], 2),
-            'worked_on' => $data['worked_on'],
-            'description' => $data['description'] ?? null,
-            'status' => ServiceEntry::STATUS_PENDING,
-        ]);
+        return DB::transaction(function () use ($user, $opportunity, $data): ServiceEntry {
+            User::query()->lockForUpdate()->findOrFail($user->id);
+            $start = isset($data['starts_at']) ? Carbon::parse($data['starts_at']) : null;
+            $end = isset($data['ends_at']) ? Carbon::parse($data['ends_at']) : null;
+            if (($start === null) !== ($end === null) || ($start && ($end->lte($start) || $end->gt(now()) || $start->diffInHours($end) > 24))) {
+                throw ValidationException::withMessages(['ends_at' => 'Provide a completed service period of at most 24 hours.']);
+            }
+            if ($start && ServiceEntry::query()->where('user_id', $user->id)->where('status', '!=', ServiceEntry::STATUS_REJECTED)
+                ->where('starts_at', '<', $end)->where('ends_at', '>', $start)->exists()) {
+                throw ValidationException::withMessages(['starts_at' => 'This service period overlaps another record.']);
+            }
+
+            return ServiceEntry::query()->create([
+                'user_id' => $user->id, 'volunteer_opportunity_id' => $opportunity->id,
+                'starts_at' => $start, 'ends_at' => $end,
+                'hours' => $start ? round($start->diffInMinutes($end) / 60, 2) : round((float) $data['hours'], 2),
+                'worked_on' => $start ? $start->toDateString() : $data['worked_on'],
+                'description' => $data['description'] ?? null, 'status' => ServiceEntry::STATUS_PENDING,
+            ]);
+        });
     }
 
     public function review(ServiceEntry $entry, User $reviewer, string $decision, ?string $note): ServiceEntry

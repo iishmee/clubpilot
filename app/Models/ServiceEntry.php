@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Policies\ServiceHoursPolicy;
+use Database\Factories\ServiceEntryFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[UsePolicy(ServiceHoursPolicy::class)]
 class ServiceEntry extends Model
 {
-    /** @use HasFactory<\Database\Factories\ServiceEntryFactory> */
+    /** @use HasFactory<ServiceEntryFactory> */
     use HasFactory;
 
     public const STATUS_PENDING = 'pending';
@@ -23,6 +24,7 @@ class ServiceEntry extends Model
     protected $fillable = [
         'user_id',
         'volunteer_opportunity_id',
+        'starts_at', 'ends_at',
         'hours',
         'worked_on',
         'description',
@@ -35,7 +37,7 @@ class ServiceEntry extends Model
     protected function casts(): array
     {
         return [
-            'hours' => 'decimal:2',
+            'hours' => 'decimal:2', 'starts_at' => 'datetime', 'ends_at' => 'datetime',
             'worked_on' => 'date',
             'reviewed_at' => 'datetime',
         ];

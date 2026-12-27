@@ -68,8 +68,8 @@
                             <td>{{ $certificate->certificate_number }}</td>
                             @unless ($isMember)<td>{{ $certificate->user?->name }}</td>@endunless
                             <td>
-                                {{ $certificate->opportunity?->title }}
-                                <div class="text-muted small">{{ $certificate->opportunity?->event?->title }}</div>
+                                {{ $certificate->category === 'participant' ? 'Participant' : $certificate->opportunity?->title }}
+                                <div class="text-muted small">{{ $certificate->event?->title ?? $certificate->opportunity?->event?->title }}</div>
                             </td>
                             <td>{{ number_format((float) $certificate->hours, 2) }}</td>
                             <td>{{ $certificate->issued_at?->format('M j, Y') }}</td>

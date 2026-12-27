@@ -92,7 +92,7 @@ class ShiftController extends Controller
     /** A volunteer's own schedule. */
     public function mine(): View
     {
-        abort_unless(auth()->user()->role === 'member', 403);
+        abort_unless(auth()->user()->isMember(), 403);
 
         $assignments = ShiftAssignment::query()
             ->where('user_id', auth()->id())

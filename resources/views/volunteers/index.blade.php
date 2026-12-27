@@ -7,7 +7,7 @@
         Help run club events, or recruit helpers for your own.
     </x-page-header>
 
-    @if (auth()->user()->role === 'member')
+    @if (auth()->user()->isMember())
         <p><a class="btn btn-outline-primary" href="{{ route('shifts.mine') }}">My shifts</a> <a class="btn btn-outline-primary" href="{{ route('tasks.mine') }}">My tasks</a></p>
     @endif
 

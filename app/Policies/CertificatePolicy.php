@@ -19,7 +19,8 @@ class CertificatePolicy
     {
         return $user->isAdmin()
             || $certificate->user_id === $user->id
-            || $this->issue($user, $certificate->opportunity);
+            || $this->issue($user, $certificate->opportunity)
+            || ($user->isOrganizer() && $certificate->event?->organizer_id === $user->id);
     }
 
     /** Only the organizer who owns the event can issue certificates for it. */

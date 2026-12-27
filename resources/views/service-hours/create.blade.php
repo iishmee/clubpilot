@@ -27,17 +27,13 @@
                 @error('volunteer_opportunity_id')<div class="text-danger">{{ $message }}</div>@enderror
             </div>
             <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label" for="hours">Hours worked</label>
-                    <input class="form-control" type="number" step="0.25" min="0.25" max="24" id="hours" name="hours" value="{{ old('hours') }}" required>
-                    @error('hours')<div class="text-danger">{{ $message }}</div>@enderror
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label class="form-label" for="worked_on">Date worked</label>
-                    <input class="form-control" type="date" id="worked_on" name="worked_on" value="{{ old('worked_on') }}" required>
-                    @error('worked_on')<div class="text-danger">{{ $message }}</div>@enderror
-                </div>
+                @foreach (['starts_at' => 'Service start', 'ends_at' => 'Service end'] as $field => $label)
+                    <div class="col-md-6 mb-3"><label class="form-label" for="{{ $field }}">{{ $label }}</label>
+                    <input class="form-control" type="datetime-local" name="{{ $field }}" id="{{ $field }}" value="{{ old($field) }}" required>
+                    <x-field-error :name="$field" /></div>
+                @endforeach
             </div>
+            <p class="text-muted">Hours are calculated from this completed service period.</p>
             <div class="mb-3">
                 <label class="form-label" for="description">What did you do? (optional)</label>
                 <textarea class="form-control" id="description" name="description" rows="3">{{ old('description') }}</textarea>

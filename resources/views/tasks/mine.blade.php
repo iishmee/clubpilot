@@ -27,12 +27,22 @@
             <form method="POST" action="{{ route('tasks.status', $task) }}" class="d-flex gap-2 mt-2">
                 @csrf
                 <select class="form-select form-select-sm" name="status">
-                    @foreach (\App\Models\VolunteerTask::STATUSES as $status)
+                    @foreach (['todo', 'in_progress'] as $status)
                         <option value="{{ $status }}" @selected($task->status === $status)>{{ str($status)->replace('_', ' ')->title() }}</option>
                     @endforeach
                 </select>
                 <button class="btn btn-sm btn-primary">Update status</button>
             </form>
+
+            @if ($task->evidence_path)<a href="{{ route('tasks.evidence', $task) }}">Download completion evidence</a>@endif
+            @if ($task->verification_feedback)<p>Supervisor feedback: {{ $task->verification_feedback }}</p>@endif
+            @if (! in_array($task->status, ['submitted', 'verified']))
+            <form method="POST" enctype="multipart/form-data" action="{{ route('tasks.evidence.store', $task) }}" class="mt-3">
+                @csrf
+                <label class="form-label" for="evidence-{{ $task->id }}">Completion evidence (PDF, image or text; up to 5 MB)</label>
+                <input class="form-control" id="evidence-{{ $task->id }}" type="file" name="evidence" required accept=".pdf,.jpg,.jpeg,.png,.txt">
+                <button class="btn btn-primary mt-2">Submit for verification</button>
+            </form>@endif
         </article>
     @empty
         <p>You have no assigned tasks yet.</p>

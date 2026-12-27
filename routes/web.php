@@ -33,8 +33,8 @@ require __DIR__.'/expenses.php';
 Route::view('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
-    
-require __DIR__.'/finance-communication.php'; 
+
+require __DIR__.'/finance-communication.php';
 
 Route::middleware('auth')->group(function () {
     Route::resource('events', EventController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);

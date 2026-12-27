@@ -22,3 +22,7 @@ Route::post('/tasks/{task}/assign', [VolunteerTaskController::class, 'assign'])-
 Route::post('/tasks/{task}/status', [VolunteerTaskController::class, 'updateStatus'])->name('tasks.status');
 Route::delete('/tasks/{task}', [VolunteerTaskController::class, 'destroy'])->name('tasks.destroy');
 Route::get('/my-tasks', [VolunteerTaskController::class, 'mine'])->name('tasks.mine');
+
+Route::post('/tasks/{task}/evidence', [VolunteerTaskController::class, 'submitEvidence'])->name('tasks.evidence.store');
+Route::get('/tasks/{task}/evidence', [VolunteerTaskController::class, 'evidence'])->name('tasks.evidence');
+Route::post('/tasks/{task}/verify', [VolunteerTaskController::class, 'verifyEvidence'])->name('tasks.verify');

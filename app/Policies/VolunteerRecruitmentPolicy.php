@@ -17,7 +17,7 @@ class VolunteerRecruitmentPolicy
     public function view(User $user, VolunteerOpportunity $opportunity): bool
     {
         return $user->isAdmin()
-            || $user->role === 'member'
+            || $user->isMember()
             || $this->manage($user, $opportunity);
     }
 
@@ -38,7 +38,7 @@ class VolunteerRecruitmentPolicy
     /** Members may apply while the opportunity is open. */
     public function apply(User $user, VolunteerOpportunity $opportunity): bool
     {
-        return $user->role === 'member'
+        return $user->isMember()
             && $opportunity->status === VolunteerOpportunity::STATUS_OPEN;
     }
 }

@@ -25,13 +25,13 @@ class ServiceHoursPolicy
     /** Only members can log hours (organizers and admins review them). */
     public function create(User $user): bool
     {
-        return $user->role === 'member';
+        return $user->isMember();
     }
 
     /** A member can log hours only for an opportunity where they were ACCEPTED. */
     public function log(User $user, VolunteerOpportunity $opportunity): bool
     {
-        return $user->role === 'member'
+        return $user->isMember()
             && VolunteerApplication::query()
                 ->where('volunteer_opportunity_id', $opportunity->id)
                 ->where('user_id', $user->id)
@@ -42,7 +42,7 @@ class ServiceHoursPolicy
     /** Only the organizer who owns the event can approve or reject the hours. */
     public function review(User $user, ServiceEntry $entry): bool
     {
-        return $user->isOrganizer()
-            && $entry->opportunity?->event?->organizer_id === $user->id;
+        return (int) $entry->user_id !== (int) $user->id && (($user->isOrganizer() && $entry->opportunity?->event?->organizer_id === $user->id)
+            || ($entry->opportunity?->event?->club_id !== null && $user->hasClubRole($entry->opportunity->event->club_id, ['supervisor', 'team_leader'])));
     }
 }

@@ -35,6 +35,7 @@ class VolunteerTaskPolicy
 
     private function owns(User $user, VolunteerOpportunity $opportunity): bool
     {
-        return $user->isOrganizer() && $opportunity->event?->organizer_id === $user->id;
+        return ($user->isOrganizer() && $opportunity->event?->organizer_id === $user->id)
+            || ($opportunity->event?->club_id !== null && $user->hasClubRole($opportunity->event->club_id, ['supervisor', 'team_leader']));
     }
 }

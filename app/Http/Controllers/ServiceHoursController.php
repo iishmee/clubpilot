@@ -28,7 +28,7 @@ class ServiceHoursController extends Controller
             ->latest('id')
             ->paginate(15);
 
-        $isMember = ! $user->isAdmin() && ! $user->isOrganizer();
+        $isMember = ! $user->isAdmin() && ! $user->isOrganizer() && $user->managedClubIds(['supervisor', 'team_leader']) === [];
 
         // Members see their own totals; organizers/admins see a total per volunteer.
         $summary = $isMember
@@ -77,9 +77,11 @@ class ServiceHoursController extends Controller
 
         $data = $request->validate([
             'volunteer_opportunity_id' => ['required', 'integer', 'exists:volunteer_opportunities,id'],
-            'hours' => ['required', 'numeric', 'min:0.25', 'max:24'],
+            'starts_at' => ['nullable', 'date', 'required_with:ends_at'],
+            'ends_at' => ['nullable', 'date', 'required_with:starts_at', 'after:starts_at', 'before_or_equal:now'],
+            'hours' => ['required_without:starts_at', 'numeric', 'min:0.25', 'max:24'],
             // 'tomorrow' (not 'today') because the app runs in UTC: late at night in Dhaka the local date is already one day ahead.
-            'worked_on' => ['required', 'date', 'before_or_equal:tomorrow'],
+            'worked_on' => ['required_without:starts_at', 'date', 'before_or_equal:tomorrow'],
             'description' => ['nullable', 'string', 'max:2000'],
         ]);
 
@@ -116,6 +118,6 @@ class ServiceHoursController extends Controller
             return $query->whereHas('opportunity.event', fn ($q) => $q->where('organizer_id', $user->id));
         }
 
-        return $query->where('user_id', $user->id);
+        return $query->where(fn ($q) => $q->where('user_id', $user->id)->orWhereHas('opportunity.event', fn ($e) => $e->whereIn('club_id', $user->managedClubIds(['supervisor', 'team_leader']))));
     }
 }

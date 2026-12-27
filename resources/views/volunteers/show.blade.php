@@ -76,7 +76,7 @@
                 @endif
             @endcan
 
-            @if (auth()->user()->role === 'member')
+            @if (auth()->user()->isMember())
                 @if ($myApplication)
                     <div class="cp-alert cp-alert-info" role="status">
                         <span class="cp-alert-icon"><x-icon name="info" size="18" /></span>

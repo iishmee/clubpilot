@@ -81,7 +81,7 @@
                     <form method="POST" action="{{ route('tasks.status', $task) }}" class="col-md-6 d-flex gap-2">
                         @csrf
                         <select class="form-select form-select-sm" name="status">
-                            @foreach (\App\Models\VolunteerTask::STATUSES as $status)
+                            @foreach (['todo', 'in_progress'] as $status)
                                 <option value="{{ $status }}" @selected($task->status === $status)>{{ str($status)->replace('_', ' ')->title() }}</option>
                             @endforeach
                         </select>
@@ -89,6 +89,16 @@
                     </form>
                 </div>
             @endif
+
+            @if ($task->evidence_path)<a href="{{ route('tasks.evidence', $task) }}">Download completion evidence</a>@endif
+            @if ($task->verification_feedback)<p>Supervisor feedback: {{ $task->verification_feedback }}</p>@endif
+            @if ($canManage && $task->status === 'submitted')
+            <form method="POST" action="{{ route('tasks.verify', $task) }}" class="mt-3">
+                @csrf
+                <label class="form-label">Decision<select class="form-select" name="decision"><option value="verified">Verify completion</option><option value="returned">Return for revision</option></select></label>
+                <label class="form-label">Feedback<input class="form-control" name="feedback" maxlength="2000"></label>
+                <button class="btn btn-primary">Record review</button>
+            </form>@endif
         </article>
     @empty
         <p>No tasks yet.</p>

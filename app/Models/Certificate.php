@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Policies\CertificatePolicy;
+use Database\Factories\CertificateFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,10 +12,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[UsePolicy(CertificatePolicy::class)]
 class Certificate extends Model
 {
-    /** @use HasFactory<\Database\Factories\CertificateFactory> */
+    /** @use HasFactory<CertificateFactory> */
     use HasFactory;
 
     protected $fillable = [
+        'event_id', 'category',
         'user_id',
         'volunteer_opportunity_id',
         'issued_by',
@@ -46,5 +48,10 @@ class Certificate extends Model
     public function issuer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'issued_by');
+    }
+
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class);
     }
 }

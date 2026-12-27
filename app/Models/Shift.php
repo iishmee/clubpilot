@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Policies\ShiftPolicy;
+use Database\Factories\ShiftFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[UsePolicy(ShiftPolicy::class)]
 class Shift extends Model
 {
-    /** @use HasFactory<\Database\Factories\ShiftFactory> */
+    /** @use HasFactory<ShiftFactory> */
     use HasFactory;
 
     protected $fillable = ['volunteer_opportunity_id', 'title', 'starts_at', 'ends_at', 'capacity'];
