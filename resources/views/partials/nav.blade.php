@@ -29,6 +29,12 @@
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('volunteers.*')]) @if (request()->routeIs('volunteers.*')) aria-current="page" @endif href="{{ route('volunteers.index') }}">Volunteering</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('service-hours.index') }}">Service hours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('certificates.index') }}">Certificates</a>
+                    </li>
                     @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
                         @php($manageActive = request()->routeIs('events.index', 'events.create', 'events.show', 'events.edit', 'venues.*', 'reservations.index', 'reservations.show', 'events.reservations.*'))
                         <li class="nav-item dropdown">
