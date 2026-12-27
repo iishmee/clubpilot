@@ -94,3 +94,5 @@ Route::get('/welcome', function () {
 require __DIR__.'/service_hours.php';
 
 require __DIR__.'/certificates.php';
+
+require __DIR__.'/clubs.php';
