@@ -134,4 +134,12 @@
             @endif
         </section>
     @endif
+<section class="card card-body my-3"><h2 class="h5">Membership, service and finance</h2>
+<dl class="row">@foreach ($analytics['extended'] as $metric => $value)<dt class="col-sm-6">{{ str($metric)->replace('_', ' ')->title() }}</dt><dd class="col-sm-6">{{ $value }}</dd>@endforeach</dl>
+<a href="{{ route('analytics.export', request()->query()) }}">Export this report as CSV</a>
+<form method="GET" class="row g-2 mt-3">
+@foreach (['club_id' => 'Club ID', 'event_id' => 'Event ID', 'from' => 'From date', 'to' => 'To date'] as $field => $label)
+<div class="col-sm-3"><label class="form-label" for="filter-{{ $field }}">{{ $label }}</label><input class="form-control" id="filter-{{ $field }}" name="{{ $field }}" type="{{ in_array($field, ['from', 'to']) ? 'date' : 'number' }}" value="{{ request($field) }}"></div>
+@endforeach
+<div class="col-12"><button class="btn btn-primary">Filter report</button></div></form></section>
 @endsection

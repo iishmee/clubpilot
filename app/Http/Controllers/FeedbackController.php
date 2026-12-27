@@ -41,12 +41,13 @@ class FeedbackController extends Controller
     {
         $user = auth()->user();
 
-        abort_unless($user->role === 'member', 403);
+        abort_unless($user->isStudent(), 403);
 
         $events = Event::where(
             'proposal_status',
             Event::STATUS_APPROVED
         )
+            ->whereHas('attendances', fn ($q) => $q->where('user_id', $user->id))
             ->whereNotNull('ends_at')
             ->where('ends_at', '<', now())
             ->whereDoesntHave('feedbacks', function ($query) use ($user) {
@@ -65,7 +66,7 @@ class FeedbackController extends Controller
     {
         $user = auth()->user();
 
-        abort_unless($user->role === 'member', 403);
+        abort_unless($user->isStudent(), 403);
 
         $validated = $request->validate([
             'event_id' => ['required', 'exists:events,id'],
@@ -78,8 +79,8 @@ class FeedbackController extends Controller
         // Feedback is allowed only for approved events that have ended.
         if (
             $event->proposal_status !== Event::STATUS_APPROVED ||
-            !$event->ends_at ||
-            !$event->ends_at->isPast()
+            ! $event->ends_at ||
+            ! $event->ends_at->isPast()
         ) {
             return back()
                 ->withInput()
@@ -87,6 +88,8 @@ class FeedbackController extends Controller
                     'event_id' => 'Feedback can only be submitted for approved events that have ended.',
                 ]);
         }
+
+        abort_unless($event->attendances()->where('user_id', $user->id)->exists(), 403, 'Verified attendance is required.');
 
         // Prevent duplicate feedback from the same user.
         $alreadySubmitted = Feedback::where('event_id', $event->id)
