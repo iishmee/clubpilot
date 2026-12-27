@@ -1,12 +1,14 @@
 <?php
 
 namespace App\Services;
+
 use App\Models\Event;
 use App\Models\ExpenseClaim;
 use App\Models\Reimbursement;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class ExpenseService
@@ -26,15 +28,24 @@ class ExpenseService
     {
         Gate::forUser($organizer)->authorize('create', [ExpenseClaim::class, $event]);
 
-        return ExpenseClaim::query()->create([
-            'event_id' => $event->id,
-            'user_id' => $organizer->id,
-            'description' => $data['description'],
-            'amount' => $data['amount'],
-            'expense_date' => $data['expense_date'],
-            'receipt_reference' => $data['receipt_reference'] ?? null,
-            'status' => ExpenseClaim::STATUS_PENDING,
-        ]);
+        $path = isset($data['receipt']) ? $data['receipt']->store('expense-receipts', 'local') : null;
+        try {
+            return ExpenseClaim::query()->create([
+                'receipt_path' => $path,
+                'event_id' => $event->id,
+                'user_id' => $organizer->id,
+                'description' => $data['description'],
+                'amount' => $data['amount'],
+                'expense_date' => $data['expense_date'],
+                'receipt_reference' => $data['receipt_reference'] ?? null,
+                'status' => ExpenseClaim::STATUS_PENDING,
+            ]);
+        } catch (\Throwable $exception) {
+            if ($path) {
+                Storage::disk('local')->delete($path);
+            }
+            throw $exception;
+        }
     }
 
     public function review(ExpenseClaim $claim, User $admin, string $decision, ?string $comment): ExpenseClaim

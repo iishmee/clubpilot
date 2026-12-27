@@ -13,8 +13,10 @@
             You can claim expenses once one of your event proposals has been approved.
         </x-empty-state>
     @else
-        <form class="card card-body cp-form-card" method="POST" action="{{ route('expenses.store') }}">
+        <form class="card card-body cp-form-card" method="POST" enctype="multipart/form-data" action="{{ route('expenses.store') }}">
             @csrf
+        <div class="mb-3"><label class="form-label" for="receipt">Supporting receipt (PDF or image, up to 5 MB)</label>
+        <input class="form-control" type="file" name="receipt" id="receipt" accept=".pdf,.jpg,.jpeg,.png"><x-field-error name="receipt" /></div>
             <fieldset class="cp-fieldset">
                 <legend>Expense</legend>
                 <div class="mb-3">

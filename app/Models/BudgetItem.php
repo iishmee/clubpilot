@@ -32,7 +32,14 @@ class BudgetItem extends Model
 
     public function getTotalCostAttribute(): float
     {
-        return (float) $this->quantity * (float) $this->unit_cost;
+        return $this->total_cents / 100;
+    }
+
+    public function getTotalCentsAttribute(): int
+    {
+        $parts = explode('.', (string) $this->unit_cost);
+        $cents = ((int) $parts[0] * 100) + (int) str_pad($parts[1] ?? '', 2, '0');
+
+        return (int) $this->quantity * $cents;
     }
 }
-

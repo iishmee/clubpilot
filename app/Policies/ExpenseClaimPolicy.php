@@ -10,28 +10,29 @@ class ExpenseClaimPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin() || $user->isOrganizer();
+        return $user->isAdmin() || $user->isOrganizer() || $user->managedClubIds(['representative', 'treasurer', 'expense_reviewer']) !== [];
     }
 
     public function view(User $user, ExpenseClaim $claim): bool
     {
-        return $user->isAdmin() || ($user->isOrganizer() && $claim->user_id === $user->id);
+        return $user->isAdmin() || (int) $claim->user_id === (int) $user->id || $this->review($user, $claim);
     }
 
     /** Organizers can claim only against their own approved events. */
     public function create(User $user, ?Event $event = null): bool
     {
-        if (! $user->isOrganizer()) {
-            return false;
+        if ($event === null) {
+            return $user->isOrganizer() || $user->managedClubIds(['representative', 'treasurer']) !== [];
         }
 
-        return $event === null
-            || ($event->organizer_id === $user->id && $event->proposal_status === Event::STATUS_APPROVED);
+        return $event->isApproved() && (($user->isOrganizer() && (int) $event->organizer_id === (int) $user->id)
+            || ($event->club_id !== null && $user->hasClubRole($event->club_id, ['representative', 'treasurer'])));
     }
 
     public function review(User $user, ExpenseClaim $claim): bool
     {
-        return $user->isAdmin();
+        return $user->isAdmin() || ((int) $claim->user_id !== (int) $user->id && $claim->event?->club_id !== null
+            && $user->hasClubRole($claim->event->club_id, ['expense_reviewer']));
     }
 
     public function reimburse(User $user, ExpenseClaim $claim): bool

@@ -208,4 +208,22 @@
 
 </div>
 
+
+<section class="card card-body my-3">
+    <h2 class="h5">Approval status: {{ str($budget->status)->replace('_', ' ')->title() }}</h2>
+    @if (auth()->user()->isOrganizer() && in_array($budget->status, ['draft', 'revision_requested']))
+        <form method="POST" action="{{ route('budgets.submit', $budget) }}">@csrf<button class="btn btn-primary">Submit budget for review</button></form>
+    @endif
+    @if (auth()->user()->isAdmin() && $budget->status === 'submitted')
+        <form method="POST" action="{{ route('budgets.review', $budget) }}">@csrf
+            <label class="form-label">Decision<select class="form-select" name="decision"><option value="approved">Approve</option><option value="revision_requested">Request revision</option><option value="rejected">Reject</option></select></label>
+            <label class="form-label">Review feedback<textarea class="form-control" name="feedback" maxlength="2000"></textarea></label>
+            <button class="btn btn-primary">Record budget review</button>
+        </form>
+    @endif
+    <ul>@foreach (\Illuminate\Support\Facades\DB::table('budget_reviews')->where('budget_id', $budget->id)->orderBy('id')->get() as $review)
+        <li>{{ $review->created_at }} — {{ $review->decision }}: {{ $review->feedback }}</li>
+    @endforeach</ul>
+</section>
+
 @endsection

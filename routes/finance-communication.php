@@ -23,3 +23,7 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'create', 'store', 'show']);
     Route::resource('improvement-actions', ImprovementActionController::class);
 });
+Route::middleware('auth')->group(function () {
+    Route::post('/budgets/{budget}/submit', [BudgetController::class, 'submit'])->name('budgets.submit');
+    Route::post('/budgets/{budget}/review', [BudgetController::class, 'review'])->name('budgets.review');
+});

@@ -14,7 +14,7 @@ class Budget extends Model
     protected $fillable = [
         'event_id',
         'created_by',
-        'notes',
+        'notes', 'status', 'submitted_at',
     ];
 
     public function event(): BelongsTo
@@ -32,11 +32,10 @@ class Budget extends Model
         return $this->hasMany(BudgetItem::class);
     }
 
-public function getTotalAmountAttribute(): float
-{
-    return (float) $this->items()
-        ->get()
-        ->sum(fn ($item) => $item->total_cost);
-}    
-}
+    public function getTotalAmountAttribute(): float
+    {
+        $cents = ($this->relationLoaded('items') ? $this->items : $this->items()->get())->sum(fn ($item) => $item->total_cents);
 
+        return $cents / 100;
+    }
+}
