@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Event extends Model
 {
@@ -24,7 +25,7 @@ class Event extends Model
     public const STATUS_REJECTED = 'rejected';
 
     protected $fillable = [
-        'organizer_id',
+        'organizer_id', 'club_id',
         'club_name',
         'title',
         'description',
@@ -74,10 +75,11 @@ class Event extends Model
 
     public function attendances(): HasMany
     {
-        
+
         return $this->hasMany(Attendance::class);
     }
-    public function budget(): \Illuminate\Database\Eloquent\Relations\HasOne
+
+    public function budget(): HasOne
     {
         return $this->hasOne(Budget::class);
     }
@@ -86,6 +88,7 @@ class Event extends Model
     {
         return $this->hasMany(Feedback::class);
     }
+
     public function isApproved(): bool
     {
         return $this->proposal_status === self::STATUS_APPROVED;
@@ -97,10 +100,6 @@ class Event extends Model
      */
     public function seatLimit(): ?int
     {
-        if ($this->registration_capacity !== null) {
-            return (int) $this->registration_capacity;
-        }
-
         $venueCapacity = Venue::query()
             ->whereIn('id', Reservation::query()
                 ->select('venue_id')
@@ -110,6 +109,8 @@ class Event extends Model
             ->whereNotNull('capacity')
             ->min('capacity');
 
-        return $venueCapacity === null ? null : (int) $venueCapacity;
+        $limits = array_filter([$this->registration_capacity, $venueCapacity], fn ($value) => $value !== null);
+
+        return $limits === [] ? null : (int) min($limits);
     }
 }

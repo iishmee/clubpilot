@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Models\Event;
 use App\Models\Reservation;
 use App\Models\User;
 use App\Models\Venue;
@@ -28,6 +29,8 @@ class ReviewVenueReservation
         return DB::transaction(function () use ($reservationId, $reviewer, $decision, $feedback): Reservation {
             $reservation = Reservation::query()->findOrFail($reservationId);
 
+            $event = Event::query()->lockForUpdate()->findOrFail($reservation->event_id);
+
             // Lock the venue before the reservation so two administrators approving
             // different requests for the same room serialize against each other.
             if ($reservation->venue_id !== null) {
@@ -41,6 +44,16 @@ class ReviewVenueReservation
                 throw ValidationException::withMessages([
                     'decision' => 'This venue is already assigned for an overlapping time. Reject this request or choose another slot.',
                 ]);
+            }
+
+            if ($decision === Reservation::STATUS_APPROVED) {
+                $venue = Venue::query()->findOrFail($lockedReservation->venue_id);
+                if ($venue->availability_status !== 'available' || ! $event->isApproved()) {
+                    throw ValidationException::withMessages(['decision' => 'An active venue and approved event are required.']);
+                }
+                if ($venue->capacity !== null && $event->registrations()->where('status', 'confirmed')->count() > $venue->capacity) {
+                    throw ValidationException::withMessages(['decision' => 'The venue is smaller than the confirmed attendee count.']);
+                }
             }
 
             $lockedReservation->update([
@@ -73,6 +86,6 @@ class ReviewVenueReservation
                 $query->where('starts_at', '<', $reservation->ends_at)
                     ->where('ends_at', '>', $reservation->starts_at);
             })
-            ->exists();
+            ->lockForUpdate()->get(['id'])->isNotEmpty();
     }
 }

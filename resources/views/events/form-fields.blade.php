@@ -1,3 +1,8 @@
+<div class="mb-3"><label class="form-label" for="club_id">Club directory link (optional for legacy events)</label>
+<select class="form-select" name="club_id" id="club_id"><option value="">Use the club name below</option>
+@foreach (\App\Models\Club::query()->whereIn('id', auth()->user()->managedClubIds())->orderBy('name')->get() as $club)
+<option value="{{ $club->id }}" @selected(old('club_id', $event->club_id ?? null) == $club->id)>{{ $club->name }}</option>
+@endforeach</select><x-field-error name="club_id" /></div>
 @php($event = $event ?? null)
 <fieldset class="cp-fieldset">
     <legend>Basics</legend>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Club;
 use App\Models\Event;
 use App\Models\EventReview;
 use Illuminate\Http\RedirectResponse;
@@ -139,7 +140,8 @@ class EventController extends Controller
      */
     private function validatedProposal(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
+            'club_id' => ['nullable', 'integer', 'exists:clubs,id'],
             'club_name' => ['required', 'string', 'max:255'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:10000'],
@@ -148,5 +150,11 @@ class EventController extends Controller
             'starts_at' => ['required', 'date'],
             'ends_at' => ['required', 'date', 'after:starts_at'],
         ]);
+        if (! empty($data['club_id'])) {
+            abort_unless($request->user()->canManageClub((int) $data['club_id']), 403);
+            $data['club_name'] = Club::query()->findOrFail($data['club_id'])->name;
+        }
+
+        return $data;
     }
 }

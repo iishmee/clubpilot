@@ -89,6 +89,10 @@ class RegistrationService
                 ]);
             }
 
+            if ($locked->attendance()->exists()) {
+                throw ValidationException::withMessages(['registration' => 'Reverse attendance before cancelling this registration.']);
+            }
+
             $freedSeat = $locked->isConfirmed();
 
             $locked->update([
@@ -115,33 +119,36 @@ class RegistrationService
      */
     public function promoteWaitlist(Event $event): Collection
     {
-        $seatLimit = $event->seatLimit();
-        $promoted = new Collection;
+        return DB::transaction(function () use ($event): Collection {
+            $event = Event::query()->lockForUpdate()->findOrFail($event->id);
+            $seatLimit = $event->seatLimit();
+            $promoted = new Collection;
 
-        if ($seatLimit === null) {
-            // No limit configured, so nobody should be sitting on a waitlist.
-            $waiting = $this->waitlistQueue($event)->get();
-        } else {
-            $freeSeats = $seatLimit - $this->confirmedCount($event);
+            if ($seatLimit === null) {
+                // No limit configured, so nobody should be sitting on a waitlist.
+                $waiting = $this->waitlistQueue($event)->get();
+            } else {
+                $freeSeats = $seatLimit - $this->confirmedCount($event);
 
-            if ($freeSeats < 1) {
-                return $promoted;
+                if ($freeSeats < 1) {
+                    return $promoted;
+                }
+
+                $waiting = $this->waitlistQueue($event)->limit($freeSeats)->get();
             }
 
-            $waiting = $this->waitlistQueue($event)->limit($freeSeats)->get();
-        }
+            foreach ($waiting as $registration) {
+                $registration->update([
+                    'status' => Registration::STATUS_CONFIRMED,
+                    'confirmed_at' => now(),
+                    'check_in_code' => $registration->check_in_code ?? $this->generateCheckInCode(),
+                ]);
 
-        foreach ($waiting as $registration) {
-            $registration->update([
-                'status' => Registration::STATUS_CONFIRMED,
-                'confirmed_at' => now(),
-                'check_in_code' => $registration->check_in_code ?? $this->generateCheckInCode(),
-            ]);
+                $promoted->push($registration);
+            }
 
-            $promoted->push($registration);
-        }
-
-        return $promoted;
+            return $promoted;
+        });
     }
 
     public function confirmedCount(Event $event): int
