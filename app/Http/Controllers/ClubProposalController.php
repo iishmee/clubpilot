@@ -133,4 +133,3 @@ class ClubProposalController extends Controller
         );
     }
 }
-

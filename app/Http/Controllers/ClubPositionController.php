@@ -6,17 +6,15 @@ use App\Models\Club;
 use App\Models\ClubPositionAssignment;
 use App\Models\User;
 use App\Services\ClubPositionService;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ClubPositionController extends Controller
 {
     public function __construct(
         private ClubPositionService $clubPositionService
-    ) {
-    }
-
+    ) {}
 
     public function index(Request $request): View
     {
@@ -73,7 +71,6 @@ class ClubPositionController extends Controller
         ));
     }
 
-
     public function store(Request $request): RedirectResponse
     {
         $this->authorizeUniversityAdmin($request);
@@ -118,7 +115,6 @@ class ClubPositionController extends Controller
                 'Club position assigned successfully.'
             );
     }
-
 
     private function authorizeUniversityAdmin(Request $request): void
     {

@@ -6,8 +6,8 @@ use App\Models\Club;
 use App\Models\Equipment;
 use App\Models\Membership;
 use App\Services\EquipmentService;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class EquipmentController extends Controller
@@ -36,7 +36,7 @@ class EquipmentController extends Controller
 
             // Administrators can view all equipment.
 
-        } elseif ($user->isStudent()) {
+        } elseif ($user->managedClubIds() === [] && $user->isStudent()) {
 
             $clubIds = $user->memberships()
                 ->where('status', Membership::STATUS_ACTIVE)
@@ -47,14 +47,12 @@ class EquipmentController extends Controller
 
         } else {
 
-            $clubIds = $user->clubRoles()
-                ->where('role', 'officer')
-                ->pluck('club_id');
+            $clubIds = collect($user->managedClubIds());
 
             $query->whereIn('club_id', $clubIds);
         }
 
-        if (!$user->isStudent()) {
+        if ($user->isAdmin() || $user->managedClubIds() !== []) {
 
             if ($status === 'active') {
                 $query->where('is_active', true);
@@ -89,9 +87,7 @@ class EquipmentController extends Controller
 
         } else {
 
-            $clubIds = $user->clubRoles()
-                ->where('role', 'officer')
-                ->pluck('club_id');
+            $clubIds = collect($user->managedClubIds());
 
             $clubs = Club::whereIn('id', $clubIds)
                 ->orderBy('name')

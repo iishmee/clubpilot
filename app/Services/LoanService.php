@@ -22,8 +22,7 @@ class LoanService
 
     public function __construct(
         private IntervalService $intervalService
-    ) {
-    }
+    ) {}
 
     /**
      * Submit a new equipment borrowing request.
@@ -71,7 +70,7 @@ class LoanService
                 $actor
             );
 
-            if (!$lockedEquipment->is_active) {
+            if (! $lockedEquipment->is_active) {
                 throw ValidationException::withMessages([
                     'equipment_id' => 'This equipment is currently unavailable.',
                 ]);
@@ -118,7 +117,7 @@ class LoanService
                 ]);
             }
 
-            if (!$equipment->is_active) {
+            if (! $equipment->is_active) {
                 throw ValidationException::withMessages([
                     'loan' => 'This equipment is no longer available.',
                 ]);
@@ -236,7 +235,7 @@ class LoanService
                 ]);
             }
 
-            if (!$endsAt->isFuture()) {
+            if (! $endsAt->isFuture()) {
                 throw ValidationException::withMessages([
                     'loan' => 'The borrowing period has already expired.',
                 ]);
@@ -296,12 +295,12 @@ class LoanService
         ?string $reason = null
     ): Loan {
 
-        return DB::transaction(function () use ($loan, $actor, $reason) {
+        return DB::transaction(function () use ($loan, $reason) {
 
             [$equipment, $lockedLoan] =
                 $this->lockEquipmentAndLoan($loan);
 
-            if (!in_array($lockedLoan->status, [
+            if (! in_array($lockedLoan->status, [
                 Loan::STATUS_PENDING,
                 Loan::STATUS_APPROVED,
             ], true)) {
@@ -333,7 +332,7 @@ class LoanService
         CarbonInterface $endsAt
     ): int {
 
-        if (!$endsAt->gt($startsAt)) {
+        if (! $endsAt->gt($startsAt)) {
             return 0;
         }
 
@@ -368,7 +367,7 @@ class LoanService
             ]);
         }
 
-        if (!$endsAt->greaterThan($startsAt)) {
+        if (! $endsAt->greaterThan($startsAt)) {
             throw ValidationException::withMessages([
                 'ends_at' => 'The return time must be after the borrowing start time.',
             ]);
@@ -390,7 +389,7 @@ class LoanService
         User $actor
     ): void {
 
-        if (!$actor->isStudent()) {
+        if (! $actor->isStudent()) {
             throw ValidationException::withMessages([
                 'loan' => 'Only students can submit borrowing requests.',
             ]);
@@ -463,8 +462,7 @@ class LoanService
 
         if ($maximumAfterRequest > (int) $equipment->quantity) {
             throw ValidationException::withMessages([
-                'requested_quantity' =>
-                    "Only {$available} unit(s) are available for the entire selected period.",
+                'requested_quantity' => "Only {$available} unit(s) are available for the entire selected period.",
             ]);
         }
     }
@@ -526,7 +524,7 @@ class LoanService
                 $reservation->ends_at
             );
 
-            if (!$this->intervalService->overlaps(
+            if (! $this->intervalService->overlaps(
                 $windowStart,
                 $windowEnd,
                 $existingStart,
@@ -610,4 +608,3 @@ class LoanService
         ];
     }
 }
-

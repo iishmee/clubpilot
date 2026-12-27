@@ -47,4 +47,3 @@ class Equipment extends Model
         return $this->is_active && $this->quantity > 0;
     }
 }
-

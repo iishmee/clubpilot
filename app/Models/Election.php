@@ -12,8 +12,11 @@ class Election extends Model
     use HasFactory;
 
     public const STATUS_DRAFT = 'draft';
+
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_COMPLETED = 'completed';
+
     public const STATUS_CANCELLED = 'cancelled';
 
     protected $fillable = [
@@ -78,7 +81,7 @@ class Election extends Model
             && $this->nomination_end_date !== null
             && now()->gte($this->nomination_start_date)
             && now()->lt($this->nomination_end_date)
-            && !$this->results_published;
+            && ! $this->results_published;
     }
 
     public function isVotingOpen(): bool
@@ -86,7 +89,7 @@ class Election extends Model
         return $this->status === self::STATUS_ACTIVE
             && now()->gte($this->start_date)
             && now()->lt($this->end_date)
-            && !$this->results_published;
+            && ! $this->results_published;
     }
 
     public function hasEnded(): bool
@@ -98,7 +101,7 @@ class Election extends Model
     {
         return $this->status === self::STATUS_ACTIVE
             && $this->hasEnded()
-            && !$this->results_published;
+            && ! $this->results_published;
     }
 
     public function currentPhase(): string

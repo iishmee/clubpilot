@@ -93,11 +93,11 @@ class PaymentRecord extends Model
 
     public function receiptNumber(): ?string
     {
-        if (!$this->isApproved()) {
+        if (! $this->isApproved()) {
             return null;
         }
 
-        return 'CLP-' . str_pad(
+        return 'CLP-'.str_pad(
             (string) $this->id,
             8,
             '0',

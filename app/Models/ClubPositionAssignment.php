@@ -26,7 +26,12 @@ class ClubPositionAssignment extends Model
 
     public const GENERAL_MEMBER = 'General Member';
 
+    public const SECRETARY = 'Secretary';
+
+    public const TREASURER = 'Treasurer';
+
     public const POSITIONS = [
+        self::SECRETARY, self::TREASURER,
         self::PRESIDENT,
         self::DIRECTOR,
         self::VICE_PRESIDENT,
@@ -38,6 +43,7 @@ class ClubPositionAssignment extends Model
     ];
 
     public const POSITION_CAPACITIES = [
+        self::SECRETARY => 1, self::TREASURER => 1,
         self::PRESIDENT => 1,
         self::DIRECTOR => 1,
         self::VICE_PRESIDENT => 2,

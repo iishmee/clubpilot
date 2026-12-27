@@ -33,7 +33,7 @@
 
         </div>
 
-        @if($user->isUniversityAdmin())
+        @if($user->canManageDues($memberDues->charge->club_id))
 
             <a href="{{ route('dues.show', $memberDues->dues_charge_id) }}"
                class="btn btn-outline-secondary">
@@ -565,11 +565,11 @@
 
                     @endif
 
-                    @if($user->isUniversityAdmin() && $payment->isPending())
+                    @if($user->canManageDues($memberDues->charge->club_id) && $payment->isPending())
 
                         <hr>
 
-                        <h6>Administrator Verification</h6>
+                        <h6>Manual Payment Verification</h6>
 
                         <div class="alert alert-warning">
 

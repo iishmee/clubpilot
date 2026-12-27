@@ -12,7 +12,9 @@ class Candidate extends Model
     use HasFactory;
 
     public const STATUS_APPROVED = 'approved';
+
     public const STATUS_REJECTED = 'rejected';
+
     public const STATUS_WITHDRAWN = 'withdrawn';
 
     protected $fillable = [
@@ -71,4 +73,3 @@ class Candidate extends Model
         return $this->ballots()->count();
     }
 }
-

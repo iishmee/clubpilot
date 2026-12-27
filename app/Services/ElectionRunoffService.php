@@ -24,11 +24,9 @@ class ElectionRunoffService
     ): array {
 
         $ranked = $candidates
-            ->filter(fn ($candidate) =>
-                ($votes[$candidate->id] ?? 0) > 0
+            ->filter(fn ($candidate) => ($votes[$candidate->id] ?? 0) > 0
             )
-            ->sortByDesc(fn ($candidate) =>
-                $votes[$candidate->id] ?? 0
+            ->sortByDesc(fn ($candidate) => $votes[$candidate->id] ?? 0
             )
             ->values();
 
@@ -44,14 +42,12 @@ class ElectionRunoffService
         $cutoff = $votes[$ranked[$seats - 1]->id];
 
         $confirmedWinners = $ranked
-            ->filter(fn ($candidate) =>
-                $votes[$candidate->id] > $cutoff
+            ->filter(fn ($candidate) => $votes[$candidate->id] > $cutoff
             )
             ->values();
 
         $tiedCandidates = $ranked
-            ->filter(fn ($candidate) =>
-                $votes[$candidate->id] === $cutoff
+            ->filter(fn ($candidate) => $votes[$candidate->id] === $cutoff
             )
             ->values();
 
@@ -79,7 +75,7 @@ class ElectionRunoffService
 
         $election = $position->election;
 
-        if (!$election || !$election->hasEnded()) {
+        if (! $election || ! $election->hasEnded()) {
             throw ValidationException::withMessages([
                 'election' => 'The original voting period has not ended.',
             ]);
@@ -157,7 +153,7 @@ class ElectionRunoffService
 
             $latestRunoff = $runoff;
 
-            if (!$runoff->hasEnded()) {
+            if (! $runoff->hasEnded()) {
 
                 $runoffPending = true;
 
@@ -238,7 +234,7 @@ class ElectionRunoffService
                 ->lockForUpdate()
                 ->findOrFail($position->id);
 
-            if (!$election->canPublishResults()) {
+            if (! $election->canPublishResults()) {
                 throw ValidationException::withMessages([
                     'election' => 'A runoff cannot be created for this election.',
                 ]);
@@ -251,7 +247,7 @@ class ElectionRunoffService
 
             $result = $this->calculatePositionResult($position);
 
-            if (!$result['has_tie']) {
+            if (! $result['has_tie']) {
                 throw ValidationException::withMessages([
                     'position' => 'This position does not require a runoff.',
                 ]);
@@ -329,7 +325,7 @@ class ElectionRunoffService
 
             $runoff->load('position.election');
 
-            if (!$runoff->isVotingOpen()) {
+            if (! $runoff->isVotingOpen()) {
                 throw ValidationException::withMessages([
                     'runoff' => 'Runoff voting is currently closed.',
                 ]);
@@ -356,7 +352,7 @@ class ElectionRunoffService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$membership) {
+            if (! $membership) {
                 throw ValidationException::withMessages([
                     'membership' => 'Only active club members can vote.',
                 ]);
@@ -367,7 +363,7 @@ class ElectionRunoffService
                 ->where('candidates.status', Candidate::STATUS_APPROVED)
                 ->first();
 
-            if (!$candidate) {
+            if (! $candidate) {
                 throw ValidationException::withMessages([
                     'candidate' => 'This candidate is not eligible for the runoff.',
                 ]);
@@ -380,7 +376,7 @@ class ElectionRunoffService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$candidateMembership) {
+            if (! $candidateMembership) {
                 throw ValidationException::withMessages([
                     'candidate' => 'This candidate is no longer an active member.',
                 ]);

@@ -47,8 +47,8 @@ class DuesPolicy
         return $user->isStudent()
             && (int) $memberDues->membership?->user_id
                 === (int) $user->id
-            && !$memberDues->isPaid()
-            && !$memberDues->isPending();
+            && ! $memberDues->isPaid()
+            && ! $memberDues->isPending();
     }
 
     public function viewPayment(

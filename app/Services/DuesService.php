@@ -17,8 +17,7 @@ class DuesService
 {
     public function __construct(
         private AuditService $auditService
-    ) {
-    }
+    ) {}
 
     private function authorizeAdmin(User $admin): void
     {
@@ -50,7 +49,7 @@ class DuesService
                 ]);
             }
 
-            if (!array_key_exists($data['type'], DuesCharge::TYPES)) {
+            if (! array_key_exists($data['type'], DuesCharge::TYPES)) {
                 throw ValidationException::withMessages([
                     'type' => 'Please select a valid fee type.',
                 ]);
@@ -99,7 +98,7 @@ class DuesService
 
         $method = $data['method'];
 
-        if (!array_key_exists($method, PaymentRecord::METHODS)) {
+        if (! array_key_exists($method, PaymentRecord::METHODS)) {
             throw ValidationException::withMessages([
                 'method' => 'Please select a valid payment method.',
             ]);
@@ -276,7 +275,7 @@ class DuesService
                 ->lockForUpdate()
                 ->findOrFail($payment->id);
 
-            if (!$payment->isPending()) {
+            if (! $payment->isPending()) {
                 throw ValidationException::withMessages([
                     'payment' => 'This payment has already been reviewed.',
                 ]);
@@ -288,7 +287,7 @@ class DuesService
                 ]);
             }
 
-            if (!$memberDues->isPending()) {
+            if (! $memberDues->isPending()) {
                 throw ValidationException::withMessages([
                     'payment' => 'The payment is not waiting for verification.',
                 ]);

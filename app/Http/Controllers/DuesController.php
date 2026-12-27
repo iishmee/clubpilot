@@ -18,8 +18,7 @@ class DuesController extends Controller
     public function __construct(
         private DuesService $duesService,
         private DuesPolicy $duesPolicy
-    ) {
-    }
+    ) {}
 
     private function authenticatedUser(
         Request $request

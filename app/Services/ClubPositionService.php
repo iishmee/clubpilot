@@ -11,7 +11,6 @@ use Illuminate\Validation\ValidationException;
 
 class ClubPositionService
 {
-
     public function assignInitialPosition(
         Club $club,
         User $member,
@@ -26,19 +25,16 @@ class ClubPositionService
             $position
         ) {
 
-
             Club::query()
                 ->whereKey($club->id)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-
-            if (!in_array($position, ClubPositionAssignment::POSITIONS, true)) {
+            if (! in_array($position, ClubPositionAssignment::POSITIONS, true)) {
                 throw ValidationException::withMessages([
                     'position' => 'Please select a valid club position.',
                 ]);
             }
-
 
             $membership = Membership::query()
                 ->where('club_id', $club->id)
@@ -47,7 +43,7 @@ class ClubPositionService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$membership) {
+            if (! $membership) {
                 throw ValidationException::withMessages([
                     'user_id' => 'Only active club members can receive a position.',
                 ]);
@@ -65,7 +61,6 @@ class ClubPositionService
                 ]);
             }
 
-
             $capacity = ClubPositionAssignment::capacityFor($position);
 
             if ($capacity !== null) {
@@ -81,7 +76,6 @@ class ClubPositionService
                 }
             }
 
-
             return ClubPositionAssignment::create([
                 'club_id' => $club->id,
                 'user_id' => $member->id,
@@ -91,7 +85,6 @@ class ClubPositionService
             ]);
         });
     }
-
 
     public function getPositionSummary(Club $club): array
     {
@@ -117,7 +110,6 @@ class ClubPositionService
 
         return $summary;
     }
-
 
     public function getUnassignedMembers(Club $club)
     {

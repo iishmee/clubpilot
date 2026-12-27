@@ -15,8 +15,7 @@ class ElectionRunoffController extends Controller
 {
     public function __construct(
         private ElectionRunoffService $runoffService
-    ) {
-    }
+    ) {}
 
     private function authorizeElectionAccess(
         Request $request,
@@ -172,7 +171,7 @@ class ElectionRunoffController extends Controller
         $canVote = $user->isStudent()
             && $runoff->isVotingOpen()
             && $isLatestRound
-            && !$myBallot;
+            && ! $myBallot;
 
         $canViewResults = $election->results_published
             || (

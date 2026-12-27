@@ -13,9 +13,7 @@ use Throwable;
 
 class ClubProposalService
 {
-    public function __construct(private readonly AuditService $auditService)
-    {
-    }
+    public function __construct(private readonly AuditService $auditService) {}
 
     public function submit(User $student, array $data): ClubProposal
     {

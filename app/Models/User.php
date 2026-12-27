@@ -7,10 +7,11 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable(['name', 'email', 'password', 'student_id', 'department', 'semester'])]
 #[Hidden(['password', 'remember_token'])]
@@ -18,6 +19,8 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    protected $attributes = ['role' => 'member'];
 
     /**
      * Get the attributes that should be cast.
@@ -61,7 +64,7 @@ class User extends Authenticatable
 
     public function canEditStudentName(): bool
     {
-        return !$this->hasStudentProfile()
+        return ! $this->hasStudentProfile()
             || $this->hasDefaultStudentName();
     }
 
@@ -84,7 +87,7 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin' || $this->system_role === self::ROLE_UNIVERSITY_ADMIN;
+        return in_array($this->role, ['admin', 'university_admin'], true) || $this->system_role === self::ROLE_UNIVERSITY_ADMIN;
     }
 
     public function isOrganizer(): bool
@@ -111,18 +114,19 @@ class User extends Authenticatable
     {
         return $this->hasMany(Attendance::class);
     }
+
     public function hasClubRole(int $clubId, array $roles = ['officer', 'president', 'secretary', 'treasurer', 'organizer']): bool
     {
         return $this->clubRoles()->where('club_id', $clubId)->whereIn('role', $roles)->exists()
-            || \App\Models\ClubPositionAssignment::query()->where('club_id', $clubId)->where('user_id', $this->id)
-                ->whereIn(\Illuminate\Support\Facades\DB::raw('LOWER(position)'), $roles)->exists();
+            || ClubPositionAssignment::query()->where('club_id', $clubId)->where('user_id', $this->id)
+                ->whereIn(DB::raw('LOWER(position)'), $roles)->exists();
     }
 
     public function managedClubIds(array $roles = ['officer', 'president', 'secretary', 'treasurer', 'organizer']): array
     {
         return $this->clubRoles()->whereIn('role', $roles)->pluck('club_id')
-            ->merge(\App\Models\ClubPositionAssignment::query()->where('user_id', $this->id)
-                ->whereIn(\Illuminate\Support\Facades\DB::raw('LOWER(position)'), $roles)->pluck('club_id'))->unique()->all();
+            ->merge(ClubPositionAssignment::query()->where('user_id', $this->id)
+                ->whereIn(DB::raw('LOWER(position)'), $roles)->pluck('club_id'))->unique()->all();
     }
 
     public function canManageClub(int $clubId): bool

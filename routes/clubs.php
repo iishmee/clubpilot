@@ -1,13 +1,13 @@
 <?php
 
-use App\Http\Controllers\ClubProposalController;
-use App\Http\Controllers\MembershipController;
-use App\Http\Controllers\LoanController;
-use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\ClubPositionController;
+use App\Http\Controllers\ClubProposalController;
+use App\Http\Controllers\DuesController;
 use App\Http\Controllers\ElectionController;
 use App\Http\Controllers\ElectionRunoffController;
-use App\Http\Controllers\DuesController;
+use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\LoanController;
+use App\Http\Controllers\MembershipController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -199,4 +199,3 @@ Route::middleware('auth')->group(function () {
         ->name('dues.receipt');
 
 });
-

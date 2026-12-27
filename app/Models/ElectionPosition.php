@@ -12,11 +12,19 @@ class ElectionPosition extends Model
     use HasFactory;
 
     public const PRESIDENT = 'President';
+
     public const DIRECTOR = 'Director';
+
     public const VICE_PRESIDENT = 'Vice President';
+
     public const ASSISTANT_DIRECTOR = 'Assistant Director';
 
+    public const SECRETARY = 'Secretary';
+
+    public const TREASURER = 'Treasurer';
+
     public const POSITIONS = [
+        self::SECRETARY, self::TREASURER,
         self::PRESIDENT,
         self::DIRECTOR,
         self::VICE_PRESIDENT,
@@ -24,6 +32,7 @@ class ElectionPosition extends Model
     ];
 
     public const SEAT_CAPACITIES = [
+        self::SECRETARY => 1, self::TREASURER => 1,
         self::PRESIDENT => 1,
         self::DIRECTOR => 1,
         self::VICE_PRESIDENT => 2,
@@ -31,6 +40,8 @@ class ElectionPosition extends Model
     ];
 
     public const ELIGIBILITY = [
+        self::SECRETARY => ['General Member', 'Advisor', 'Senior Executive', 'Junior Executive'],
+        self::TREASURER => ['General Member', 'Advisor', 'Senior Executive', 'Junior Executive'],
         self::PRESIDENT => [
             'Director',
             'Vice President',

@@ -22,4 +22,3 @@ class IntervalService
             && $newEnd->gt($existingStart);
     }
 }
-

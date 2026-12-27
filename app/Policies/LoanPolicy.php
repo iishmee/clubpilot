@@ -108,7 +108,7 @@ class LoanPolicy
      */
     public function cancel(User $user, Loan $loan): bool
     {
-        if (!in_array($loan->status, [
+        if (! in_array($loan->status, [
             Loan::STATUS_PENDING,
             Loan::STATUS_APPROVED,
         ], true)) {
@@ -142,12 +142,10 @@ class LoanPolicy
 
         $loan->loadMissing('equipment');
 
-        if (!$loan->equipment) {
+        if (! $loan->equipment) {
             return false;
         }
 
         return $user->hasClubRole($loan->equipment->club_id);
     }
 }
-
-

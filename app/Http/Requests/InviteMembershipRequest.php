@@ -3,8 +3,8 @@
 namespace App\Http\Requests;
 
 use App\Models\Club;
-use App\Models\User;
 use App\Models\Membership;
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,8 +16,8 @@ class InviteMembershipRequest extends FormRequest
 
         return $club instanceof Club
             && ($this->user()?->can('invite',
-            [Membership::class, $club]
-        ) ?? false);
+                [Membership::class, $club]
+            ) ?? false);
     }
 
     public function rules(): array

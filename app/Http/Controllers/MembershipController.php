@@ -13,8 +13,7 @@ class MembershipController extends Controller
 {
     public function __construct(
         private MembershipService $membershipService
-    ) {
-    }
+    ) {}
 
     private function authenticatedUser(): User
     {
@@ -147,7 +146,7 @@ class MembershipController extends Controller
             $rules['name'] = 'required|string|max:255';
         }
 
-        if (!$student->hasStudentProfile()) {
+        if (! $student->hasStudentProfile()) {
             $rules['student_id'] = 'required|string|max:50';
             $rules['department'] = 'required|string|max:150';
         }
@@ -192,6 +191,8 @@ class MembershipController extends Controller
             'system_role',
             User::ROLE_STUDENT
         )->findOrFail($validated['user_id']);
+
+        abort_unless($student->isStudent(), 422);
 
         $this->membershipService->inviteStudent(
             $club,

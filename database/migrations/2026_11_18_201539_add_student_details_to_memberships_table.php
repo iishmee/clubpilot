@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasColumn('memberships', 'student_id')) {
+        if (! Schema::hasColumn('memberships', 'student_id')) {
             Schema::table('memberships', function (Blueprint $table) {
                 $table->string('student_id', 50)
                     ->nullable()
@@ -16,7 +16,7 @@ return new class extends Migration
             });
         }
 
-        if (!Schema::hasColumn('memberships', 'department')) {
+        if (! Schema::hasColumn('memberships', 'department')) {
             Schema::table('memberships', function (Blueprint $table) {
                 $table->string('department', 150)
                     ->nullable()
@@ -24,7 +24,7 @@ return new class extends Migration
             });
         }
 
-        if (!Schema::hasColumn('memberships', 'semester')) {
+        if (! Schema::hasColumn('memberships', 'semester')) {
             Schema::table('memberships', function (Blueprint $table) {
                 $table->string('semester', 50)
                     ->nullable()
@@ -33,8 +33,5 @@ return new class extends Migration
         }
     }
 
-    public function down(): void
-    {
-    }
+    public function down(): void {}
 };
-

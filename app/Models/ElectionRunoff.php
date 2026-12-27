@@ -65,7 +65,7 @@ class ElectionRunoff extends Model
 
         return $election !== null
             && $election->status === Election::STATUS_ACTIVE
-            && !$election->results_published
+            && ! $election->results_published
             && $election->hasEnded()
             && now()->gte($this->starts_at)
             && now()->lt($this->ends_at);

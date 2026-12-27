@@ -12,12 +12,12 @@ return new class extends Migration
         Schema::table('club_roles', function (Blueprint $table) {
 
             $table->foreignId('club_id')
-                  ->constrained('clubs')
-                  ->cascadeOnDelete();
+                ->constrained('clubs')
+                ->cascadeOnDelete();
 
             $table->foreignId('user_id')
-                  ->constrained('users')
-                  ->cascadeOnDelete();
+                ->constrained('users')
+                ->cascadeOnDelete();
 
             $table->string('role', 30);
 
@@ -45,7 +45,7 @@ return new class extends Migration
             $table->dropColumn([
                 'club_id',
                 'user_id',
-                'role'
+                'role',
             ]);
         });
     }

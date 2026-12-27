@@ -7,14 +7,14 @@ use App\Models\Membership;
 use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 class MembershipService
 {
     public function __construct(
         private AuditService $auditService
-    ) {
-    }
+    ) {}
 
     public function submitApplication(User $student, array $data): Membership
     {
@@ -52,7 +52,7 @@ class MembershipService
                     $student->name = $name;
                 }
 
-                if (!$student->hasStudentProfile()) {
+                if (! $student->hasStudentProfile()) {
 
                     $studentId = strtoupper(trim(
                         $data['student_id'] ?? ''
@@ -237,6 +237,18 @@ class MembershipService
                 ->lockForUpdate()
                 ->findOrFail($membership->id);
 
+            $ability = match ($newStatus) {
+                Membership::STATUS_ACTIVE => match ($membership->status) {
+                    Membership::STATUS_INVITED => 'acceptInvitation',
+                    Membership::STATUS_PENDING => 'approve',
+                    default => 'reactivate',
+                },
+                Membership::STATUS_REJECTED => 'reject',
+                Membership::STATUS_INACTIVE => 'deactivate',
+                Membership::STATUS_GRADUATED => 'graduate',
+                default => abort(422),
+            };
+            Gate::forUser($actor)->authorize($ability, $membership);
             $fromState = $membership->status;
 
             $membership->status = $newStatus;

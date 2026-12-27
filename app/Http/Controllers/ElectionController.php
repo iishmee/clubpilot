@@ -17,16 +17,15 @@ class ElectionController extends Controller
 {
     public function __construct(
         private ElectionService $electionService
-    ) {
-    }
+    ) {}
 
     private function authenticatedUser(): User
     {
-    $user = Auth::user();
+        $user = Auth::user();
 
-    abort_unless($user instanceof User, 401);
+        abort_unless($user instanceof User, 401);
 
-    return $user;
+        return $user;
     }
 
     private function authorizeAdmin(): User
@@ -73,7 +72,7 @@ class ElectionController extends Controller
             ->with(['club', 'creator'])
             ->withCount(['positions', 'candidates']);
 
-        if (!$user->isUniversityAdmin()) {
+        if (! $user->isUniversityAdmin()) {
 
             abort_unless($user->isStudent(), 403);
 
@@ -302,7 +301,7 @@ class ElectionController extends Controller
 
         abort_unless($student->isStudent(), 403);
 
-        if (!$election->isVotingOpen()) {
+        if (! $election->isVotingOpen()) {
             return redirect()
                 ->route('elections.show', $election)
                 ->withErrors([

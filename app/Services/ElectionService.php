@@ -33,7 +33,7 @@ class ElectionService
             ->lockForUpdate()
             ->first();
 
-        if (!$student->isStudent() || !$membership) {
+        if (! $student->isStudent() || ! $membership) {
             throw ValidationException::withMessages([
                 'membership' => 'Only active club members can participate in this election.',
             ]);
@@ -141,7 +141,7 @@ class ElectionService
             }
 
             if (
-                !$election->nomination_end_date ||
+                ! $election->nomination_end_date ||
                 now()->gte($election->nomination_end_date)
             ) {
                 throw ValidationException::withMessages([
@@ -162,7 +162,7 @@ class ElectionService
         User $student
     ): array {
 
-        if (!$student->isStudent()) {
+        if (! $student->isStudent()) {
             return [];
         }
 
@@ -172,7 +172,7 @@ class ElectionService
             ->where('status', Membership::STATUS_ACTIVE)
             ->exists();
 
-        if (!$activeMembership) {
+        if (! $activeMembership) {
             return [];
         }
 
@@ -181,7 +181,7 @@ class ElectionService
             ->where('user_id', $student->id)
             ->first();
 
-        if (!$assignment) {
+        if (! $assignment) {
             return [];
         }
 
@@ -222,7 +222,7 @@ class ElectionService
                 ->lockForUpdate()
                 ->findOrFail($election->id);
 
-            if (!$election->isNominationOpen()) {
+            if (! $election->isNominationOpen()) {
                 throw ValidationException::withMessages([
                     'election' => 'Candidate registration is currently closed.',
                 ]);
@@ -255,8 +255,8 @@ class ElectionService
                 ->first();
 
             if (
-                !$assignment ||
-                !ElectionPosition::isEligible(
+                ! $assignment ||
+                ! ElectionPosition::isEligible(
                     $assignment->position,
                     $position->name
                 )
@@ -296,7 +296,7 @@ class ElectionService
                 ->lockForUpdate()
                 ->findOrFail($election->id);
 
-            if (!$election->isVotingOpen()) {
+            if (! $election->isVotingOpen()) {
                 throw ValidationException::withMessages([
                     'election' => 'Voting is currently closed.',
                 ]);
@@ -323,7 +323,7 @@ class ElectionService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$activeCandidate) {
+            if (! $activeCandidate) {
                 throw ValidationException::withMessages([
                     'candidate' => 'This candidate is no longer an active club member.',
                 ]);
@@ -357,13 +357,13 @@ class ElectionService
 
         $this->authorizeAdmin($admin);
 
-        if (!$election->hasEnded()) {
+        if (! $election->hasEnded()) {
             throw ValidationException::withMessages([
                 'election' => 'Results cannot be calculated before voting closes.',
             ]);
         }
 
-        if (!in_array($election->status, [
+        if (! in_array($election->status, [
             Election::STATUS_ACTIVE,
             Election::STATUS_COMPLETED,
         ], true)) {
@@ -405,7 +405,7 @@ class ElectionService
                 ->lockForUpdate()
                 ->findOrFail($election->id);
 
-            if (!$election->canPublishResults()) {
+            if (! $election->canPublishResults()) {
                 throw ValidationException::withMessages([
                     'election' => 'The election results cannot be published yet.',
                 ]);
@@ -439,16 +439,16 @@ class ElectionService
                 if ($result['runoff_pending']) {
                     throw ValidationException::withMessages([
                         'results' => 'Runoff voting for '
-                            . $result['position']->name
-                            . ' has not finished.',
+                            .$result['position']->name
+                            .' has not finished.',
                     ]);
                 }
 
                 if ($result['has_tie']) {
                     throw ValidationException::withMessages([
                         'results' => 'A tied result exists for '
-                            . $result['position']->name
-                            . '. Resolve the tie before publishing.',
+                            .$result['position']->name
+                            .'. Resolve the tie before publishing.',
                     ]);
                 }
 
@@ -456,7 +456,7 @@ class ElectionService
 
                     $winnerId = (int) $winner->user_id;
 
-                    if (!in_array(
+                    if (! in_array(
                         $winnerId,
                         $activeMemberIds,
                         true
@@ -496,7 +496,7 @@ class ElectionService
                 ) {
                     throw ValidationException::withMessages([
                         'results' => 'Invalid position capacity for '
-                            . $positionName . '.',
+                            .$positionName.'.',
                     ]);
                 }
 
@@ -509,7 +509,7 @@ class ElectionService
                         $winningUserIds
                     ) {
 
-                        return !in_array(
+                        return ! in_array(
                             (int) $assignment->user_id,
                             $winningUserIds,
                             true
@@ -534,8 +534,8 @@ class ElectionService
                 ) {
                     throw ValidationException::withMessages([
                         'results' => 'The remaining seats for '
-                            . $positionName
-                            . ' require an additional decision before publishing.',
+                            .$positionName
+                            .' require an additional decision before publishing.',
                     ]);
                 }
 
@@ -547,7 +547,7 @@ class ElectionService
                         true
                     );
 
-                    if ($remainingSeats === 0 || !$isActive) {
+                    if ($remainingSeats === 0 || ! $isActive) {
                         $departingAssignmentIds[] = $assignment->id;
                     }
                 }
@@ -624,7 +624,7 @@ class ElectionService
 
             if (
                 $election->results_published ||
-                !in_array($election->status, [
+                ! in_array($election->status, [
                     Election::STATUS_DRAFT,
                     Election::STATUS_ACTIVE,
                 ], true)

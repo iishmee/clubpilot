@@ -75,8 +75,7 @@ class EquipmentService
 
             if ($newQuantity < $reservedQuantity) {
                 throw ValidationException::withMessages([
-                    'quantity' =>
-                        "You cannot reduce the quantity below {$reservedQuantity} because existing loan reservations require it.",
+                    'quantity' => "You cannot reduce the quantity below {$reservedQuantity} because existing loan reservations require it.",
                 ]);
             }
 

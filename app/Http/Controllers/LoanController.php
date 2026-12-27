@@ -7,17 +7,16 @@ use App\Models\Loan;
 use App\Models\Membership;
 use App\Models\User;
 use App\Services\LoanService;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\View\View;
 
 class LoanController extends Controller
 {
     public function __construct(
         private LoanService $loanService
-    ) {
-    }
+    ) {}
 
     /**
      * Get the authenticated user.
@@ -53,18 +52,16 @@ class LoanController extends Controller
             ->latest();
 
         // Students can see their own loans only.
-        if ($user->isStudent()) {
+        if ($user->isStudent() && $user->managedClubIds() === []) {
 
             $query->whereHas('membership', function ($q) use ($user) {
                 $q->where('user_id', $user->id);
             });
 
-        } elseif (!$user->isUniversityAdmin()) {
+        } elseif (! $user->isUniversityAdmin()) {
 
             // Club officers can see loans from assigned clubs only.
-            $clubIds = $user->clubRoles()
-                ->where('role', 'officer')
-                ->pluck('club_id');
+            $clubIds = collect($user->managedClubIds());
 
             $query->whereHas('equipment', function ($q) use ($clubIds) {
                 $q->whereIn('club_id', $clubIds);

@@ -129,7 +129,7 @@ return new class extends Migration
                 'status',
                 'total_votes',
                 'is_winner',
-                'registered_at'
+                'registered_at',
             ]);
         });
 
@@ -143,7 +143,7 @@ return new class extends Migration
             $table->dropColumn([
                 'nomination_start_date',
                 'nomination_end_date',
-                'published_at'
+                'published_at',
             ]);
         });
     }

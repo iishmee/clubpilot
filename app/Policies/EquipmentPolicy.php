@@ -80,7 +80,7 @@ class EquipmentPolicy
      */
     public function activate(User $user, Equipment $equipment): bool
     {
-        return !$equipment->is_active
+        return ! $equipment->is_active
             && (
                 $user->isUniversityAdmin()
                 || $this->managesClub($user, $equipment->club_id)

@@ -9,9 +9,7 @@
     $user = auth()->user();
 
     $canManageEquipment = $user->isUniversityAdmin()
-        || $user->clubRoles()
-            ->where('role', 'officer')
-            ->exists();
+        || $user->managedClubIds() !== [];
 @endphp
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">

@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -61,7 +60,7 @@ return new class extends Migration
             $table->dropColumn([
                 'name',
                 'description',
-                'display_order'
+                'display_order',
             ]);
         });
 
@@ -78,7 +77,7 @@ return new class extends Migration
                 'start_date',
                 'end_date',
                 'status',
-                'results_published'
+                'results_published',
             ]);
         });
     }
