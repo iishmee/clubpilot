@@ -9,3 +9,4 @@ Route::middleware('auth')->group(function () {
     Route::post('/expenses/{expense}/review', [ExpenseController::class, 'review'])->name('expenses.review');
     Route::post('/expenses/{expense}/reimburse', [ExpenseController::class, 'reimburse'])->name('expenses.reimburse');
 });
+Route::get('/expenses/{expense}/receipt', [ExpenseController::class, 'receipt'])->middleware('auth')->name('expenses.receipt');

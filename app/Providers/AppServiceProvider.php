@@ -3,28 +3,23 @@
 namespace App\Providers;
 
 use App\Models\AgendaSession;
+use App\Models\VolunteerOpportunity;
 use App\Policies\AgendaPolicy;
+use App\Policies\VolunteerRecruitmentPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Every other policy is found by Laravel's naming convention. The agenda
-        // policy is named after the feature rather than the AgendaSession model,
-        // so it has to be mapped by hand.
+        // These policy names don't match their model names, so map them by hand.
         Gate::policy(AgendaSession::class, AgendaPolicy::class);
+        Gate::policy(VolunteerOpportunity::class, VolunteerRecruitmentPolicy::class);
     }
 }

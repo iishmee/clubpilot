@@ -29,6 +29,12 @@
                 </dl>
             </section>
 
+            @if (auth()->user()->isAdmin() || auth()->user()->can('manage', $opportunity))
+                <div class="mb-3">
+                    <a class="btn btn-outline-primary" href="{{ route('shifts.index', $opportunity) }}">Shifts</a>
+                    <a class="btn btn-outline-primary" href="{{ route('tasks.index', $opportunity) }}">Tasks</a>
+                </div>
+            @endif
             @can('manage', $opportunity)
                 <section class="mt-4" aria-labelledby="applications-heading">
                     <h2 class="cp-section-title" id="applications-heading">Applications</h2>
@@ -70,7 +76,7 @@
                 @endif
             @endcan
 
-            @if (auth()->user()->role === 'member')
+            @if (auth()->user()->isMember())
                 @if ($myApplication)
                     <div class="cp-alert cp-alert-info" role="status">
                         <span class="cp-alert-icon"><x-icon name="info" size="18" /></span>

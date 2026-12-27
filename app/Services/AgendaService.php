@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AgendaSession;
 use App\Models\Event;
+use App\Models\Speaker;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -57,6 +58,7 @@ class AgendaService
     public function reschedule(AgendaSession $session, User $organizer, array $data): AgendaSession
     {
         return DB::transaction(function () use ($session, $organizer, $data): AgendaSession {
+            Event::query()->lockForUpdate()->findOrFail($session->event_id);
             $lockedSession = AgendaSession::query()->lockForUpdate()->findOrFail($session->id);
             Gate::forUser($organizer)->authorize('update', $lockedSession);
 
@@ -95,6 +97,10 @@ class AgendaService
      */
     private function guardEventWindow(Event $event, Carbon $startsAt, Carbon $endsAt): void
     {
+        if ($endsAt->lte($startsAt)) {
+            throw ValidationException::withMessages(['ends_at' => 'The end must be after the start.']);
+        }
+
         if ($event->starts_at === null || $event->ends_at === null) {
             return;
         }
@@ -150,11 +156,13 @@ class AgendaService
             return;
         }
 
+        Speaker::query()->lockForUpdate()->findOrFail($speakerId);
+
         $clash = AgendaSession::query()
             ->where('speaker_id', $speakerId)
             ->when($ignoreSessionId !== null, fn (Builder $query) => $query->whereKeyNot($ignoreSessionId))
             ->tap(fn (Builder $query) => $this->whereOverlaps($query, $startsAt, $endsAt))
-            ->exists();
+            ->lockForUpdate()->get(['id'])->isNotEmpty();
 
         if ($clash) {
             throw ValidationException::withMessages([

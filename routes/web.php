@@ -33,8 +33,8 @@ require __DIR__.'/expenses.php';
 Route::view('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
-    
-require __DIR__.'/finance-communication.php'; 
+
+require __DIR__.'/finance-communication.php';
 
 Route::middleware('auth')->group(function () {
     Route::resource('events', EventController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
@@ -82,6 +82,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/events/{event}/check-in', [AttendanceController::class, 'store'])->name('attendance.store');
     Route::post('/registrations/{registration}/check-in', [AttendanceController::class, 'manual'])->name('attendance.manual');
     Route::delete('/attendances/{attendance}', [AttendanceController::class, 'destroy'])->name('attendance.destroy');
+    require __DIR__.'/volunteers.php';
 });
 
 Route::get('/welcome', function () {
@@ -89,3 +90,9 @@ Route::get('/welcome', function () {
         'Content-Type' => 'text/html; charset=UTF-8',
     ]);
 })->name('welcome');
+
+require __DIR__.'/service_hours.php';
+
+require __DIR__.'/certificates.php';
+
+require __DIR__.'/clubs.php';

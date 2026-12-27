@@ -103,4 +103,10 @@
             </div>
         @endif
     </section>
+@if ($event->attendances()->exists())
+<section class="card card-body my-3"><h2 class="h5">Participant certificates</h2>
+<form method="POST" action="{{ route('certificates.participant', $event) }}">@csrf
+<label class="form-label" for="certificate-user">Verified attendee</label>
+<select class="form-select" name="user_id" id="certificate-user">@foreach ($event->attendances()->with('user')->get() as $attendance)<option value="{{ $attendance->user_id }}">{{ $attendance->user?->name }}</option>@endforeach</select>
+<button class="btn btn-primary mt-2">Issue participant certificate</button></form></section>@endif
 @endsection

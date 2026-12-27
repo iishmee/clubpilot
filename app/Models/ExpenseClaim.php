@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\ExpenseClaimFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,8 +10,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class ExpenseClaim extends Model
 {
-    /** @use HasFactory<\Database\Factories\ExpenseClaimFactory> */
+    /** @use HasFactory<ExpenseClaimFactory> */
     use HasFactory;
+
     public const STATUS_PENDING = 'pending';
 
     public const STATUS_APPROVED = 'approved';
@@ -28,7 +30,7 @@ class ExpenseClaim extends Model
 
     protected $fillable = [
         'event_id', 'user_id', 'description', 'amount', 'expense_date',
-        'receipt_reference', 'status', 'review_comment', 'reviewed_by', 'reviewed_at',
+        'receipt_reference', 'receipt_path', 'status', 'review_comment', 'reviewed_by', 'reviewed_at',
     ];
 
     protected function casts(): array

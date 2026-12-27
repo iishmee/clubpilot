@@ -18,6 +18,15 @@
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('dashboard')]) @if (request()->routeIs('dashboard')) aria-current="page" @endif href="{{ route('dashboard') }}">Dashboard</a>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Clubs</a>
+                        <ul class="dropdown-menu">
+                            @foreach (['clubs.directory' => 'Club directory', 'club-proposals.index' => 'Club proposals', 'memberships.index' => 'Memberships', 'elections.index' => 'Elections', 'dues.index' => 'Membership dues', 'equipment.index' => 'Equipment', 'loans.index' => 'Equipment loans'] as $link => $label)
+                                <li><a class="dropdown-item" href="{{ route($link) }}">{{ $label }}</a></li>
+                            @endforeach
+                            @if (auth()->user()->isAdmin())<li><a class="dropdown-item" href="{{ route('club-positions.index') }}">Club positions</a></li>@endif
+                        </ul>
+                    </li>
                     @include('partials.nav-analytics')
                     @include('partials.nav-finance-feedback')
                     <li class="nav-item">
@@ -28,6 +37,16 @@
                     </li>
                     <li class="nav-item">
                         <a @class(['nav-link', 'active' => request()->routeIs('volunteers.*')]) @if (request()->routeIs('volunteers.*')) aria-current="page" @endif href="{{ route('volunteers.index') }}">Volunteering</a>
+                    </li>
+                    @if (auth()->user()->isMember())
+                        <li class="nav-item"><a class="nav-link" href="{{ route('tasks.mine') }}">My tasks</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('shifts.mine') }}">My shifts</a></li>
+                    @endif
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('service-hours.index') }}">Service hours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('certificates.index') }}">Certificates</a>
                     </li>
                     @if (auth()->user()->isOrganizer() || auth()->user()->isAdmin())
                         @php($manageActive = request()->routeIs('events.index', 'events.create', 'events.show', 'events.edit', 'venues.*', 'reservations.index', 'reservations.show', 'events.reservations.*'))

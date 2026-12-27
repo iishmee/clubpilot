@@ -25,9 +25,7 @@ attendees are **waitlisted automatically**, and whenever a confirmed seat is
 released the next person in the queue is promoted automatically — no approval
 step. Raising the seat limit promotes waiting attendees immediately.
 
-The seat limit is `events.registration_capacity`; if the organizer never set
-one, it falls back to the capacity of the confirmed F07 venue, so an event can
-never oversell the room. With neither set, the event is unlimited.
+The seat limit is the smaller of `events.registration_capacity` and the approved F07 venue capacity when both exist. With one limit, that limit applies; with neither set, the event is unlimited. Venue approval and capacity reduction cannot displace confirmed attendees. Cancellation after check-in requires attendance reversal first.
 
 Each confirmed attendee receives a one-off `check_in_code`, which is released
 again if they cancel.

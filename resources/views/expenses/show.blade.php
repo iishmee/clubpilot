@@ -68,7 +68,7 @@
 
     @if ($claim->status === \App\Models\ExpenseClaim::STATUS_APPROVED)
         @can('reimburse', $claim)
-            <form class="card card-body cp-form-card mb-4" method="POST" action="{{ route('expenses.reimburse', $claim) }}"> data-confirm="Mark this claim as reimbursed? This can't be undone.">
+            <form class="card card-body cp-form-card mb-4" method="POST" action="{{ route('expenses.reimburse', $claim) }}" data-confirm="Mark this claim as reimbursed? This can't be undone.">
                 @csrf
                 <fieldset class="cp-fieldset">
                     <legend>Mark as reimbursed</legend>
@@ -96,4 +96,9 @@
             </form>
         @endcan
     @endif
+    @if ($claim->receipt_path)<p><a href="{{ route('expenses.receipt', $claim) }}">Download supporting receipt</a></p>@endif
+    <p class="text-muted">Reimbursement records document a manual payment; ClubPilot does not transfer funds.</p>
+<section class="card card-body my-3"><h2 class="h5">Event expense comparison</h2><dl class="row">
+@foreach ($comparison as $metric => $value)<dt class="col-sm-6">{{ str($metric)->replace('_', ' ')->title() }}</dt><dd class="col-sm-6">{{ $value === null ? 'No approved budget' : number_format((float) $value, 2) }}</dd>@endforeach
+</dl></section>
 @endsection

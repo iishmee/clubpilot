@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
@@ -142,6 +143,9 @@ class RegistrationController extends Controller
         DB::transaction(function () use ($data, $event, $registrations): void {
             $lockedEvent = Event::query()->lockForUpdate()->findOrFail($event->id);
             $lockedEvent->update(['registration_capacity' => $data['registration_capacity'] ?? null]);
+            if ($lockedEvent->seatLimit() !== null && $registrations->confirmedCount($lockedEvent) > $lockedEvent->seatLimit()) {
+                throw ValidationException::withMessages(['registration_capacity' => 'Capacity cannot be below the confirmed registration count.']);
+            }
             $registrations->promoteWaitlist($lockedEvent);
         });
 

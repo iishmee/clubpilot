@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Event;
 use App\Models\ExpenseClaim;
 use App\Services\ExpenseService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ExpenseController extends Controller
@@ -25,7 +26,7 @@ class ExpenseController extends Controller
 
         $claims = ExpenseClaim::query()
             ->with(['event', 'claimant'])
-            ->when(! $user->isAdmin(), fn ($query) => $query->where('user_id', $user->id))
+            ->when(! $user->isAdmin(), fn ($query) => $query->where(fn ($q) => $q->where('user_id', $user->id)->orWhereHas('event', fn ($e) => $e->whereIn('club_id', $user->managedClubIds(['expense_reviewer'])))))
             ->when($status, fn ($query) => $query->where('status', $status))
             ->latest()
             ->paginate(15)
@@ -39,7 +40,7 @@ class ExpenseController extends Controller
         Gate::authorize('create', ExpenseClaim::class);
 
         $events = Event::query()
-            ->where('organizer_id', $request->user()->id)
+            ->where(fn ($q) => $q->where('organizer_id', $request->user()->id)->orWhereIn('club_id', $request->user()->managedClubIds(['representative', 'treasurer'])))
             ->where('proposal_status', Event::STATUS_APPROVED)
             ->orderBy('title')
             ->get(['id', 'title', 'club_name']);
@@ -56,6 +57,7 @@ class ExpenseController extends Controller
             'description' => ['required', 'string', 'max:255'],
             'amount' => ['required', 'numeric', 'min:0.01', 'max:99999999.99'],
             'expense_date' => ['required', 'date', 'before_or_equal:today'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'receipt_reference' => ['nullable', 'string', 'max:255'],
         ]);
 
@@ -72,7 +74,13 @@ class ExpenseController extends Controller
 
         $expense->load(['event', 'claimant', 'reviewer', 'reimbursement.payer']);
 
-        return view('expenses.show', ['claim' => $expense]);
+        $budget = $expense->event?->budget;
+        $comparison = ['approved_budget' => $budget?->status === 'approved' ? $budget->total_amount : null,
+            'claimed' => ExpenseClaim::query()->where('event_id', $expense->event_id)->sum('amount'),
+            'approved' => ExpenseClaim::query()->where('event_id', $expense->event_id)->whereIn('status', ['approved', 'reimbursed'])->sum('amount'),
+            'reimbursed' => ExpenseClaim::query()->where('event_id', $expense->event_id)->where('status', 'reimbursed')->sum('amount')];
+
+        return view('expenses.show', ['claim' => $expense, 'comparison' => $comparison]);
     }
 
     public function review(Request $request, ExpenseClaim $expense): RedirectResponse
@@ -125,5 +133,13 @@ class ExpenseController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function receipt(ExpenseClaim $expense)
+    {
+        Gate::authorize('view', $expense);
+        abort_unless($expense->receipt_path && Storage::disk('local')->exists($expense->receipt_path), 404);
+
+        return Storage::disk('local')->download($expense->receipt_path);
     }
 }

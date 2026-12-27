@@ -1,9 +1,10 @@
 {{-- Success messages appear as a toast; validation errors as a persistent alert at the top of the page. --}}
-@if (session('status'))
+@php($successMessage = session('status') ?? session('success'))
+@if ($successMessage)
     <div class="cp-toast-region" aria-live="polite">
         <div class="cp-toast" role="status">
             <span class="cp-toast-icon"><x-icon name="check-circle" size="18" /></span>
-            <div class="cp-toast-body">{{ session('status') }}</div>
+            <div class="cp-toast-body">{{ $successMessage }}</div>
             <button type="button" class="cp-toast-close" aria-label="Dismiss notification"><x-icon name="x" size="15" /></button>
         </div>
     </div>

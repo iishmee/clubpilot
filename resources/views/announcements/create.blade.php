@@ -29,6 +29,8 @@
                 <div class="col-md-6">
                     <label class="form-label" for="audience">Audience</label>
                     <select @class(['form-select', 'is-invalid' => $errors->has('audience')]) id="audience" name="audience" required>
+                        <option value="officers">Club officers</option>
+                        <option value="volunteers">Event volunteers</option>
                         <option value="all" @selected(old('audience', 'all') === 'all')>Everyone</option>
                         <option value="organizers" @selected(old('audience') === 'organizers')>Organizers only</option>
                         <option value="members" @selected(old('audience') === 'members')>Members only</option>
@@ -42,6 +44,22 @@
                 </div>
             </div>
         </fieldset>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4"><label class="form-label" for="club_id">Club audience (optional)</label>
+                <select class="form-select" id="club_id" name="club_id"><option value="">All permitted recipients</option>
+                    @foreach (\App\Models\Club::query()->when(! auth()->user()->isAdmin(), fn ($q) => $q->whereIn('id', auth()->user()->managedClubIds()))->orderBy('name')->get() as $club)
+                        <option value="{{ $club->id }}">{{ $club->name }}</option>
+                    @endforeach
+                </select><x-field-error name="club_id" /></div>
+            <div class="col-md-4"><label class="form-label" for="event_id">Volunteer event</label>
+                <select class="form-select" id="event_id" name="event_id"><option value="">Choose an event</option>
+                    @foreach (\App\Models\Event::query()->when(! auth()->user()->isAdmin(), fn ($q) => $q->where('organizer_id', auth()->id()))->orderBy('title')->get() as $event)
+                        <option value="{{ $event->id }}">{{ $event->title }}</option>
+                    @endforeach
+                </select><x-field-error name="event_id" /></div>
+            <div class="col-md-4"><label class="form-label" for="publish_at">Schedule publication (optional)</label>
+                <input class="form-control" type="datetime-local" id="publish_at" name="publish_at" value="{{ old('publish_at') }}"><x-field-error name="publish_at" /></div>
+        </div>
         <div class="cp-form-actions">
             <button class="btn btn-primary">Post announcement</button>
             <a class="btn btn-outline-secondary" href="{{ route('announcements.index') }}">Cancel</a>

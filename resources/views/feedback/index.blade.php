@@ -13,7 +13,7 @@
         </p>
     </div>
 
-    @if(auth()->user()->role === 'member')
+    @if(auth()->user()->isMember())
         <a href="{{ route('feedback.create') }}" class="btn btn-primary">
             Submit Feedback
         </a>

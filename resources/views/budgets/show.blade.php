@@ -4,6 +4,7 @@
 @section('title', 'Budget Details')
 
 @section('content')
+@php($canEditItems = in_array($budget->status, ['draft', 'revision_requested']) && (auth()->user()->isAdmin() || (auth()->user()->isOrganizer() && $budget->event->organizer_id === auth()->id())))
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -45,7 +46,7 @@
             <h5 class="mb-0">Total Budget</h5>
 
             <h4 class="text-primary mb-0">
-                {{ number_format($budget->total_amount, 2) }}
+                {{ $budget->total_amount }}
             </h4>
         </div>
 
@@ -91,7 +92,7 @@
                                 </td>
 
                                 <td>
-                                    {{ number_format($item->total_cost, 2) }}
+                                    {{ $item->total_cost }}
                                 </td>
                             </tr>
                         @endforeach
@@ -105,6 +106,7 @@
     </div>
 </div>
 
+@if ($canEditItems)
 <div class="card shadow-sm mb-4">
     <div class="card-header bg-light">
         <h5 class="mb-0">Add Expense Item</h5>
@@ -185,11 +187,11 @@
     </div>
 </div>
 
+@endif
+
 <div class="d-flex justify-content-end">
 
-    @if(auth()->user()->isAdmin() ||
-        (auth()->user()->isOrganizer() &&
-         $budget->event->organizer_id == auth()->id()))
+    @if ($canEditItems && $budget->status === 'draft')
 
         <form action="{{ route('budgets.destroy', $budget) }}"
               method="POST"
@@ -208,4 +210,32 @@
 
 </div>
 
+
+<section class="card card-body my-3">
+    <h2 class="h5">Approval status: {{ str($budget->status)->replace('_', ' ')->title() }}</h2>
+    @if (auth()->user()->isOrganizer() && in_array($budget->status, ['draft', 'revision_requested']))
+        <form method="POST" action="{{ route('budgets.submit', $budget) }}">@csrf<button class="btn btn-primary">Submit budget for review</button></form>
+    @endif
+    @if (auth()->user()->isAdmin() && $budget->status === 'submitted')
+        <form method="POST" action="{{ route('budgets.review', $budget) }}">@csrf
+            <label class="form-label">Decision<select class="form-select" name="decision"><option value="approved">Approve</option><option value="revision_requested">Request revision</option><option value="rejected">Reject</option></select></label>
+            <label class="form-label">Review feedback<textarea class="form-control" name="feedback" maxlength="2000"></textarea></label>
+            <button class="btn btn-primary">Record budget review</button>
+        </form>
+    @endif
+    <ul>@foreach (\Illuminate\Support\Facades\DB::table('budget_reviews')->where('budget_id', $budget->id)->orderBy('id')->get() as $review)
+        <li>{{ $review->created_at }} — {{ $review->decision }}: {{ $review->feedback }}</li>
+    @endforeach</ul>
+</section>
+
+@if (in_array($budget->status, ['draft', 'revision_requested']) && (auth()->user()->isAdmin() || $budget->event->organizer_id === auth()->id()))
+<section class="card card-body my-3"><h2 class="h5">Revise budget items</h2>
+@foreach ($budget->items as $item)
+<div class="border-bottom pb-3 mb-3"><form method="POST" action="{{ route('budgets.items.update', [$budget, $item]) }}" class="row g-2">@csrf @method('PUT')
+<div class="col-sm-6"><label class="form-label" for="item-description-{{ $item->id }}">Description</label><input class="form-control" id="item-description-{{ $item->id }}" name="description" value="{{ $item->description }}" required></div>
+<div class="col-sm-3"><label class="form-label" for="item-quantity-{{ $item->id }}">Quantity</label><input class="form-control" id="item-quantity-{{ $item->id }}" type="number" name="quantity" min="1" value="{{ $item->quantity }}" required></div>
+<div class="col-sm-3"><label class="form-label" for="item-cost-{{ $item->id }}">Unit cost</label><input class="form-control" id="item-cost-{{ $item->id }}" type="number" name="unit_cost" min="0" step="0.01" value="{{ $item->unit_cost }}" required></div>
+<div class="col-12"><button class="btn btn-outline-primary">Save item</button></div></form>
+<form method="POST" action="{{ route('budgets.items.destroy', [$budget, $item]) }}" class="mt-2">@csrf @method('DELETE')<button class="btn btn-outline-danger">Remove item</button></form></div>
+@endforeach</section>@endif
 @endsection

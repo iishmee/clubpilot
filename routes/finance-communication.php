@@ -23,3 +23,12 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'create', 'store', 'show']);
     Route::resource('improvement-actions', ImprovementActionController::class);
 });
+Route::middleware('auth')->group(function () {
+    Route::post('/budgets/{budget}/submit', [BudgetController::class, 'submit'])->name('budgets.submit');
+    Route::post('/budgets/{budget}/review', [BudgetController::class, 'review'])->name('budgets.review');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::put('/budgets/{budget}/items/{item}', [BudgetController::class, 'updateItem'])->name('budgets.items.update');
+    Route::delete('/budgets/{budget}/items/{item}', [BudgetController::class, 'removeItem'])->name('budgets.items.destroy');
+});

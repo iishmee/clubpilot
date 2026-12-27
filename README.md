@@ -1,6 +1,6 @@
 # ClubPilot
 
-ClubPilot is a Laravel application with a static frontend and a Laravel API backend.
+ClubPilot is a Laravel university club, event and resource management application with a shared Blade interface, session authentication and API endpoints. The original static frontend remains available at `/welcome`.
 
 ## Project structure
 
@@ -40,13 +40,13 @@ To use another database, set `DB_CONNECTION` and its matching connection values 
 
 The application supports organizer-owned event proposals with the statuses Draft, Pending Review, Revision Requested, Approved, and Rejected. An organizer saves a draft from **Event proposals**, then submits it for administrator review. Administrators can approve it, request revisions, or reject it; revision and rejection decisions require feedback. Organizers can edit draft or revision-requested proposals and see the review history and latest feedback on the event page.
 
-Administrators can add venues from **Venues**. Organizers may request a venue only for an approved event. Pending and approved reservations block overlapping requests for the same venue; adjacent time intervals are allowed. Administrators review pending venue requests and must provide a reason when rejecting one.
+Administrators can add venues from **Venues**. Organizers may request a venue only for an approved event. Competing pending venue requests are allowed. Only overlapping approved reservations conflict; adjacent time intervals are allowed. Approval uses a venue row lock and a locking conflict read. Administrators review pending venue requests and must provide a reason when rejecting one.
 
 ### Assigning application roles
 
 New users default to `member`; members cannot access organizer or administrator pages and will receive 403 responses if they navigate to those routes. Set `users.role` to `organizer` for club event organizers or `admin` for university administrators using your normal trusted account-provisioning process. For example, with `php artisan tinker`, an administrator can be assigned with `App\Models\User::where('email', 'admin@your-university.edu')->update(['role' => 'admin']);`. Replace the address with your own account; do not use a public demo credential for an administrator. Roles are not self-service or selectable from the login form.
 
-The starter project does not yet have functional club membership data, so organizer authority is account-wide and proposals store the club name as entered; organizers can still only manage proposals they created. Add club membership authorization when that part of the application is implemented.
+Club membership and club-specific officer/treasurer roles are integrated. Existing platform organizers retain ownership of their events. New event proposals may link to the club directory through `club_id`, which requires a matching club grant; historical free-text club names remain supported. See the [role matrix](docs/ROLE_PERMISSION_MATRIX.md) for permissions and trusted role provisioning.
 
 After assigning roles and running migrations, sign in as an administrator to add the venue directory and review submitted work. Organizers can then create and submit proposals, and reserve venues after approval. Keep MySQL as the production database to get per-venue row locking during concurrent reservation requests; the test suite uses SQLite.
 
@@ -85,3 +85,19 @@ The test refuses databases not ending in `_test` and migrates that test database
 ```sh
 php artisan test
 ```
+
+## Integrated F01–F20 application
+
+The integration branch combines club proposals, memberships, elections, dues and equipment with the existing event, venue, agenda, registration, attendance, volunteer, finance, communication, feedback and analytics features. Club workflows are reachable through the shared **Clubs** menu. Private evidence/receipt uploads, timed verified hours, both certificate categories, budget approval/revision, scheduled announcements and scoped CSV reports are included.
+
+Start with the [integration report](docs/INTEGRATION_REPORT.md), [feature/source/test matrix](docs/FEATURE_TRACEABILITY_MATRIX.md), [test evidence](docs/TEST_REPORT.md), [migration notes](docs/DATABASE_MIGRATION_NOTES.md), [role matrix](docs/ROLE_PERMISSION_MATRIX.md), and [isolated local demonstration guide](docs/DEMO_GUIDE.md). [All endpoints](docs/ENDPOINTS.md) and the [branch audit](docs/BRANCH_AUDIT.md) are also documented.
+
+The final automated evidence is 145 SQLite passes with 3 MySQL-only skips, plus those 3 concurrency tests passing separately on MySQL. The continuous twenty-feature journey passes. [Visual acceptance](docs/VISUAL_ACCEPTANCE_REPORT.md) also passes: 548 Chrome/Playwright checks cover all six roles and F01–F20 at desktop, tablet and mobile sizes. The previous visual blocker is resolved; merging still requires explicit owner approval.
+
+```sh
+php artisan test --filter=EndToEndAcceptanceTest
+php artisan clubpilot:publish-announcements
+php artisan schedule:work
+```
+
+Run the scheduler with the same database environment as the application. Dues verification and reimbursement record manual decisions; they do not transfer money. Production must use `APP_DEBUG=false`, its existing application key, private upload storage and an appropriate scheduler. Never run demonstration seeders or destructive migration commands against an application database.

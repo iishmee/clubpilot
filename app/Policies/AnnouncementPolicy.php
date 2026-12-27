@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\Announcement;
+use App\Models\User;
 
 class AnnouncementPolicy
 {
@@ -27,7 +27,7 @@ class AnnouncementPolicy
 
     public function create(User $user): bool
     {
-        return $user->isAdmin() || $user->isOrganizer();
+        return $user->isAdmin() || $user->isOrganizer() || $user->managedClubIds() !== [];
     }
 
     public function delete(User $user, Announcement $announcement): bool
