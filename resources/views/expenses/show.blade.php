@@ -68,7 +68,7 @@
 
     @if ($claim->status === \App\Models\ExpenseClaim::STATUS_APPROVED)
         @can('reimburse', $claim)
-            <form class="card card-body cp-form-card mb-4" method="POST" action="{{ route('expenses.reimburse', $claim) }}"> data-confirm="Mark this claim as reimbursed? This can't be undone.">
+            <form class="card card-body cp-form-card mb-4" method="POST" action="{{ route('expenses.reimburse', $claim) }}" data-confirm="Mark this claim as reimbursed? This can't be undone.">
                 @csrf
                 <fieldset class="cp-fieldset">
                     <legend>Mark as reimbursed</legend>
