@@ -43,15 +43,7 @@ class ClubPositionController extends Controller
             ])
                 ->where('club_id', $selectedClub->id)
                 ->orderByRaw("
-                    FIELD(position,
-                    'President',
-                    'Director',
-                    'Vice President',
-                    'Assistant Director',
-                    'Advisor',
-                    'Senior Executive',
-                    'Junior Executive',
-                    'General Member')
+                    CASE position WHEN 'President' THEN 1 WHEN 'Director' THEN 2 WHEN 'Vice President' THEN 3 WHEN 'Assistant Director' THEN 4 WHEN 'Advisor' THEN 5 WHEN 'Senior Executive' THEN 6 WHEN 'Junior Executive' THEN 7 WHEN 'General Member' THEN 8 ELSE 0 END
                 ")
                 ->get();
 
