@@ -19,7 +19,34 @@ try{
   await Promise.all([page.waitForURL('**/dashboard'),page.getByRole('button',{name:/sign in/i}).click()]);checks.push({role,test:'login',pass:true});
   for(const [viewport,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]){
    await page.setViewportSize({width,height});await page.goto(base+'/dashboard');if(width<992)await page.getByRole('button',{name:'Toggle navigation'}).click();
-   await page.locator('.cp-user-menu .dropdown-toggle').click();const logout=page.getByRole('button',{name:/sign out/i});await logout.scrollIntoViewIfNeeded();assert(await logout.isVisible());checks.push({role,viewport,test:'account-menu-signout-reachable',pass:true});
+   const navigation=page.getByRole('navigation',{name:'Main',exact:true});
+   for(const [label,allowed] of [['Club positions',role==='admin'],['Event proposals',['admin','organizer'].includes(role)],['Proposal review',role==='admin'],['Reservation review',role==='admin'],['My tasks',!['admin','organizer'].includes(role)],['My shifts',!['admin','organizer'].includes(role)],['Budgets',['admin','organizer'].includes(role)],['Expense claims',['admin','organizer','treasurer'].includes(role)],['Analytics',['admin','organizer','officer','treasurer'].includes(role)],['Improvement actions',['admin','organizer'].includes(role)]]){
+    assert.equal(await navigation.locator('a').filter({hasText:new RegExp(`^\\s*${label}\\s*$`)}).count(),allowed?1:0,`${role}: ${label}`);
+   }
+   checks.push({role,viewport,test:'preserved-role-specific-menu-visibility',pass:true});
+   await navigation.locator('summary').filter({hasText:'Clubs'}).click();
+   await navigation.getByRole('link',{name:'Club directory',exact:true}).click();await page.waitForURL('**/clubs');
+   if(width<992)await page.getByRole('button',{name:'Toggle navigation'}).click();
+   assert.equal(await navigation.locator('[aria-current="page"]').innerText(),'Club directory');
+   assert.equal(await navigation.locator('.cp-nav-group.active[open] summary').innerText(),'Clubs');
+   await navigation.locator('summary').filter({hasText:'Communication'}).click();
+   assert.equal(await navigation.getByRole('link',{name:'Club directory',exact:true}).isVisible(),false);
+   const categoryBadge=navigation.locator('summary').filter({hasText:'Communication'}).locator('.badge');
+   const notificationBadge=navigation.locator('a').filter({hasText:'Notifications'}).locator('.badge');
+   assert.equal(await categoryBadge.count(),await notificationBadge.count());
+   if(await categoryBadge.count())assert.equal(await notificationBadge.textContent(),await categoryBadge.textContent());
+   checks.push({role,viewport,test:'active-page-accordion-and-notification-count',pass:true});
+   if(width===1440){
+    await page.setViewportSize({width,height:600});
+    await navigation.locator('summary').filter({hasText:'Clubs'}).click();
+    assert(await navigation.evaluate(e=>e.scrollHeight>e.clientHeight));
+    const before=await page.evaluate(()=>scrollY);await navigation.evaluate(e=>{e.scrollTop=e.scrollHeight;});assert.equal(await page.evaluate(()=>scrollY),before);
+    checks.push({role,viewport,test:'independent-sidebar-scroll',pass:true});await page.setViewportSize({width,height});
+    await page.getByRole('button',{name:'Toggle navigation'}).click();assert.equal(await page.locator('#cp-sidebar').evaluate(e=>Math.round(e.getBoundingClientRect().width)),76);
+    await navigation.locator('summary').filter({hasText:'Clubs'}).click();assert(await navigation.getByRole('link',{name:'Club directory',exact:true}).isVisible());
+    assert.equal(await page.getByRole('button',{name:'Toggle navigation'}).getAttribute('aria-expanded'),'true');checks.push({role,viewport,test:'compact-sidebar-expands-category',pass:true});
+   }
+   const logout=page.getByRole('button',{name:/sign out/i});await logout.scrollIntoViewIfNeeded();assert(await logout.isVisible());checks.push({role,viewport,test:'sidebar-signout-reachable',pass:true});
    if(viewport==='mobile'){await Promise.all([page.waitForURL('**/login'),logout.click()]);assert(await page.locator('#email').isVisible());checks.push({role,viewport,test:'real-signout',pass:true});}
   }
   await context.close();
