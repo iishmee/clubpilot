@@ -13,6 +13,56 @@
 (function () {
     'use strict';
 
+    var sidebar = document.getElementById('cp-sidebar');
+    var navigationToggle = document.querySelector('.cp-navigation-toggle');
+    if (sidebar && navigationToggle) {
+        var desktopNavigation = window.matchMedia('(min-width: 992px)');
+
+        function updateNavigationToggle() {
+            navigationToggle.setAttribute('aria-expanded', desktopNavigation.matches
+                ? String(!document.body.classList.contains('cp-sidebar-compact'))
+                : String(sidebar.classList.contains('show')));
+        }
+
+        navigationToggle.addEventListener('click', function (event) {
+            if (!desktopNavigation.matches) {
+                window.bootstrap.Offcanvas.getOrCreateInstance(sidebar).toggle(navigationToggle);
+                return;
+            }
+            document.body.classList.toggle('cp-sidebar-compact');
+            updateNavigationToggle();
+        });
+
+        sidebar.querySelectorAll('.cp-nav-group').forEach(function (group) {
+            group.querySelector('summary').addEventListener('click', function () {
+                if (desktopNavigation.matches && document.body.classList.contains('cp-sidebar-compact')) {
+                    document.body.classList.remove('cp-sidebar-compact');
+                    group.open = false;
+                    updateNavigationToggle();
+                }
+                if (!group.open) {
+                    sidebar.querySelectorAll('.cp-nav-group[open]').forEach(function (otherGroup) {
+                        if (otherGroup !== group) otherGroup.open = false;
+                    });
+                }
+            });
+        });
+
+        sidebar.addEventListener('shown.bs.offcanvas', updateNavigationToggle);
+        sidebar.addEventListener('hidden.bs.offcanvas', function () {
+            updateNavigationToggle();
+            navigationToggle.focus();
+        });
+        desktopNavigation.addEventListener('change', function () {
+            if (desktopNavigation.matches && window.bootstrap) {
+                var drawer = window.bootstrap.Offcanvas.getInstance(sidebar);
+                if (drawer) drawer.hide();
+            }
+            updateNavigationToggle();
+        });
+        updateNavigationToggle();
+    }
+
     function addSpinner(button) {
         if (button.querySelector('.cp-spinner')) return;
         var spinner = document.createElement('span');

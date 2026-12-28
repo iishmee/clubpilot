@@ -65,20 +65,21 @@ try {
    page.on('requestfailed', r => report.assets.push({role,viewport,url:r.url(),failure:r.failure()?.errorText}));
    await audit(page, role, viewport, 'dashboard', '/dashboard'); await capture(page, `${viewport}-${role}-dashboard`);
    try {
-    if (viewport !== 'desktop') { await page.getByRole('button', {name:'Toggle navigation'}).click(); await page.locator('#cp-nav.show').waitFor(); }
-    await page.locator('.navbar .dropdown-toggle').filter({hasText:'Clubs'}).click();
+    if (viewport !== 'desktop') { await page.getByRole('button', {name:'Toggle navigation'}).click(); await page.locator('#cp-sidebar.show').waitFor(); }
+    await page.locator('.cp-nav-group summary').filter({hasText:'Clubs'}).click();
     await page.getByRole('link', {name:'Club directory',exact:true}).click(); await page.waitForURL('**/clubs');
-    report.checks.push({role,viewport,label:'navigation-dropdown',pass:true});
-   } catch (e) { report.checks.push({role,viewport,label:'navigation-dropdown',pass:false,error:e.message.slice(0,350)}); }
+    report.checks.push({role,viewport,label:'navigation-accordion',pass:true});
+   } catch (e) { report.checks.push({role,viewport,label:'navigation-accordion',pass:false,error:e.message.slice(0,350)}); }
    try {
     await page.goto(settings.APP_URL+'/dashboard');
     if(viewport!=='desktop') await page.getByRole('button',{name:'Toggle navigation'}).click();
-    await page.locator('.cp-user-menu .dropdown-toggle').click();
     const signout=page.getByRole('button',{name:/sign out/i});await signout.scrollIntoViewIfNeeded();
     const rect=await signout.boundingBox();assert(rect && rect.y>=0 && rect.y<size.height);
     await capture(page,`${viewport}-${role}-navigation-menu`);
-    await page.keyboard.press('Escape');assert.equal(await signout.isVisible(),false);report.checks.push({role,viewport,label:'account-dropdown-visible-and-keyboard-dismissed',pass:true});
-   } catch(e) {report.checks.push({role,viewport,label:'account-dropdown-visible-and-keyboard-dismissed',pass:false,error:e.message.slice(0,350)});}
+    if (viewport !== 'desktop') { await page.keyboard.press('Escape'); await page.locator('#cp-sidebar.show').waitFor({state:'hidden'}); assert.equal(await signout.isVisible(),false); }
+    else { await page.getByRole('button',{name:'Toggle navigation'}).click(); assert.equal(await page.locator('#cp-sidebar').evaluate(e=>Math.round(e.getBoundingClientRect().width)),76); await page.getByRole('button',{name:'Toggle navigation'}).click(); }
+    report.checks.push({role,viewport,label:'sidebar-account-reachable-and-navigation-dismissed',pass:true});
+   } catch(e) {report.checks.push({role,viewport,label:'sidebar-account-reachable-and-navigation-dismissed',pass:false,error:e.message.slice(0,350)});}
 
    for (const [label,url] of common.filter(([l])=>l!=='dashboard')) await audit(page,role,viewport,label,url);
    if (['admin','organizer','officer','treasurer'].includes(role)) await audit(page,role,viewport,'analytics','/analytics');
